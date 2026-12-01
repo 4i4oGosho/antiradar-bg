@@ -1,7 +1,7 @@
 {
   "name": "Antiradar BG",
   "short_name": "Antiradar",
-  "description": "Speed-camera alerts for every road in Bulgaria",
+  "description": "Speed cameras, average-speed zones and navigation for Bulgaria",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

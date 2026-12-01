@@ -1,19 +1,21 @@
 # Antiradar BG
 
-Speed-camera alerts for every road in Bulgaria. It runs as an installable web app (PWA) on Android and iPhone.
+Free speed-camera and average-speed-zone assistant for Bulgaria, with navigation. Installable web app (PWA): open
+https://4i4ogosho.github.io/antiradar-bg/ in Chrome → ⋮ → Install app.
 
-- Downloads all speed, average-speed and red-light cameras in Bulgaria from OpenStreetMap, and refreshes them weekly
-- Warns you about 2 minutes before a camera based on your current speed (you can pick 1, 2 or 3 min), then again at 300 m
-- Says "slow down" if you're over the limit, and tracks your average speed inside average-speed zones
-- Only warns about cameras ahead of you and facing your direction
-- Report a camera or a mobile radar with "+ Camera", and share your list with friends
-- Has a demo drive so you can test the alerts at home
+## Features
+- **Every camera in Bulgaria** from OpenStreetMap (speed, red-light), refreshed weekly, shown on a map and on a radar scope
+- **All official average-speed zones** (BG TOLL list, 84 sections) with exact road geometry and per-vehicle limits (car / truck / bus / motorcycle), auto-updated
+- **Zone meter**: live running average, the maximum speed you can still drive to finish under the limit, distance and time left, safe / careful / slow-down status with voice
+- **Zone history**: every zone you drive is saved with your average, top speed and a speed graph
+- **Warnings ~2 minutes ahead** (1/2/3 min), again at 300 m, "slow down" if over the limit, continuous radar-style beeping until you pass
+- **Navigation**: search places, up to 3 route options with time, distance and the number of cameras and zones on each, voice turn-by-turn in Bulgarian, auto re-routing
+- Report your own fixed cameras or mobile radars, and share the list with friends
+- Demo drives (camera / zone / your route) to try everything at home
+- Bulgarian and English, works offline for alerts once data is downloaded
 
-## Install
-1. Host this folder on any HTTPS site. Netlify Drop is the easiest: drag the folder onto app.netlify.com/drop. GitHub Pages works too.
-2. Open the link on your phone.
-   - Android (Chrome): menu ⋮ → "Install app" / "Add to Home screen"
-   - iPhone (Safari): Share → "Add to Home Screen"
-3. Open it from the home screen, allow Location, and tap Start. Keep it open on screen while you drive.
+## Limitations
+Web apps can't track GPS in the background: keep the app open on screen while driving (it keeps the screen on).
+No live traffic. Camera data is community-made and may be incomplete.
 
-Camera data © OpenStreetMap contributors (ODbL).
+See THIRD_PARTY_NOTICES.md for data sources and licences.
