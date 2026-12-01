@@ -76,7 +76,7 @@ const dec=x=>S.lang==='bg'?String(x).replace('.',','):String(x);
 /* ---------- Android app (Capacitor): background GPS, notifications, native sound + voice ---------- */
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const plug=n=>{if(!NATIVE)return null;try{return(CAP.Plugins&&CAP.Plugins[n])||(CAP.registerPlugin&&CAP.registerPlugin(n))||null}catch(e){return null}};
-const BGP=plug('BackgroundGeolocation'),LNP=plug('LocalNotifications'),TTSP=plug('TextToSpeech'),NAP=plug('NativeAudio'),APPP=plug('App'),OVP=plug('Overlay');
+const BGP=plug('BackgroundGeolocation'),LNP=plug('LocalNotifications'),TTSP=plug('TextToSpeech'),NAP=plug('NativeAudio'),APPP=plug('App'),OVP=plug('Overlay'),BEEP=plug('Beeper');
 let bgWatch=null,appVisible=true,ttsLangs=[],nbCount=0,notif={key:'',t:0};
 const NOTIF_ID=7001;
 async function nativeInit(){
@@ -109,12 +109,17 @@ async function startNativeWatch(){
 function stopNativeWatch(){setLoop(null);if(BGP&&bgWatch!=null){try{BGP.removeWatcher({id:bgWatch})}catch(e){}bgWatch=null}clearNotif()}
 function nbeep(id){if(NAP&&S.beep)try{NAP.play({assetId:id}).catch(()=>{})}catch(e){}}
 const SNDS=['b1','b2','b3','alarm','chime','l1','l2','l3','l4','la'];
-function applyBeepVol(){if(!NAP)return;for(const id of SNDS){try{NAP.setVolume({assetId:id,volume:Math.max(0,Math.min(1,S.bvol/100))}).catch(()=>{})}catch(e){}}}
+function applyBeepVol(){if(BEEP){try{BEEP.setVolume({volume:Math.max(0,Math.min(1,S.bvol/100))}).catch(()=>{})}catch(e){}}if(!NAP)return;for(const id of SNDS){try{NAP.setVolume({assetId:id,volume:Math.max(0,Math.min(1,S.bvol/100))}).catch(()=>{})}catch(e){}}}
 let loopId=null;
+/* beep rhythm for each level: interval in ms, sound, optional alternate sound (two-tone alarm) */
+const LOOPS={l1:[700,'b1'],l2:[400,'b1'],l3:[250,'b1'],l4:[130,'hi'],la:[110,'hi','lo']};
 function setLoop(id){
-  if(id===loopId||!NAP)return;
-  if(loopId){try{NAP.stop({assetId:loopId}).catch(()=>{})}catch(e){}}
-  loopId=id;if(id){try{NAP.loop({assetId:id}).catch(()=>{})}catch(e){}}
+  if(id===loopId)return;loopId=id;
+  if(!BEEP)return;
+  try{
+    if(!id)BEEP.stop().catch(()=>{});
+    else{const L=LOOPS[id];BEEP.start({interval:L[0],sound:L[1],alt:L[2]||null,volume:Math.max(0,Math.min(1,S.bvol/100))}).catch(()=>{})}
+  }catch(e){}
 }
 /* continuous radar-detector beeping, played natively so it never stutters in the background */
 function nativeBeepTick(){
@@ -491,7 +496,7 @@ setInterval(()=>{
   const s=st.get(next.c.id);if(!s||s.stage<1||s.passed||s.ack)return;
   if(next.c.t==='avg'&&next.c.role==='to'&&!(zone&&!zone.ack&&zone.z.id===next.c.zone&&(zone.status==='watch'||zone.status==='over')))return;
   const d=Math.max(0,next.d-spd*(now-fixAt)/1000),ad=Math.max(250,spd*S.sec),fr=Math.min(1,d/ad);
-  const over=next.c.max&&!next.c.zone&&spd*3.6>next.c.max+3&&d<Math.max(400,spd*25),gap=over?170:d<300?150:140+fr*860;
+  const over=next.c.max&&!next.c.zone&&spd*3.6>next.c.max+3&&d<Math.max(400,spd*25),gap=over?120:d<300?130:120+fr*580;
   if(now-lastBeep<gap)return;lastBeep=now;
   tone(over?1500:d<300?1150:900,over?.07:.08,over?.35:.25);
 },60);
