@@ -31,7 +31,7 @@ veh:'Vehicle',car:'Car',truck:'Truck',bus:'Bus',moto:'Moto',
 settings:'Settings',lang:'Language',warn:'Warn me before a camera',voice:'Voice',beep:'Beeps',cont:'Keep beeping until I pass the camera',vib:'Vibration',types:'Camera types',dirOnly:'Only cameras facing my direction',
 data:'Data',camData:'Cameras: {n} · {d}',never:'not downloaded yet',updateBtn:'Update cameras',zoneData:'Average-speed zones: {n} · {d}',zonesBtn:'Update zones',zUpToDate:'Zones are up to date',zUpdated:'Zones updated: {n}',
 mine:'My cameras',mineCount:'{n} saved on this phone',exp:'Copy / share mine',imp:'Import',clear:'Delete mine',paste:'Paste a list here, then tap Import',copied:'Copied — send it to a friend',imported:'Imported {n} cameras',badImport:"That doesn't look like a camera list",cleared:'Deleted',
-demoTitle:'Test drive (demo)',demoCam:'Camera',demoZone:'Speed zone',demoRoute:'My route',demoNote:'Simulates driving so you can see and hear the alerts at home. Stop it with Stop.',demo_done:'Demo finished',
+demoTitle:'Test drive (demo)',demoCam:'Camera',demoZone:'Speed zone',demoRoute:'My route',demoNote:'Simulates driving so you can see and hear the alerts at home. Stop it with Stop.',demo_done:'Demo finished',demoSoon:'Demo started — the first warning comes in about 10 seconds',
 histClear:'Clear zone history',
 about:'Radarche. Cameras © OpenStreetMap contributors (ODbL), refreshed every 6 hours. Average-speed zones: official BG TOLL list via SrednaBG (MIT licence), refreshed daily. Data can be incomplete — mobile radars only show if you or a friend report them. Always drive within the limit.',
 started:'Radarche is on',limitX:'Limit {v} km/h',zLimits:'Car {car} · Truck {truck} · Bus {bus} · Moto {moto}',verified:'Checked {d}',
@@ -59,7 +59,7 @@ veh:'Превозно средство',car:'Кола',truck:'Камион',bus:
 settings:'Настройки',lang:'Език',warn:'Предупреди ме преди камера',voice:'Глас',beep:'Звуков сигнал',cont:'Пиукай постоянно, докато подмина камерата',vib:'Вибрация',types:'Видове камери',dirOnly:'Само камери в моята посока',
 data:'Данни',camData:'Камери: {n} · {d}',never:'още не са изтеглени',updateBtn:'Обнови камерите',zoneData:'Зони за средна скорост: {n} · {d}',zonesBtn:'Обнови зоните',zUpToDate:'Зоните са актуални',zUpdated:'Зоните са обновени: {n}',
 mine:'Моите камери',mineCount:'{n} запазени на телефона',exp:'Копирай / сподели',imp:'Импортирай',clear:'Изтрий моите',paste:'Постави списък тук и натисни Импортирай',copied:'Копирано — прати го на приятел',imported:'Добавени {n} камери',badImport:'Това не прилича на списък с камери',cleared:'Изтрито',
-demoTitle:'Тестово каране (демо)',demoCam:'Камера',demoZone:'Зона',demoRoute:'Моят маршрут',demoNote:'Симулира шофиране, за да видиш и чуеш предупрежденията вкъщи. Спираш го със Стоп.',demo_done:'Демото приключи',
+demoTitle:'Тестово каране (демо)',demoCam:'Камера',demoZone:'Зона',demoRoute:'Моят маршрут',demoNote:'Симулира шофиране, за да видиш и чуеш предупрежденията вкъщи. Спираш го със Стоп.',demo_done:'Демото приключи',demoSoon:'Демото тръгна — първото предупреждение идва след ~10 секунди',
 histClear:'Изчисти историята',
 about:'Радарче. Камери © OpenStreetMap contributors (ODbL), обновяват се на всеки 6 часа. Зони за средна скорост: официалният списък на БГ ТОЛ чрез SrednaBG (MIT лиценз), обновяват се всеки ден. Данните може да са непълни — мобилните радари се виждат само ако ти или приятел ги докладвате. Винаги карай в ограничението.',
 started:'Радарчето е включено',limitX:'Ограничение {v} км/ч',zLimits:'Кола {car} · Камион {truck} · Автобус {bus} · Мотор {moto}',verified:'Проверено {d}',
@@ -205,11 +205,27 @@ function grab(ep,q,ms){
     .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{const l=parseOSM(j);if(!l.length)throw new Error('empty');return l})
     .finally(()=>clearTimeout(to));
 }
+const BGLIM={'bg:urban':50,'bg:rural':90,'bg:motorway':140,'bg:trunk':120,'bg:living_street':20};
+const limOf=v=>{if(v==null)return null;v=String(v).trim().toLowerCase();if(BGLIM[v])return BGLIM[v];const m=v.match(/^(\d{2,3})(\s*mph)?$/);return m?(m[2]?Math.round(+m[1]*1.609):+m[1]):null};
+async function enrichLimits(list){
+  const miss=list.filter(c=>!c.max&&c.t!=='avg'&&/^o\d+$/.test(c.id));if(!miss.length)return 0;
+  const q='[out:json][timeout:60];node(id:'+miss.map(c=>c.id.slice(1)).join(',')+')->.c;way(around.c:30)[highway][maxspeed];out tags geom;';
+  const j=await Promise.any(EPS.map(ep=>{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),60000);return fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctl.signal}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).finally(()=>clearTimeout(to))}));
+  const ways=(j.elements||[]).filter(w=>w.type==='way'&&w.geometry&&w.geometry.length>1).map(w=>({lim:limOf((w.tags||{}).maxspeed),g:w.geometry})).filter(w=>w.lim);
+  let n=0;
+  for(const c of miss){
+    const kx=Math.cos(c.lat*rad)*111320,ky=110540,px=c.lon*kx,py=c.lat*ky;let bd=31,bl=null;
+    for(const w of ways)for(let i=0;i<w.g.length-1;i++){const a=w.g[i],b=w.g[i+1];if(Math.abs(a.lat-c.lat)>.003&&Math.abs(b.lat-c.lat)>.003)continue;const d=segDT(px,py,[a.lon*kx,a.lat*ky],[b.lon*kx,b.lat*ky])[0];if(d<bd){bd=d;bl=w.lim}}
+    if(bl){c.max=bl;c.road=1;n++}
+  }
+  return n;
+}
 async function update(silent){
   if(busy)return;busy=true;if(!silent)msg(t('updating'));renderSet();
   let list=null;
   try{list=await Promise.any(EPS.map(ep=>grab(ep,Q,70000)))}catch(e){console.warn('full query failed',e)}
   if(!list){try{list=await Promise.any(EPS.map(ep=>grab(ep,Q2,60000)))}catch(e){console.warn('simple query failed',e)}}
+  if(list){try{await enrichLimits(list)}catch(e){console.warn('limits',e)}}
   busy=false;
   if(list){const prev=new Set(cams.list.map(c=>c.id)),fresh=cams.list.length?list.filter(c=>!prev.has(c.id)).map(c=>c.id):[],keep=(cams.newIds||[]).filter(id=>list.some(c=>c.id===id)&&Date.now()-(cams.newAt||0)<14*DAY);
     cams={ts:Date.now(),list,newIds:fresh.length?fresh.concat(keep):keep,newAt:fresh.length?Date.now():(cams.newAt||0)};LS.set('abg_cams',cams);msg(fresh.length?t(fresh.length===1?'newFound1':'newFound',{n:fresh.length}):t('updated',{n:list.length}));afterData();return true}
@@ -480,7 +496,7 @@ function renderCard(){
   else if(!next){set3(t('next'),t('none_ahead'),'');lim.className='sign none';lim.textContent='–'}
   else{
     const c=next.c;set3(t(typeKey(c))+(c.zone?' · '+((zones.find(z=>z.id===c.zone)||{}).road||''):''),fmtDist(next.d),spd>3?t('eta',{s:fmtSec(next.d/spd)}):'');
-    if(c.max){lim.className='sign';lim.textContent=c.max}else{lim.className='sign none';lim.textContent='?'}
+    if(c.max){lim.className='sign';lim.textContent=c.max}else{lim.className='sign none';lim.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-label="camera"><path d="M9 5h4v1.5h4.5A1.5 1.5 0 0 1 19 8v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 16V8a1.5 1.5 0 0 1 1.5-1.5H9z"/><circle cx="12" cy="12" r="3" fill="#1d2b3a"/></svg>'}
   }
   $('#list').innerHTML=aheadList.slice(1,4).map(a=>'<li><span>'+esc(t(typeKey(a.c)))+(a.c.max?' · '+esc(a.c.max):'')+'</span><span>'+esc(fmtDist(a.d))+'</span></li>').join('');
 }
@@ -597,7 +613,7 @@ $('#range').onclick=()=>{S.range=S.range===1?3:S.range===3?6:1;save();$('#range'
 function follow_(path,v){
   const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1][0],path[i-1][1],path[i][0],path[i][1]));
   const total=cum[cum.length-1];let d=0,i=0;
-  last=null;spd=0;hdg=null;setRunning(true);unlock();if(S.voice&&!voiceOK())msg(t('noVoice'));if(NATIVE)startNativeWatch();
+  last=null;spd=0;hdg=null;setRunning(true);unlock();beep(1,880);vib([120]);msg(t('demoSoon'));if(S.voice&&!voiceOK())msg(t('noVoice'));if(NATIVE)startNativeWatch();
   $('#gps').textContent=t('demoChip');$('#gps').className='chip demo';
   demoT=setInterval(()=>{
     while(i<cum.length-2&&cum[i+1]<d)i++;
@@ -612,14 +628,14 @@ function demoCam(){
   const ref=last||{lat:42.1354,lon:24.7453};let best=null,bd=1e15;
   for(const c of list){const d=dist(ref.lat,ref.lon,c.lat,c.lon);if(d<bd){bd=d;best=c}}
   const dir=best.dir!=null?best.dir:90;
-  follow_([dest(best.lat,best.lon,(dir+180)%360,4000),[best.lat,best.lon],dest(best.lat,best.lon,dir,700)],25);
+  const sd=25*S.sec+250;follow_([dest(best.lat,best.lon,(dir+180)%360,sd),[best.lat,best.lon],dest(best.lat,best.lon,dir,700)],25);
 }
 function demoZone(){
   closeSheets();stop();
   if(!zones.length){msg(t('upd_fail'));return}
   const ref=last||{lat:42.1354,lon:24.7453};let best=null,bd=1e15;
   for(const z of zones){const d=dist(ref.lat,ref.lon,z.s.lat,z.s.lon);if(d<bd){bd=d;best=z}}
-  follow_([dest(best.s.lat,best.s.lon,(best.br0+180)%360,3500)].concat(best.line,[dest(best.e.lat,best.e.lon,best.br1,600)]),(zl(best)+12)/3.6);
+  const zv=(zl(best)+12)/3.6;follow_([dest(best.s.lat,best.s.lon,(best.br0+180)%360,zv*S.sec+250)].concat(best.line,[dest(best.e.lat,best.e.lon,best.br1,600)]),(zl(best)+12)/3.6);
 }
 /* ---------- report ---------- */
 const rep=$('#repSheet'),set=$('#setSheet');
