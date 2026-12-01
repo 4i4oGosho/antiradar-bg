@@ -404,6 +404,7 @@ function announce(a,stage){
   const c=a.c,lim=c.max,inZ=zone&&c.t==='avg'&&c.role==='to'&&zone.z.id===c.zone;
   if(inZ){
     const zc=zoneCalc(last?last.t:Date.now());
+    if(zone.ack){if(stage===1)say(t('zv_endsoon',{d:sayDist(a.d),avg:Math.round(zc.avg)}));return}
     if(stage===1)alertOut(t('zv_endsoon',{d:sayDist(a.d),avg:Math.round(zc.avg)}),2,880,[200,100,200]);
     else if(zc.avg>lim)alertOut(t('v2over',{lim}),4,1320,[400,100,400]);
     return;
