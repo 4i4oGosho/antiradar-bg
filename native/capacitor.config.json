@@ -1,6 +1,6 @@
 {
   "appId": "bg.antiradar.app",
-  "appName": "Antiradar BG",
+  "appName": "Радарче",
   "webDir": "www",
   "android": {
     "useLegacyBridge": true,

@@ -1,7 +1,7 @@
 {
-  "name": "Antiradar BG",
-  "short_name": "Antiradar",
-  "description": "Speed cameras, average-speed zones and navigation for Bulgaria",
+  "name": "Радарче",
+  "short_name": "Радарче",
+  "description": "Пиука и известява колко км остават до камерата",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

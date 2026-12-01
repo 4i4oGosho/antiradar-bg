@@ -33,12 +33,12 @@ data:'Data',camData:'Cameras: {n} · {d}',never:'not downloaded yet',updateBtn:'
 mine:'My cameras',mineCount:'{n} saved on this phone',exp:'Copy / share mine',imp:'Import',clear:'Delete mine',paste:'Paste a list here, then tap Import',copied:'Copied — send it to a friend',imported:'Imported {n} cameras',badImport:"That doesn't look like a camera list",cleared:'Deleted',
 demoTitle:'Test drive (demo)',demoCam:'Camera',demoZone:'Speed zone',demoRoute:'My route',demoNote:'Simulates driving so you can see and hear the alerts at home. Stop it with Stop.',demo_done:'Demo finished',
 histClear:'Clear zone history',
-about:'Cameras © OpenStreetMap contributors (ODbL). Average-speed zones: official BG TOLL list via SrednaBG (MIT licence). Map © OpenStreetMap, © CARTO. Routes: OSRM. Search: Photon by Komoot. Data can be incomplete — mobile radars only show if you or a friend report them. Keep the app open on screen while driving and always drive within the limit.',
-started:'Antiradar on',limitX:'Limit {v} km/h',zLimits:'Car {car} · Truck {truck} · Bus {bus} · Moto {moto}',verified:'Checked {d}',
+about:'Radarche. Cameras © OpenStreetMap contributors (ODbL), refreshed every 6 hours. Average-speed zones: official BG TOLL list via SrednaBG (MIT licence), refreshed daily. Data can be incomplete — mobile radars only show if you or a friend report them. Always drive within the limit.',
+started:'Radarche is on',limitX:'Limit {v} km/h',zLimits:'Car {car} · Truck {truck} · Bus {bus} · Moto {moto}',verified:'Checked {d}',
 where:'Where to?',searching:'Searching…',noRes:'No results',searchFail:'Search failed — check internet',routing:'Finding the best routes…',routeFail:"Couldn't find a route — check internet",routesTo:'Routes to {n}',goNav:'Go',fastest:'Fastest',fewest:'Fewest cameras',
 noTraffic:'Routes use road speeds, without live traffic.',arrived:'You have arrived',rerouting:'Recalculating route',inD:'In {d}',etaLine:'Arrive {t} · {d} · {k}',recenter:'Recenter',allBg:'All Bulgaria',pinned:'Selected point',mapNet:'The map needs internet',waitGps:'Waiting for GPS…',noGpsYet:'No GPS signal yet — try again outside',
 mapInfo:'{n} cameras · {z} zones · tap the map to plan a route',routeHere:'Route here',mapFail:"The map can't run on this device",mapTheme:'Map',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',sndTitle:'Sound',sndTest:'Test sound',testPhrase:'Test. Speed camera in 500 metres.',sndInfo:'Beeps: {a} · voices on phone: {v} · {l} voice: {ok}',yes:'yes',no:'NO',ok:'working',noVoice:'No voice for this language on your phone — see Settings → Sound',noVoiceHelp:'Your phone has no voice for this language, so alerts are only beeps. Fix: phone Settings → General management → Text-to-speech → Preferred engine: Speech Services by Google → install voice data for the language. Menu names differ a little between phones.',navStart:"Let's go. About {d}.",
-camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones',bgTitle:'Antiradar BG is on',bgMsg:'Watching for cameras and zones while you use other apps',chAlert:'Camera alerts',chLive:'Distance to camera',nZoneB:'Average {avg} · you can do {max} · {left} left',nOver:'SLOW DOWN — over the limit',bgTitleS:'Background mode',bgNote:'Alerts keep working with Waze open or the screen off. On Samsung: phone Settings → Apps → Antiradar BG → Battery → Unrestricted.',bgBtn:'Battery settings',ttsInstall:'Install a voice',nativeFail:'Could not start background tracking',testNotif:'Test notification'},
+camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones',bgTitle:'Radarche is on',dataLine:'{n} cameras + {z} zones · updated {d} · {k} new — tap',justNow:'just now',minAgo:'{m} min ago',hAgo:'{h} h ago',newTitle:'New cameras',newNone:'No cameras added in the last 4 months.',newBadge:'NEW',addedOn:'added/updated {d}',fromYou:'{d} from you',onMap:'Map',newNote:'Cameras come from OpenStreetMap (updated by drivers), the official BG TOLL zone list and your own reports. The list refreshes every 6 hours.',newFound:'{n} new cameras added',newFound1:'1 new camera added',bgMsg:'Watching for cameras and zones while you use other apps',chAlert:'Camera alerts',chLive:'Distance to camera',nZoneB:'Average {avg} · you can do {max} · {left} left',nOver:'SLOW DOWN — over the limit',bgTitleS:'Background mode',bgNote:'Alerts keep working with Waze open or the screen off. On Samsung: phone Settings → Apps → Radarche → Battery → Unrestricted.',bgBtn:'Battery settings',ttsInstall:'Install a voice',nativeFail:'Could not start background tracking',testNotif:'Test notification'},
 bg:{start:'Старт',stop:'Стоп',report:'+ Камера',gps_wait:'GPS…',gps_ok:'GPS ±{a} м',gps_off:'GPS изкл.',gps_den:'Няма GPS',camsChip:'{n} камери',demoChip:'ДЕМО',
 tabRadar:'Радар',tabMap:'Карта',tabZones:'Зони',
 next:'Следваща камера',none_ahead:'Няма камери напред',idle:'Натисни Старт преди да тръгнеш',no_cams:'Още няма данни — Настройки → Обнови камерите',
@@ -61,12 +61,12 @@ data:'Данни',camData:'Камери: {n} · {d}',never:'още не са и�
 mine:'Моите камери',mineCount:'{n} запазени на телефона',exp:'Копирай / сподели',imp:'Импортирай',clear:'Изтрий моите',paste:'Постави списък тук и натисни Импортирай',copied:'Копирано — прати го на приятел',imported:'Добавени {n} камери',badImport:'Това не прилича на списък с камери',cleared:'Изтрито',
 demoTitle:'Тестово каране (демо)',demoCam:'Камера',demoZone:'Зона',demoRoute:'Моят маршрут',demoNote:'Симулира шофиране, за да видиш и чуеш предупрежденията вкъщи. Спираш го със Стоп.',demo_done:'Демото приключи',
 histClear:'Изчисти историята',
-about:'Камери © OpenStreetMap contributors (ODbL). Зони за средна скорост: официалният списък на БГ ТОЛ чрез SrednaBG (MIT лиценз). Карта © OpenStreetMap, © CARTO. Маршрути: OSRM. Търсене: Photon by Komoot. Данните може да са непълни — мобилните радари се виждат само ако ти или приятел ги докладвате. Дръж приложението отворено на екрана докато караш и винаги карай в ограничението.',
-started:'Антирадарът е включен',limitX:'Ограничение {v} км/ч',zLimits:'Кола {car} · Камион {truck} · Автобус {bus} · Мотор {moto}',verified:'Проверено {d}',
+about:'Радарче. Камери © OpenStreetMap contributors (ODbL), обновяват се на всеки 6 часа. Зони за средна скорост: официалният списък на БГ ТОЛ чрез SrednaBG (MIT лиценз), обновяват се всеки ден. Данните може да са непълни — мобилните радари се виждат само ако ти или приятел ги докладвате. Винаги карай в ограничението.',
+started:'Радарчето е включено',limitX:'Ограничение {v} км/ч',zLimits:'Кола {car} · Камион {truck} · Автобус {bus} · Мотор {moto}',verified:'Проверено {d}',
 where:'Къде отиваш?',searching:'Търся…',noRes:'Няма резултати',searchFail:'Търсенето не успя — провери интернета',routing:'Търся най-добрите маршрути…',routeFail:'Не намерих маршрут — провери интернета',routesTo:'Маршрути до {n}',goNav:'Тръгни',fastest:'Най-бърз',fewest:'Най-малко камери',
 noTraffic:'Маршрутите са по скоростите на пътищата, без трафик на живо.',arrived:'Пристигнахте',rerouting:'Преизчислявам маршрута',inD:'След {d}',etaLine:'Пристигане {t} · {d} · {k}',recenter:'Центрирай',allBg:'Цяла България',pinned:'Избрана точка',mapNet:'Картата изисква интернет',waitGps:'Изчаквам GPS…',noGpsYet:'Още няма GPS сигнал — опитай навън',
 mapInfo:'{n} камери · {z} зони · докосни картата за маршрут',routeHere:'Маршрут дотук',mapFail:'Картата не може да се зареди на това устройство',mapTheme:'Карта',themeAuto:'Авто',themeLight:'Светла',themeDark:'Тъмна',sndTitle:'Звук',sndTest:'Тест на звука',testPhrase:'Тест. Камера за скорост след 500 метра.',sndInfo:'Бипкане: {a} · гласове в телефона: {v} · глас на {l}: {ok}',yes:'има',no:'НЯМА',ok:'работи',noVoice:'Няма български глас в телефона — виж Настройки → Звук',noVoiceHelp:'В телефона няма български глас за четене, затова чуваш само бипкане. Оправяне: Настройки на телефона → Общо управление → Изход текст-към-говор (Text-to-speech) → Предпочитан модул: Google (Услуги за говор от Google) → инсталирай гласови данни → Български. Имената на менютата може леко да се различават.',navStart:'Тръгваме. Пътят е около {d}.',
-camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони',bgTitle:'Antiradar BG е включен',bgMsg:'Следи за камери и зони, докато ползваш други приложения',chAlert:'Предупреждения за камери',chLive:'Разстояние до камерата',nZoneB:'Средна {avg} · можеш до {max} · остават {left}',nOver:'НАМАЛИ — над ограничението',bgTitleS:'Работа на заден план',bgNote:'Предупрежденията работят и с отворен Waze или заключен екран. За Samsung: Настройки на телефона → Приложения → Antiradar BG → Батерия → Без ограничения.',bgBtn:'Настройки на батерията',ttsInstall:'Инсталирай глас',nativeFail:'Не успях да пусна следенето на заден план',testNotif:'Тестово известие'}};
+camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони',bgTitle:'Радарчето е включено',dataLine:'{n} камери + {z} зони · обновено {d} · {k} нови — виж',justNow:'току-що',minAgo:'преди {m} мин',hAgo:'преди {h} ч',newTitle:'Нови камери',newNone:'Няма добавени камери през последните 4 месеца.',newBadge:'НОВА',addedOn:'добавена/обновена {d}',fromYou:'{d} от теб',onMap:'Карта',newNote:'Камерите идват от OpenStreetMap (обновява се от шофьори), официалния списък с тол зони на БГ ТОЛ и твоите доклади. Списъкът се обновява на всеки 6 часа.',newFound:'Добавени {n} нови камери',newFound1:'Добавена 1 нова камера',bgMsg:'Следи за камери и зони, докато ползваш други приложения',chAlert:'Предупреждения за камери',chLive:'Разстояние до камерата',nZoneB:'Средна {avg} · можеш до {max} · остават {left}',nOver:'НАМАЛИ — над ограничението',bgTitleS:'Работа на заден план',bgNote:'Предупрежденията работят и с отворен Waze или заключен екран. За Samsung: Настройки на телефона → Приложения → Радарче → Батерия → Без ограничения.',bgBtn:'Настройки на батерията',ttsInstall:'Инсталирай глас',nativeFail:'Не успях да пусна следенето на заден план',testNotif:'Тестово известие'}};
 const t=(k,o)=>{let s=T[S.lang]&&T[S.lang][k];if(s==null)s=T.en[k];if(s==null)s=k;return o?s.replace(/\{(\w+)\}/g,(_,x)=>o[x]==null?'':o[x]):s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const m=String(v==null?'':v).match(/\d+/);return m?+m[0]:null};
@@ -89,7 +89,7 @@ async function nativeInit(){
   try{const r=await TTSP.getSupportedLanguages();ttsLangs=(r&&r.languages)||[]}catch(e){}
   if(APPP){
     try{APPP.addListener('appStateChange',st=>{appVisible=!!(st&&st.isActive);if(appVisible)clearNotif()})}catch(e){}
-    try{APPP.addListener('backButton',()=>{if(!rep.hidden||!set.hidden||!$('#routeSheet').hidden){closeSheets();$('#routeSheet').hidden=true}else APPP.minimizeApp()})}catch(e){}
+    try{APPP.addListener('backButton',()=>{if(!rep.hidden||!set.hidden||!$('#newSheet').hidden){closeSheets()}else APPP.minimizeApp()})}catch(e){}
   }
 }
 document.addEventListener('visibilitychange',()=>{appVisible=document.visibilityState==='visible';if(appVisible)clearNotif()});
@@ -165,8 +165,8 @@ const zonesTxt=n=>n===1?t('zonesN1'):t('zonesN',{n});
 
 /* ---------- camera data: OpenStreetMap via Overpass ---------- */
 const BB='(41.2,22.3,44.25,28.7)';
-const Q='[out:json][timeout:90];(node["highway"="speed_camera"]'+BB+';node["enforcement"]'+BB+';)->.n;rel["type"="enforcement"]'+BB+'->.r;(node(r.r:"device");node(r.r:"from");node(r.r:"to");)->.m;(.n;.m;.r;);out body;';
-const Q2='[out:json][timeout:90];(node["highway"="speed_camera"]'+BB+';node["enforcement"]'+BB+';);out body;';
+const Q='[out:json][timeout:90];(node["highway"="speed_camera"]'+BB+';node["enforcement"]'+BB+';)->.n;rel["type"="enforcement"]'+BB+'->.r;(node(r.r:"device");node(r.r:"from");node(r.r:"to");)->.m;(.n;.m;.r;);out meta;';
+const Q2='[out:json][timeout:90];(node["highway"="speed_camera"]'+BB+';node["enforcement"]'+BB+';);out meta;';
 const EPS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.osm.jp/api/interpreter'];
 const CARD={N:0,NNE:22.5,NE:45,ENE:67.5,E:90,ESE:112.5,SE:135,SSE:157.5,S:180,SSW:202.5,SW:225,WSW:247.5,W:270,WNW:292.5,NW:315,NNW:337.5};
 const dirOf=v=>{if(v==null)return null;v=String(v).trim().toUpperCase().split(/[;,]/)[0];if(v in CARD)return CARD[v];if(!/^-?\d+(\.\d+)?$/.test(v))return null;const n=parseFloat(v);return((n%360)+360)%360};
@@ -177,7 +177,7 @@ function parseOSM(j){
   const add=(n,type,max,extra)=>{
     if(!n||n.lat==null)return;const tg=n.tags||{},prev=out.get(n.id);
     if(prev&&RANK[prev.t]>=RANK[type]){if(max&&!prev.max)prev.max=max;return}
-    out.set(n.id,Object.assign({id:'o'+n.id,lat:+(+n.lat).toFixed(6),lon:+(+n.lon).toFixed(6),t:type,max:max||num(tg.maxspeed)||(prev&&prev.max)||null,dir:dirOf(tg.direction!=null?tg.direction:tg['camera:direction'])},extra||{}));
+    out.set(n.id,Object.assign({id:'o'+n.id,d:String(n.timestamp||'').slice(0,10),lat:+(+n.lat).toFixed(6),lon:+(+n.lon).toFixed(6),t:type,max:max||num(tg.maxspeed)||(prev&&prev.max)||null,dir:dirOf(tg.direction!=null?tg.direction:tg['camera:direction'])},extra||{}));
   };
   for(const e of j.elements||[]){
     if(e.type!=='relation')continue;const tg=e.tags||{},en=tg.enforcement||'',max=num(tg.maxspeed);
@@ -211,7 +211,8 @@ async function update(silent){
   try{list=await Promise.any(EPS.map(ep=>grab(ep,Q,70000)))}catch(e){console.warn('full query failed',e)}
   if(!list){try{list=await Promise.any(EPS.map(ep=>grab(ep,Q2,60000)))}catch(e){console.warn('simple query failed',e)}}
   busy=false;
-  if(list){cams={ts:Date.now(),list};LS.set('abg_cams',cams);msg(t('updated',{n:list.length}));afterData();return true}
+  if(list){const prev=new Set(cams.list.map(c=>c.id)),fresh=cams.list.length?list.filter(c=>!prev.has(c.id)).map(c=>c.id):[],keep=(cams.newIds||[]).filter(id=>list.some(c=>c.id===id)&&Date.now()-(cams.newAt||0)<14*DAY);
+    cams={ts:Date.now(),list,newIds:fresh.length?fresh.concat(keep):keep,newAt:fresh.length?Date.now():(cams.newAt||0)};LS.set('abg_cams',cams);msg(fresh.length?t(fresh.length===1?'newFound1':'newFound',{n:fresh.length}):t('updated',{n:list.length}));afterData();return true}
   if(!silent)msg(t('upd_fail'));renderSet();return false;
 }
 
@@ -250,7 +251,7 @@ function setZones(doc,store){
 }
 function buildZoneCams(){
   zoneCams=[];
-  for(const z of zones){const lim=zl(z);zoneCams.push({id:'zs_'+z.id,t:'avg',role:'from',zone:z.id,lat:z.s.lat,lon:z.s.lon,max:lim,dir:z.br0},{id:'ze_'+z.id,t:'avg',role:'to',zone:z.id,lat:z.e.lat,lon:z.e.lon,max:lim,dir:z.br1})}
+  for(const z of zones){const lim=zl(z);zoneCams.push({id:'zs_'+z.id,d:z.ver,t:'avg',role:'from',zone:z.id,lat:z.s.lat,lon:z.s.lon,max:lim,dir:z.br0},{id:'ze_'+z.id,d:z.ver,t:'avg',role:'to',zone:z.id,lat:z.e.lat,lon:z.e.lon,max:lim,dir:z.br1})}
 }
 async function loadZones(){
   const stored=LS.get('abg_zones',null);let bundled=null;
@@ -258,7 +259,7 @@ async function loadZones(){
   const pick=stored&&bundled?((stored.version||'')>=(bundled.version||'')?stored:bundled):(stored||bundled);
   if(pick)setZones(pick,false);
   afterData();
-  if(navigator.onLine&&Date.now()-LS.get('abg_zchk',0)>3*864e5)checkZones(true);
+  if(navigator.onLine&&Date.now()-LS.get('abg_zchk',0)>DAY)checkZones(true);
 }
 async function checkZones(silent){
   LS.set('abg_zchk',Date.now());
@@ -281,7 +282,7 @@ function allCams(){
 }
 const typeKey=c=>c.t==='avg'?(c.role==='from'?'avg_from':c.role==='to'?'avg_to':'avg'):c.t;
 const COL={speed:'#e3342f',avg:'#6f9dff',red:'#ff8a3d',mobile:'#ff5fa2',user:'#4fd1e0'};
-function afterData(){renderCount();refreshMapData();evaluate();renderSet();if(S.view==='zones')renderZonesView()}
+function afterData(){renderCount();renderData();evaluate();renderSet()}
 
 /* ---------- sound / voice ---------- */
 let ac=null,acAt=0,hiddenAt=0,quietUntil=0,lastBeep=0,fixAt=0,voices=[];
@@ -449,7 +450,7 @@ function finishZone(now){
   LS.set('abg_hist',h.slice(0,100));
   alertOut(t('zv_out',{avg:Math.round(avg),lim})+' '+t(ok?'zv_ok':'zv_bad'),ok?1:3,ok?660:1300,[200]);
   msg(t('zv_out',{avg:Math.round(avg),lim}));
-  zone=null;renderZone();if(S.view==='zones')renderZonesView();
+  zone=null;renderZone();
 }
 
 /* continuous radar-detector beeping */
@@ -467,12 +468,12 @@ setInterval(()=>{
 },60);
 
 /* ---------- render ---------- */
-function renderCount(){$('#count').textContent=t('camsChip',{n:allCams().filter(c=>!c.zone).length});const h=$('#mhint');if(h)h.textContent=t('mapInfo',{n:allCams().filter(c=>!c.zone).length,z:zones.length})}
+function renderCount(){$('#count').textContent=t('camsChip',{n:allCams().filter(c=>!c.zone).length})}
 function renderAll(){renderCard();renderZone();if(!raf)draw()}
 function renderCard(){
   const sp=Math.round(spd*3.6),over=!!(next&&next.c.max&&!next.c.zone&&sp>next.c.max+3&&(st.get(next.c.id)||{}).stage>0);
-  $('#spd').textContent=sp;$('#mspd').textContent=sp;
-  $('#speedBox').classList.toggle('over',over);$('#mspeed').classList.toggle('over',over);
+  $('#spd').textContent=sp;
+  $('#speedBox').classList.toggle('over',over);
   const lim=$('#lim'),set3=(a,b,c)=>{$('#ctype').textContent=a;const cd=$('#cdist');cd.textContent=b;cd.classList.toggle('txt',!/\d/.test(b)||b.length>9);$('#ceta').textContent=c};
   if(!cams.list.length&&!pins.length&&!zones.length){set3(t('next'),'—',t('no_cams'));lim.className='sign none';lim.textContent='–'}
   else if(!running&&!last){set3(t('next'),'—',t('idle'));lim.className='sign none';lim.textContent='–'}
@@ -533,291 +534,36 @@ function loop(){draw();raf=requestAnimationFrame(loop)}
 new ResizeObserver(()=>draw()).observe(cv);
 function renderLegend(){$('#legend').innerHTML=['speed','avg','red','mobile','user'].map(k=>'<span><i style="background:'+COL[k]+'"></i>'+esc(t(k))+'</span>').join('')}
 
-/* ---------- views ---------- */
-let mapOn=false;
-function setView(v){
-  if(!['radar','map','zones'].includes(v))v='radar';
-  S.view=v;save();mapOn=v==='map';
-  document.body.classList.remove('view-radar','view-map','view-zones');document.body.classList.add('view-'+v);
-  $('#scope').hidden=v!=='radar';$('#mapView').hidden=v!=='map';$('#zonesView').hidden=v!=='zones';
-  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
-  if(v==='map'&&initMap())setTimeout(()=>{map.resize();if(last&&follow)mapUpdate(true)},60);
-  if(v==='zones')renderZonesView();
-  if(v==='radar')setTimeout(draw,30);
-}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view)});
-
-/* zones list + history */
-let zTab='zones';
-function renderZonesView(){
-  const box=$('#zlist');
-  $$('#zTabs button').forEach(b=>b.classList.toggle('on',b.dataset.zt===zTab));
-  $('#ztZones').textContent=t('zl_zones');$('#ztHist').textContent=t('zl_hist');$('#zq').placeholder=t('zl_search');
-  $('#zq').hidden=zTab!=='zones';
-  if(zTab==='hist'){
-    const h=LS.get('abg_hist',[]);$('#zinfo').textContent='';
-    if(!h.length){box.innerHTML='<div class="empty">'+esc(t('zl_noHist'))+'</div>';return}
-    box.innerHTML=h.map((x,i)=>'<button class="hrow" data-h="'+i+'"><div class="hh"><span>'+esc(x.road)+' · '+esc(x.desc)+(x.demo?' · '+esc(t('demoChip')):'')+'</span><b class="'+(x.avg>x.lim?'bad':'good')+'">'+esc(Math.round(x.avg))+' / '+esc(x.lim)+'</b></div><small>'+esc(fmtDate(x.ts))+' · '+esc(t('h_line',{dur:fmtSec(x.dur),vmax:x.vmax}))+'</small><div class="hg"></div></button>').join('')+'<div class="btns"><button class="btn danger" id="hClr">'+esc(t('histClear'))+'</button></div>';
-    return;
-  }
-  $('#zinfo').textContent=t('zl_info',{n:zones.length,d:zMeta.v?fmtDay(zMeta.v):'—'});
-  const q=$('#zq').value.trim().toLowerCase(),h=LS.get('abg_hist',[]),lastBy={};
-  for(const x of h)if(!lastBy[x.id])lastBy[x.id]=x;
-  const list=zones.filter(z=>!q||[z.road,z.roadL,z.desc,z.s.name,z.e.name,z.s.nameL,z.e.nameL].join(' ').toLowerCase().includes(q));
-  if(!list.length){box.innerHTML='<div class="empty">'+esc(t('zl_none'))+'</div>';return}
-  const groups=new Map();for(const z of list){if(!groups.has(z.road))groups.set(z.road,[]);groups.get(z.road).push(z)}
-  let html='';
-  for(const[road,zs]of groups){
-    html+='<div class="zgrp">'+esc(road)+' · '+esc(zonesTxt(zs.length))+'</div>';
-    for(const z of zs){const lh=lastBy[z.id];html+='<button class="zrow" data-z="'+esc(z.id)+'"><span class="zs">'+esc(zl(z))+'</span><span class="zm"><div>'+esc(z.desc)+'</div><small>'+esc(fmtDist(z.len))+' · '+esc(t('dir_'+z.dir))+(z.s.km?' · km '+esc(z.s.km):'')+'</small></span>'+(lh?'<span class="zl">'+esc(t('zl_last'))+'<b class="'+(lh.avg>lh.lim?'bad':'')+'">'+esc(Math.round(lh.avg))+'</b></span>':'')+'</button>'}
-  }
-  box.innerHTML=html;
-}
-function graphSVG(x){
-  const s=x.smp||[];if(s.length<2)return'';
-  const W=320,H=90,mx=Math.max(x.lim+10,...s.map(p=>p[1])),X=v=>(v/Math.max(1,x.dur)*W).toFixed(1),Y=v=>(H-4-v/mx*(H-10)).toFixed(1);
-  return'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><line x1="0" x2="'+W+'" y1="'+Y(x.lim)+'" y2="'+Y(x.lim)+'" stroke="#e3342f" stroke-dasharray="5 4" stroke-width="1.5"/><polyline fill="none" stroke="#4fd1e0" stroke-width="2" points="'+s.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'"/></svg>';
-}
-$('#zTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-zt]');if(!b)return;zTab=b.dataset.zt;renderZonesView()});
-$('#zq').addEventListener('input',()=>renderZonesView());
-$('#zlist').addEventListener('click',e=>{
-  if(e.target.closest('#hClr')){LS.set('abg_hist',[]);renderZonesView();return}
-  const hr=e.target.closest('.hrow');
-  if(hr){const x=LS.get('abg_hist',[])[+hr.dataset.h],g=hr.querySelector('.hg');if(x&&g)g.innerHTML=g.innerHTML?'':graphSVG(x);return}
-  const zr=e.target.closest('.zrow');
-  if(zr){const z=zones.find(q=>q.id===zr.dataset.z);if(!z)return;setView('map');if(!map)return;follow=false;$('#recenter').hidden=!last;setTimeout(()=>{map.resize();fitLine(z.line,{top:60,bottom:60});const m=z.line[Math.floor(z.line.length/2)];openPop([m[1],m[0]],zonePopup(z))},120)}
-});
-
-/* ---------- map: MapLibre + OpenFreeMap (free, no API key) ---------- */
-let map=null,meMk=null,follow=true,mapCams=[],popup=null,themeNow='';
-const BGB=[[22.35,41.23],[28.62,44.22]];
-const STYLE={light:'https://tiles.openfreemap.org/styles/liberty',dark:'https://tiles.openfreemap.org/styles/dark'};
-const theme=()=>S.mapTheme==='light'||S.mapTheme==='dark'?S.mapTheme:((h=>h>=19||h<7)(new Date().getHours())?'dark':'light');
-const backupStyle=dark=>({version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}},layers:[{id:'osm',type:'raster',source:'osm',paint:dark?{'raster-brightness-max':.62,'raster-saturation':-.35,'raster-contrast':.12}:{}}]});
-let styleT=0,styleOK=false,usingBackup=false;
-function loadStyle(){styleOK=false;clearTimeout(styleT);if(!usingBackup)styleT=setTimeout(()=>{if(!styleOK&&map){usingBackup=true;map.setStyle(backupStyle(themeNow==='dark'),{diff:false})}},8000);map.setStyle(usingBackup?backupStyle(themeNow==='dark'):STYLE[themeNow],{diff:false})}
-function initMap(){
-  if(map)return true;
-  if(!window.maplibregl){msg(t('mapNet'));return false}
-  themeNow=theme();
-  const o={container:'map',style:{version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#0c151d'}}]},attributionControl:{compact:true},maxPitch:60,dragRotate:true,touchPitch:true};
-  if(last){o.center=[last.lon,last.lat];o.zoom=15}else{o.center=[25.48,42.73];o.zoom=6}
-  try{map=new maplibregl.Map(o)}catch(e){console.warn('map',e);map=null;msg(t('mapFail'));return false}
-  if(!last)map.fitBounds(BGB,{padding:20,duration:0});
-  map.on('style.load',onStyle);
-  loadStyle();
-  map.on('movestart',e=>{if(e&&e.originalEvent){follow=false;$('#recenter').hidden=!last}});
-  map.on('click',onMapClick);
-  map.on('error',e=>console.warn('map error',e&&e.error&&e.error.message));
-  return true;
-}
-function onStyle(){
-  if(map.getStyle().name!==undefined||map.getStyle().layers.length>1){styleOK=true;clearTimeout(styleT)}
-  try{
-    const tf=S.lang==='bg'?['coalesce',['get','name:bg'],['get','name']]:['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']];
-    for(const l of map.getStyle().layers||[]){if(l.type!=='symbol')continue;const v=map.getLayoutProperty(l.id,'text-field');if(v&&JSON.stringify(v).includes('name'))map.setLayoutProperty(l.id,'text-field',tf)}
-  }catch(e){console.warn('labels',e)}
-  addOverlays();
-}
-function addOverlays(){
-  if(!map)return;
-  const dark=themeNow==='dark',src=(id,data)=>{if(!map.getSource(id))map.addSource(id,{type:'geojson',data})},add=l=>{if(!map.getLayer(l.id))map.addLayer(l)},lay={'line-cap':'round','line-join':'round'};
-  src('zones',zonesGeo());src('routes',routesGeo());src('cams',camsGeo());
-  add({id:'zones-line',type:'line',source:'zones',layout:lay,paint:{'line-color':'#6f9dff','line-width':['interpolate',['linear'],['zoom'],6,2.5,12,5,17,9],'line-opacity':.9}});
-  add({id:'route-alt',type:'line',source:'routes',filter:['==',['get','sel'],0],layout:lay,paint:{'line-color':dark?'#7d8fa1':'#8193a8','line-width':['interpolate',['linear'],['zoom'],8,4,16,9],'line-opacity':.95}});
-  add({id:'route-case',type:'line',source:'routes',filter:['==',['get','sel'],1],layout:lay,paint:{'line-color':'#06323a','line-width':['interpolate',['linear'],['zoom'],8,7,16,14]}});
-  add({id:'route-main',type:'line',source:'routes',filter:['==',['get','sel'],1],layout:lay,paint:{'line-color':dark?'#4fd1e0':'#12a4bb','line-width':['interpolate',['linear'],['zoom'],8,4.5,16,9]}});
-  add({id:'cams-c',type:'circle',source:'cams',paint:{'circle-color':['match',['get','t'],'speed','#e3342f','avg','#6f9dff','red','#ff8a3d','mobile','#ff5fa2','user','#4fd1e0','#ffffff'],'circle-radius':['interpolate',['linear'],['zoom'],5,2.5,9,4,13,6.5,17,9],'circle-stroke-width':1.5,'circle-stroke-color':dark?'#0b1218':'#ffffff'}});
-}
-const zonesGeo=()=>({type:'FeatureCollection',features:zones.map((z,i)=>({type:'Feature',properties:{i},geometry:{type:'LineString',coordinates:z.line.map(p=>[p[1],p[0]])}}))});
-function camsGeo(){mapCams=allCams();return{type:'FeatureCollection',features:mapCams.map((c,i)=>({type:'Feature',properties:{i,t:c.t},geometry:{type:'Point',coordinates:[c.lon,c.lat]}}))}}
-const routesGeo=()=>({type:'FeatureCollection',features:routeOpts.map((o,i)=>({type:'Feature',properties:{i,sel:i===selRoute?1:0},geometry:{type:'LineString',coordinates:o.co.map(p=>[p[1],p[0]])}}))});
-function setSrc(id,data){const sc=map&&map.getSource(id);if(sc)sc.setData(data)}
-function refreshMapData(){if(!map)return;setSrc('zones',zonesGeo());setSrc('cams',camsGeo())}
-function refreshRoutes(){if(map)setSrc('routes',routesGeo())}
-function pop(title,lines){const d=document.createElement('div'),b=document.createElement('b');b.textContent=title;d.appendChild(b);for(const l of lines){if(!l)continue;const p=document.createElement('div');p.className='pm';p.textContent=l;d.appendChild(p)}return d}
-function zonePopup(z){return pop(z.road+' · '+z.desc,[t('dir_'+z.dir)+' · '+fmtDist(z.len),t('zLimits',{car:z.lim.car||'–',truck:z.lim.truck||'–',bus:z.lim.bus||'–',moto:z.lim.moto||'–'}),z.s.km?'km '+z.s.km+' → '+z.e.km:'',z.ver?t('verified',{d:fmtDay(z.ver)}):''])}
-function camPopup(c){if(c.zone){const z=zones.find(x=>x.id===c.zone);if(z)return zonePopup(z)}return pop(t(typeKey(c)),[c.max?t('limitX',{v:c.max}):'',c.t==='mobile'?t('repMobileS'):''])}
-function routeBtn(d){const b=document.createElement('button');b.className='btn pri popbtn';b.textContent=t('routeHere');b.onclick=()=>{closePop();pickDest(d)};return b}
-function openPop(ll,el,d){closePop();if(d&&!nav)el.appendChild(routeBtn(d));popup=new maplibregl.Popup({closeButton:true,maxWidth:'290px',offset:12}).setLngLat(ll).setDOMContent(el).addTo(map)}
-function closePop(){if(popup){popup.remove();popup=null}}
-function onMapClick(e){
-  const p=e.point,box=[[p.x-14,p.y-14],[p.x+14,p.y+14]],ids=['cams-c','route-alt','zones-line'].filter(id=>map.getLayer(id));
-  const fs=ids.length?map.queryRenderedFeatures(box,{layers:ids}):[];
-  const f=fs.find(x=>x.layer.id==='cams-c')||fs.find(x=>x.layer.id==='route-alt')||fs.find(x=>x.layer.id==='zones-line');
-  if(f&&f.layer.id==='cams-c'){const c=mapCams[+f.properties.i];if(c)openPop(e.lngLat,camPopup(c),{name:t(typeKey(c)),sub:'',lat:c.lat,lon:c.lon});return}
-  if(f&&f.layer.id==='route-alt'){selRoute=+f.properties.i;refreshRoutes();showRouteSheet();return}
-  const ll={lat:e.lngLat.lat,lon:e.lngLat.lng};
-  if(f&&f.layer.id==='zones-line'){const z=zones[+f.properties.i];if(z)openPop(e.lngLat,zonePopup(z),{name:z.road+' · '+z.desc,sub:'',lat:ll.lat,lon:ll.lon});return}
-  if(nav){closePop();return}
-  const sub=ll.lat.toFixed(5)+', '+ll.lon.toFixed(5);openPop(e.lngLat,pop(t('pinned'),[sub]),{name:t('pinned'),sub,lat:ll.lat,lon:ll.lon});
-}
-function fitLine(co,pad){
-  let a=90,b=-90,c=180,d=-180;for(const p of co){if(p[0]<a)a=p[0];if(p[0]>b)b=p[0];if(p[1]<c)c=p[1];if(p[1]>d)d=p[1]}
-  const H=map.getContainer().clientHeight||400,P=Object.assign({top:80,bottom:40,left:30,right:30},pad||{});
-  if(P.top+P.bottom>H-60){const k=(H-60)/(P.top+P.bottom);P.top=Math.round(P.top*k);P.bottom=Math.round(P.bottom*k)}
-  map.fitBounds([[c,a],[d,b]],{padding:P,bearing:0,pitch:0,duration:600,maxZoom:16});
-}
-function mapUpdate(force){
-  if(!map||!mapOn||!last)return;
-  if(!meMk){const el=document.createElement('div');el.className='me';el.innerHTML='<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#4fd1e0" opacity=".3"/><path d="M17 5 L26 27 L17 22 L8 27 Z" fill="#fff" stroke="#0f171e" stroke-width="1.5" stroke-linejoin="round"/></svg>';meMk=new maplibregl.Marker({element:el,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([last.lon,last.lat]).addTo(map)}
-  meMk.setLngLat([last.lon,last.lat]);meMk.setRotation(hdg||0);
-  if(!follow)return;
-  const H=map.getContainer().clientHeight||400;
-  if(nav)map.easeTo({center:[last.lon,last.lat],zoom:spd>25?15:spd>13?16:17,bearing:hdg==null?map.getBearing():hdg,pitch:50,padding:{top:Math.round(H*.42),bottom:0,left:0,right:0},duration:force?0:950,easing:x=>x});
-  else map.easeTo({center:[last.lon,last.lat],zoom:force?Math.max(map.getZoom(),15):map.getZoom(),bearing:0,pitch:0,padding:{top:0,bottom:0,left:0,right:0},duration:force?0:800});
-}
-$('#bgBtn').onclick=()=>{if(!initMap())return;follow=false;$('#recenter').hidden=!last;map.fitBounds(BGB,{padding:20,bearing:0,pitch:0,duration:700})};
-$('#recenter').onclick=()=>{follow=true;$('#recenter').hidden=true;mapUpdate(true)};
-setInterval(()=>{if(map&&theme()!==themeNow){themeNow=theme();loadStyle()}},300000);
-
-/* ---------- search + routes + navigation ---------- */
-let qT=0,qCtl=null,resItems=[],routeOpts=[],selRoute=0,destP=null;
-$('#q').addEventListener('input',()=>{clearTimeout(qT);const v=$('#q').value.trim();$('#qx').hidden=!v;if(v.length<2){showRecent();return}qT=setTimeout(()=>search(v),350)});
-$('#q').addEventListener('focus',()=>{if(!$('#q').value.trim())showRecent()});
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&resItems[0])pickDest(resItems[0])});
-$('#qx').onclick=()=>{$('#q').value='';$('#qx').hidden=true;$('#results').hidden=true;if(!nav){routeOpts=[];refreshRoutes();$('#routeSheet').hidden=true}};
-async function search(v){
-  if(qCtl)qCtl.abort();qCtl=new AbortController();showResults(null,t('searching'));
-  let u='https://photon.komoot.io/api/?limit=7&bbox=22.3,41.2,28.7,44.25&q='+encodeURIComponent(v);
-  if(last)u+='&lat='+last.lat.toFixed(4)+'&lon='+last.lon.toFixed(4);
-  try{
-    const j=await(await fetch(u,{signal:qCtl.signal})).json();
-    const items=(j.features||[]).map(f=>{const p=f.properties||{},co=(f.geometry&&f.geometry.coordinates)||[0,0],street=[p.street,p.housenumber].filter(Boolean).join(' '),name=String(p.name||street||p.city||'?');
-      const sub=[p.name&&street?street:'',p.city||p.town||p.village||'',p.state||''].filter((x,i,a)=>x&&a.indexOf(x)===i&&x!==name).join(', ');return{name,sub,lat:+co[1],lon:+co[0]}}).filter(x=>isFinite(x.lat)&&isFinite(x.lon));
-    showResults(items,t('noRes'));
-  }catch(e){if(e.name!=='AbortError')showResults([],t('searchFail'))}
-}
-function showResults(items,empty){
-  const ul=$('#results');resItems=items||[];ul.hidden=false;
-  ul.innerHTML=resItems.length?resItems.map((r,i)=>'<li><button data-i="'+i+'">'+esc(r.name)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</button></li>').join(''):'<li class="empty">'+esc(empty||'')+'</li>';
-}
-function showRecent(){const rc=LS.get('abg_recent',[]);if(!rc.length){$('#results').hidden=true;resItems=[];return}showResults(rc,'')}
-$('#results').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pickDest(resItems[+b.dataset.i])});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.mtop'))$('#results').hidden=true});
-async function pickDest(d){
-  if(!d)return;
-  $('#results').hidden=true;$('#q').blur();$('#q').value=d.name;$('#qx').hidden=false;destP=d;
-  const rc=LS.get('abg_recent',[]).filter(x=>!(Math.abs(x.lat-d.lat)<1e-4&&Math.abs(x.lon-d.lon)<1e-4));
-  rc.unshift({name:d.name,sub:d.sub||'',lat:d.lat,lon:d.lon});LS.set('abg_recent',rc.slice(0,6));
-  if(!running)start();
-  if(!last){msg(t('waitGps'));const t0=Date.now();while(!last&&Date.now()-t0<20000)await new Promise(r=>setTimeout(r,300))}
-  if(!last){msg(t('noGpsYet'));return}
-  msg(t('routing'));
-  try{
-    const rs=await getRoutes(last,d);
-    routeOpts=rs.map(prepRoute).sort((a,b)=>a.dur-b.dur);selRoute=0;
-    showRouteSheet();drawRoutes(true);msg('');
-  }catch(e){console.warn('route',e);msg(t('routeFail'))}
-}
-async function getRoutes(a,b){
-  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
-  try{
-    const u='https://router.project-osrm.org/route/v1/driving/'+a.lon.toFixed(6)+','+a.lat.toFixed(6)+';'+(+b.lon).toFixed(6)+','+(+b.lat).toFixed(6)+'?overview=full&geometries=geojson&steps=true&alternatives=3';
-    const j=await(await fetch(u,{signal:ctl.signal})).json();
-    if(j.code!=='Ok'||!j.routes||!j.routes.length)throw new Error(j.code||'no route');
-    return j.routes;
-  }finally{clearTimeout(to)}
-}
-function prepRoute(r){
-  const co=r.geometry.coordinates.map(c=>[c[1],c[0]]),n=co.length,kx=Math.cos(co[0][0]*rad)*111320,ky=110540,xy=co.map(c=>[c[1]*kx,c[0]*ky]),cum=[0];
-  let a=90,b=-90,c1=180,d1=-180;
-  for(let i=0;i<n;i++){if(i)cum.push(cum[i-1]+Math.hypot(xy[i][0]-xy[i-1][0],xy[i][1]-xy[i-1][1]));const p=co[i];if(p[0]<a)a=p[0];if(p[0]>b)b=p[0];if(p[1]<c1)c1=p[1];if(p[1]>d1)d1=p[1]}
-  const steps=[];let si=0;
-  for(const leg of r.legs||[])for(const s of leg.steps||[]){
-    const m=s.maneuver||{},lc=m.location||[co[0][1],co[0][0]],px=lc[0]*kx,py=lc[1]*ky;let bi=si,bd=1e18;
-    for(let i=si;i<Math.min(n,si+6000);i++){const dd=(xy[i][0]-px)**2+(xy[i][1]-py)**2;if(dd<bd){bd=dd;bi=i}}
-    si=bi;steps.push({type:m.type||'',mod:m.modifier||'',exit:m.exit||0,name:String(s.name||''),idx:bi,cum:cum[bi]});
-  }
-  const camPos=new Map();let nc=0,nz=0;const mg=.004;
+/* ---------- one simple screen: no map, no navigation ---------- */
+const mapOn=false;
+function refreshMapData(){}function mapUpdate(){}function navUpdate(){}function endNav(){nav=null}
+/* new / recently added cameras */
+const DAY=864e5;
+function camDate(c){return c.d||''}
+function newCams(){
+  const now=Date.now(),newIds=new Set(cams.newIds||[]),out=[];
   for(const c of allCams()){
-    if(c.lat<a-mg||c.lat>b+mg||c.lon<c1-mg||c.lon>d1+mg)continue;
-    const px=c.lon*kx,py=c.lat*ky;let bd=1e18,bi=0,bt=0;
-    for(let i=0;i<n-1;i++){const A=xy[i],B=xy[i+1];if((A[0]-px>300&&B[0]-px>300)||(px-A[0]>300&&px-B[0]>300)||(A[1]-py>300&&B[1]-py>300)||(py-A[1]>300&&py-B[1]>300))continue;const rr=segDT(px,py,A,B);if(rr[0]<bd){bd=rr[0];bi=i;bt=rr[1]}}
-    if(bd>(c.zone?40:30))continue;
-    const br=brgXY(xy[bi],xy[bi+1]);
-    if(c.dir!=null&&(c.zone||S.dirOnly)&&adiff(c.dir,br)>(c.zone?70:100))continue;
-    camPos.set(c.id,{pos:cum[bi]+bt*(cum[bi+1]-cum[bi]),br});
-    if(c.zone){if(c.role==='from')nz++}else nc++;
+    if(c.zone)continue;
+    const d=camDate(c),age=d?(now-new Date(d).getTime())/DAY:1e9;
+    if(newIds.has(c.id)||age<=120)out.push({c,d,age,fresh:newIds.has(c.id)});
   }
-  return{co,xy,kx,ky,cum,steps,camPos,nc,nz,total:cum[n-1]||1,dur:r.duration,dist:r.distance};
+  out.sort((a,b)=>(b.fresh-a.fresh)||(a.age-b.age));
+  return out;
 }
-function drawRoutes(fit){
-  if(!map)return;refreshRoutes();const sr=routeOpts[selRoute];
-  if(fit&&sr){follow=false;$('#recenter').hidden=false;const R=map.getContainer().getBoundingClientRect(),pn=$('#routeSheet .panel'),over=pn&&!$('#routeSheet').hidden?Math.max(0,R.bottom-(innerHeight-pn.offsetHeight)):0;fitLine(sr.co,{top:80,bottom:over+30})}
+function renderData(){
+  const el=$('#dataLine');if(!el)return;
+  const n=allCams().filter(c=>!c.zone).length,ts=Math.max(cams.ts||0,0),nn=newCams().length;
+  el.textContent=t('dataLine',{n,z:zones.length,d:ts?fmtAgo(ts):t('never'),k:nn});
 }
-function showRouteSheet(){
-  let few=0;routeOpts.forEach((o,i)=>{if(o.nc+o.nz<routeOpts[few].nc+routeOpts[few].nz)few=i});
-  $('#rTitle').textContent=t('routesTo',{n:destP?destP.name:''});
-  $('#routeList').innerHTML=routeOpts.map((o,i)=>'<button class="ropt'+(i===selRoute?' on':'')+'" data-r="'+i+'"><b>'+esc(fmtDur(o.dur))+'</b><span class="meta">'+esc(fmtDist(o.dist))+' · '+esc(camsTxt(o.nc))+' · '+esc(zonesTxt(o.nz))+'</span><br>'+(i===0?'<span class="badge c">'+esc(t('fastest'))+'</span>':'')+(routeOpts.length>1&&i===few&&o.nc+o.nz<routeOpts[0].nc+routeOpts[0].nz?'<span class="badge">'+esc(t('fewest'))+'</span>':'')+'</button>').join('')+'<button class="go" id="rGo">'+esc(t('goNav'))+'</button><p class="note">'+esc(t('noTraffic'))+'</p>';
-  $('#routeSheet').hidden=false;
+function fmtAgo(ts){const m=Math.round((Date.now()-ts)/60000);if(m<2)return t('justNow');if(m<60)return t('minAgo',{m});const h=Math.round(m/60);if(h<24)return t('hAgo',{h});return fmtDay(ts)}
+function renderNewSheet(){
+  const list=newCams(),box=$('#newList');
+  $('#newTitle').textContent=t('newTitle');
+  if(!list.length){box.innerHTML='<p class="note">'+esc(t('newNone'))+'</p>';return}
+  box.innerHTML=list.slice(0,80).map(x=>{const c=x.c,dk=last?fmtDist(dist(last.lat,last.lon,c.lat,c.lon)):'';
+    return '<a class="nrow" href="https://maps.google.com/?q='+c.lat.toFixed(6)+','+c.lon.toFixed(6)+'" target="_blank" rel="noopener"><span class="nd" style="background:'+(COL[c.t]||'#fff')+'"></span><span class="nm"><b>'+esc(t(typeKey(c)))+(c.max?' · '+esc(c.max)+' km/h':'')+'</b><small>'+(x.fresh?esc(t('newBadge'))+' · ':'')+(x.d?esc(t('addedOn',{d:fmtDay(x.d)})):'')+(dk?' · '+esc(t('fromYou',{d:dk})):'')+'</small></span><span class="ngo">'+esc(t('onMap'))+'</span></a>'}).join('')+'<p class="note">'+esc(t('newNote'))+'</p>';
 }
-$('#routeList').addEventListener('click',e=>{
-  if(e.target.closest('#rGo')){startNav();return}
-  const b=e.target.closest('.ropt');if(b){selRoute=+b.dataset.r;showRouteSheet();drawRoutes(true)}
-});
-$('#rX').onclick=()=>{$('#routeSheet').hidden=true;if(!nav){routeOpts=[];refreshRoutes()}};
-function startNav(){
-  const o=routeOpts[selRoute];if(!o)return;
-  nav=Object.assign(o,{idx:0,pos:0,off:0,lastRe:Date.now(),dest:destP,busy:false});
-  for(const s of nav.steps)s.a1=s.a2=s.a3=0;
-  routeOpts=[nav];selRoute=0;$('#routeSheet').hidden=true;drawRoutes(false);
-  $('#searchBox').hidden=true;$('#results').hidden=true;$('#navBanner').hidden=false;$('#navFoot').hidden=false;$('#mhint').hidden=true;$('#bgBtn').hidden=true;
-  follow=true;$('#recenter').hidden=true;
-  if(!running)start();unlock();st.clear();navUpdate();evaluate();mapUpdate(true);
-  const s0=nav.steps[0];say((s0&&s0.type==='depart'?stepText(s0)+'. ':'')+t('navStart',{d:fmtDur(nav.dur)}));
-}
-function endNav(){
-  nav=null;routeOpts=[];refreshRoutes();closePop();if(map){map.setPadding({top:0,bottom:0,left:0,right:0});map.easeTo({bearing:0,pitch:0,duration:500})}
-  $('#navBanner').hidden=true;$('#navFoot').hidden=true;$('#searchBox').hidden=false;$('#mhint').hidden=false;$('#bgBtn').hidden=false;$('#q').value='';$('#qx').hidden=true;
-}
-$('#navEnd').onclick=()=>{endNav();st.clear();evaluate();renderAll()};
-const MOD={bg:{left:'наляво',right:'надясно','slight left':'леко наляво','slight right':'леко надясно','sharp left':'рязко наляво','sharp right':'рязко надясно',straight:'направо',uturn:'обратно'},en:{left:'left',right:'right','slight left':'slightly left','slight right':'slightly right','sharp left':'sharp left','sharp right':'sharp right',straight:'straight',uturn:'around'}};
-const ORD={bg:['','първия','втория','третия','четвъртия','петия','шестия','седмия'],en:['','first','second','third','fourth','fifth','sixth','seventh']};
-function stepText(s){
-  const bg=S.lang==='bg',m=(MOD[S.lang]||MOD.en)[s.mod]||'',side=s.mod.includes('left')?(bg?'вляво':'left'):s.mod.includes('right')?(bg?'вдясно':'right'):(bg?'направо':'straight'),nm=s.name?(bg?' по ':' onto ')+s.name:'',to=s.name?(bg?' към ':' towards ')+s.name:'';
-  switch(s.type){
-    case'depart':return bg?'Тръгни'+nm:'Head out'+(s.name?' on '+s.name:'');
-    case'arrive':return bg?'Пристигате':'You will arrive';
-    case'roundabout':case'rotary':case'roundabout turn':{const o=(ORD[bg?'bg':'en'][s.exit])||(s.exit?s.exit+'.':'');return bg?'На кръговото вземи '+(o||'')+' изход'+to:'At the roundabout take the '+(o||'')+' exit'+nm}
-    case'fork':return bg?'Дръж се '+side+to:'Keep '+side+to;
-    case'on ramp':return bg?'Поеми по отбивката '+side+to:'Take the ramp on the '+side+to;
-    case'off ramp':return bg?'Излез '+side+to:'Take the exit on the '+side+to;
-    case'merge':return bg?'Влез в движението'+nm:'Merge'+nm;
-    case'end of road':case'turn':return s.mod==='uturn'?(bg?'Направи обратен завой':'Make a U-turn'):s.mod==='straight'?(bg?'Продължи направо'+nm:'Continue straight'+nm):(bg?'Завий '+m+nm:'Turn '+m+nm);
-    default:return(bg?'Продължи':'Continue')+(s.mod&&s.mod!=='straight'&&s.mod!=='uturn'?' '+m:'')+nm;
-  }
-}
-const ARW={straight:0,'slight right':40,right:90,'sharp right':135,uturn:180,'sharp left':-135,left:-90,'slight left':-40};
-const lowerFirst=s=>s?s[0].toLowerCase()+s.slice(1):s;
-function sayNav(txt,force){if(!force&&performance.now()<quietUntil-300)return false;if(NATIVE)nbeep('chime');else tone(660,.07,.15);say(txt);return true}
-function navUpdate(){
-  if(!nav||!last)return;
-  const px=last.lon*nav.kx,py=last.lat*nav.ky,xy=nav.xy,a0=Math.max(0,nav.idx-5),a1=Math.min(xy.length-2,nav.idx+800);
-  let bi=-1,bd=1e18,bt=0;
-  for(let i=a0;i<=a1;i++){const r=segDT(px,py,xy[i],xy[i+1]);if(r[0]<bd){bd=r[0];bi=i;bt=r[1]}}
-  if(bi<0)return;
-  if(bd>Math.max(45,last.acc*1.5)){nav.off++;if(nav.off>=3&&Date.now()-nav.lastRe>12000)reroute()}
-  else{nav.off=0;nav.idx=bi;nav.pos=nav.cum[bi]+bt*(nav.cum[bi+1]-nav.cum[bi])}
-  const remain=Math.max(0,nav.total-nav.pos);
-  if(remain<35&&nav.off===0){sayNav(t('arrived'),true);msg(t('arrived'));endNav();return}
-  let s=nav.steps.find(x=>x.cum>nav.pos+3&&x.type!=='depart');if(!s)s=nav.steps[nav.steps.length-1];if(!s)return;
-  const dS=Math.max(0,s.cum-nav.pos);
-  $('#navDist').textContent=fmtDist(dS);$('#navText').textContent=stepText(s);
-  $('#navArrow').style.transform='rotate('+(s.type==='arrive'?0:(ARW[s.mod]||0))+'deg)';
-  const left=nav.dur*remain/nav.total;
-  $('#navFoot').textContent=t('etaLine',{t:fmtClock(Date.now()+left*1000),d:fmtDur(left),k:fmtDist(remain)});
-  const far=spd>22?1500:600,mid=spd>22?500:200;
-  if(!s.a1&&dS<=far&&dS>mid+150){if(sayNav(t('inD',{d:sayDist(dS)})+' '+lowerFirst(stepText(s))))s.a1=1}
-  else if(!s.a2&&dS<=mid&&dS>80){if(sayNav(t('inD',{d:sayDist(dS)})+' '+lowerFirst(stepText(s)))){s.a2=1;s.a1=1}}
-  else if(!s.a3&&dS<=60&&s.type!=='arrive'){if(sayNav(stepText(s))){s.a3=1;s.a2=1;s.a1=1}}
-}
-async function reroute(){
-  if(!nav||nav.busy||!last)return;nav.busy=true;nav.lastRe=Date.now();sayNav(t('rerouting'),true);
-  const d=nav.dest;
-  try{const rs=await getRoutes(last,d);if(!nav)return;const o=prepRoute(rs[0]);nav=Object.assign(o,{idx:0,pos:0,off:0,lastRe:Date.now(),dest:d,busy:false});routeOpts=[nav];selRoute=0;drawRoutes(false);st.clear()}
-  catch(e){if(nav)nav.busy=false}
-}
+$('#dataLine').onclick=()=>{renderNewSheet();$('#newSheet').hidden=false};
 
 /* ---------- start / stop ---------- */
 async function keepAwake(){try{if('wakeLock'in navigator&&document.visibilityState==='visible')wake=await navigator.wakeLock.request('screen')}catch(e){}}
@@ -830,10 +576,10 @@ function start(){
   unlock();
   if(!('geolocation'in navigator)){msg(t('nogeo'));return}
   setRunning(true);$('#gps').textContent=t('gps_wait');$('#gps').className='chip';
-  if(NATIVE){startNativeWatch();keepAwake();beep(1,880);msg(t('started'));if(!cams.list.length||Date.now()-cams.ts>7*864e5)update(!!cams.list.length);return}
+  if(NATIVE){startNativeWatch();keepAwake();beep(1,880);msg(t('started'));if(!cams.list.length||Date.now()-cams.ts>6*3600e3)update(!!cams.list.length);return}
   watchId=navigator.geolocation.watchPosition(onPos,e=>{$('#gps').textContent=e.code===1?t('gps_den'):t('gps_wait');$('#gps').className='chip bad';if(e.code===1){msg(t('denied'));stop()}},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
   keepAwake();beep(1,880);msg(t('started'));
-  if(!cams.list.length||Date.now()-cams.ts>7*864e5)update(!!cams.list.length);
+  if(!cams.list.length||Date.now()-cams.ts>6*3600e3)update(!!cams.list.length);
 }
 function stopTracking(){
   if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
@@ -843,7 +589,7 @@ function stopTracking(){
   setRunning(false);st.clear();zone=null;next=null;spd=0;aheadList=[];nearby=[];resetVoice();document.body.classList.remove('alert','pulse');
   $('#gps').textContent=t('gps_off');$('#gps').className='chip';
 }
-function stop(){stopTracking();if(nav)endNav();renderAll()}
+function stop(){stopTracking();renderAll()}
 $('#go').onclick=()=>running?stop():start();
 $('#range').onclick=()=>{S.range=S.range===1?3:S.range===3?6:1;save();$('#range').textContent=S.range+' '+t('km');draw()};
 
@@ -875,17 +621,11 @@ function demoZone(){
   for(const z of zones){const d=dist(ref.lat,ref.lon,z.s.lat,z.s.lon);if(d<bd){bd=d;best=z}}
   follow_([dest(best.s.lat,best.s.lon,(best.br0+180)%360,3500)].concat(best.line,[dest(best.e.lat,best.e.lon,best.br1,600)]),(zl(best)+12)/3.6);
 }
-function demoRoute(){
-  if(!nav)return;closeSheets();stopTracking();
-  nav.idx=0;nav.pos=0;nav.off=0;for(const s of nav.steps)s.a1=s.a2=s.a3=0;
-  follow=true;follow_(nav.co.slice(),25);
-}
-
 /* ---------- report ---------- */
 const rep=$('#repSheet'),set=$('#setSheet');
-function closeSheets(){rep.hidden=true;set.hidden=true}
-document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===rep||e.target===set)closeSheets()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheets();$('#results').hidden=true}});
+function closeSheets(){rep.hidden=true;set.hidden=true;$('#newSheet').hidden=true}
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===rep||e.target===set||e.target===$('#newSheet'))closeSheets()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 $('#report').onclick=()=>{$('#repTitle').textContent=t('repTitle');for(const k of['repFixedT','repFixedS','repMobileT','repMobileS'])$('#'+k).textContent=t(k);rep.hidden=false};
 function addPin(kind){
   closeSheets();if(!last){msg(t('need_gps'));return}
@@ -905,11 +645,10 @@ function renderSet(){
   '<div class="row"><span>'+esc(t('lang'))+'</span>'+seg('lang',[['bg','БГ'],['en','EN']])+'</div>'+
   '<div class="row"><span>'+esc(t('veh'))+'</span>'+seg('veh',[['car',t('car')],['truck',t('truck')],['bus',t('bus')],['moto',t('moto')]])+'</div>'+
   '<div class="row"><span>'+esc(t('warn'))+'</span>'+seg('sec',[[60,'1 '+t('minu')],[120,'2 '+t('minu')],[180,'3 '+t('minu')]])+'</div>'+
-  '<div class="row"><span>'+esc(t('mapTheme'))+'</span>'+seg('mapTheme',[['auto',t('themeAuto')],['light',t('themeLight')],['dark',t('themeDark')]])+'</div>'+
   (NATIVE?'<h3>'+esc(t('bgTitleS'))+'</h3><p class="note">'+esc(t('bgNote'))+'</p><div class="btns"><button class="btn" id="b_bat">'+esc(t('bgBtn'))+'</button><button class="btn" id="b_ntest">'+esc(t('testNotif'))+'</button></div>':'')+'<h3>'+esc(t('sndTitle'))+'</h3><div class="btns"><button class="btn pri" id="b_snd">'+esc(t('sndTest'))+'</button>'+(NATIVE?'<button class="btn" id="b_tts">'+esc(t('ttsInstall'))+'</button>':'')+'</div><p class="note">'+esc(sndInfo())+'</p>'+(S.voice&&!voiceOK()?'<p class="note warnTxt">'+esc(t('noVoiceHelp'))+'</p>':'')+
   tg('voice',t('voice'))+tg('beep',t('beep'))+tg('cont',t('cont'))+tg('vib',t('vib'))+
   '<h3>'+esc(t('types'))+'</h3>'+tg('tSpeed',t('speed'))+tg('tAvg',t('avg'))+tg('tRed',t('red'))+tg('tMobile',t('mobile'))+tg('dirOnly',t('dirOnly'))+
-  '<h3>'+esc(t('demoTitle'))+'</h3><div class="btns"><button class="btn pri" id="b_dCam">'+esc(t('demoCam'))+'</button><button class="btn pri" id="b_dZone">'+esc(t('demoZone'))+'</button>'+(nav?'<button class="btn pri" id="b_dRoute">'+esc(t('demoRoute'))+'</button>':'')+'</div><p class="note">'+esc(t('demoNote'))+'</p>'+
+  '<h3>'+esc(t('demoTitle'))+'</h3><div class="btns"><button class="btn pri" id="b_dCam">'+esc(t('demoCam'))+'</button><button class="btn pri" id="b_dZone">'+esc(t('demoZone'))+'</button>'+'</div><p class="note">'+esc(t('demoNote'))+'</p>'+
   '<h3>'+esc(t('data'))+'</h3><div>'+esc(cams.ts?t('camData',{n:cams.list.length,d:cd}):t('never'))+'</div>'+
   '<div class="btns"><button class="btn" id="b_upd"'+(busy?' disabled':'')+'>'+esc(busy?t('updating'):t('updateBtn'))+'</button></div>'+
   '<div style="margin-top:10px">'+esc(t('zoneData',{n:zones.length,d:zMeta.v?fmtDay(zMeta.v):'—'}))+'</div><div class="btns"><button class="btn" id="b_zupd">'+esc(t('zonesBtn'))+'</button></div>'+
@@ -923,7 +662,7 @@ $('#openSet').onclick=()=>{loadVoices();set.hidden=false;renderSet()};
 $('#setPanel').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();if(k==='tAvg'||k==='tSpeed'||k==='tRed'||k==='tMobile'){afterData()}else evaluate()});
 $('#setPanel').addEventListener('click',async e=>{
   const sb=e.target.closest('[data-seg] button');
-  if(sb){const k=sb.parentNode.dataset.seg,v=sb.dataset.v;S[k]=k==='sec'?+v:v;save();if(k==='lang')applyLang();if(k==='veh'){buildZoneCams();afterData()}if(k==='mapTheme'&&map&&theme()!==themeNow){themeNow=theme();loadStyle()}renderSet();evaluate();renderAll();return}
+  if(sb){const k=sb.parentNode.dataset.seg,v=sb.dataset.v;S[k]=k==='sec'?+v:v;save();if(k==='lang')applyLang();if(k==='veh'){buildZoneCams();afterData()}renderSet();evaluate();renderAll();return}
   const id=e.target.id;
   if(id==='b_bat'){try{BGP&&BGP.openSettings()}catch(err){}return}
   if(id==='b_tts'){try{TTSP&&TTSP.openInstall()}catch(err){}return}
@@ -933,9 +672,8 @@ $('#setPanel').addEventListener('click',async e=>{
   else if(id==='b_zupd'){checkZones(false)}
   else if(id==='b_dCam')demoCam();
   else if(id==='b_dZone')demoZone();
-  else if(id==='b_dRoute')demoRoute();
   else if(id==='b_exp'){const txt=JSON.stringify(pins);$('#io').value=txt;let ok=false;
-    try{if(navigator.share){await navigator.share({title:'Antiradar BG',text:txt});ok=true}}catch(err){}
+    try{if(navigator.share){await navigator.share({title:'Радарче',text:txt});ok=true}}catch(err){}
     if(!ok){try{await navigator.clipboard.writeText(txt)}catch(err){}}
     msg(t('copied'))}
   else if(id==='b_imp'){try{const arr=JSON.parse($('#io').value);if(!Array.isArray(arr))throw 0;let n=0;
@@ -948,17 +686,15 @@ $('#setPanel').addEventListener('click',async e=>{
 let msgT=0;function msg(s){const m=$('#msg');m.textContent=s||'';clearTimeout(msgT);if(s)msgT=setTimeout(()=>{m.textContent=''},7000)}
 function applyLang(){
   document.documentElement.lang=S.lang;$('#go').textContent=running?t('stop'):t('start');$('#report').textContent=t('report');
-  $('#tRadar').textContent=t('tabRadar');$('#tMap').textContent=t('tabMap');$('#tZones').textContent=t('tabZones');
-  $('#q').placeholder=t('where');$('#recenter').textContent=t('recenter');$('#bgBtn').textContent=t('allBg');
   $('#range').textContent=S.range+' '+t('km');if(!running)$('#gps').textContent=t('gps_off');
-  renderLegend();renderCount();renderAll();if(S.view==='zones')renderZonesView();
-  if(map&&map.isStyleLoaded())onStyle();
+  renderLegend();renderCount();renderData();renderAll();
 }
 
 /* ---------- boot ---------- */
-applyLang();setView(S.view);draw();
+applyLang();draw();
 loadZones();
-if(navigator.onLine){if(!cams.list.length)update(false);else if(Date.now()-cams.ts>7*864e5)update(true)}
+if(navigator.onLine){if(!cams.list.length)update(false);else if(Date.now()-cams.ts>6*3600e3)update(true)}
+setInterval(()=>{if(navigator.onLine&&!busy&&Date.now()-cams.ts>6*3600e3)update(true);if(navigator.onLine&&Date.now()-LS.get('abg_zchk',0)>DAY)checkZones(true);renderData()},10*60e3);
 if(!NATIVE&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 nativeInit();
 })();

@@ -7,67 +7,30 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Antiradar BG">
-<meta name="description" content="Камери, зони за средна скорост и навигация за България">
+<meta name="apple-mobile-web-app-title" content="Радарче">
+<meta name="description" content="Радарче — пиука и известява колко км остават до камерата">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Antiradar BG</title>
+<title>Радарче</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" crossorigin="">
-<link rel="stylesheet" href="app.css?v=6">
+<link rel="stylesheet" href="app.css?v=7">
 </head>
 <body class="view-radar">
 <header class="top">
-  <div class="brand"><img src="icons/icon-192.png" alt=""><span class="bt">Antiradar BG</span></div>
+  <div class="brand"><img src="icons/icon-192.png" alt=""><span class="bt">Радарче</span></div>
   <span id="gps" class="chip">GPS</span>
   <span id="count" class="chip">0</span>
   <button id="openSet" class="icon" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
 </header>
-<nav class="tabs" id="tabs">
-  <button data-view="radar" id="tRadar" class="on">Радар</button>
-  <button data-view="map" id="tMap">Карта</button>
-  <button data-view="zones" id="tZones">Зони</button>
-</nav>
 
 <main>
   <section class="scope" id="scope">
     <canvas id="radar" aria-label="Radar"></canvas>
     <div class="speed" id="speedBox"><b id="spd">0</b><small>km/h</small></div>
     <button id="range" class="range">3 km</button>
-  </section>
-
-  <section class="mapv" id="mapView" hidden>
-    <div id="map"></div>
-    <div class="mtop">
-      <div class="search" id="searchBox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-        <input id="q" type="text" autocomplete="off" enterkeyhint="search" spellcheck="false">
-        <button id="qx" aria-label="Clear" hidden>×</button>
-      </div>
-      <ul class="results" id="results" hidden></ul>
-      <div class="navb" id="navBanner" hidden>
-        <svg id="navArrow" viewBox="0 0 48 48"><path d="M24 5 L37 21 H29 V43 H19 V21 H11 Z" fill="#fff"/></svg>
-        <div class="navt"><b id="navDist"></b><span id="navText"></span></div>
-        <button id="navEnd" aria-label="End navigation">×</button>
-      </div>
-      <div class="navfoot" id="navFoot" hidden></div>
-    </div>
-    <div class="mside">
-      <button id="recenter" class="mbtn pri" hidden>Центрирай</button>
-      <button id="bgBtn" class="mbtn">Цяла България</button>
-    </div>
-    <div class="mspeed" id="mspeed"><b id="mspd">0</b><small>km/h</small></div>
-    <div class="mhint" id="mhint"></div>
-  </section>
-
-  <section class="zonesv" id="zonesView" hidden>
-    <div class="seg zt" id="zTabs"><button data-zt="zones" class="on" id="ztZones">Зони</button><button data-zt="hist" id="ztHist">История</button></div>
-    <input id="zq" class="zq" type="text" autocomplete="off" spellcheck="false">
-    <div id="zinfo" class="zinfo"></div>
-    <div id="zlist" class="zlist"></div>
   </section>
 
   <section class="zpanel" id="zpanel" hidden aria-live="polite">
@@ -91,6 +54,7 @@
   </section>
 
   <ul class="list" id="list"></ul>
+  <button class="dataline" id="dataLine"></button>
   <div class="legend" id="legend"></div>
   <div class="msg" id="msg" role="status"></div>
 </main>
@@ -110,19 +74,18 @@
   </div>
 </div>
 
+<div class="sheet" id="newSheet" hidden>
+  <div class="panel">
+    <h2><span id="newTitle">Нови камери</span><button class="x" data-close aria-label="Close">×</button></h2>
+    <div id="newList"></div>
+  </div>
+</div>
+
 <div class="sheet" id="setSheet" hidden>
   <div class="panel" id="setPanel"></div>
 </div>
 
-<div class="sheet clear" id="routeSheet" hidden>
-  <div class="panel">
-    <h2><span id="rTitle"></span><button class="x" id="rX" aria-label="Close">×</button></h2>
-    <div id="routeList"></div>
-  </div>
-</div>
-
 <div id="flash" class="flash" aria-hidden="true"></div>
-<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" crossorigin="" defer></script>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>

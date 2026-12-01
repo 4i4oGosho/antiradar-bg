@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Antiradar BG</string>
-    <string name="title_activity_main">Antiradar BG</string>
+    <string name="app_name">Радарче</string>
+    <string name="title_activity_main">Радарче</string>
     <string name="package_name">bg.antiradar.app</string>
     <string name="custom_url_scheme">bg.antiradar.app</string>
     <string name="capacitor_background_geolocation_notification_channel_name">Работа на заден план</string>

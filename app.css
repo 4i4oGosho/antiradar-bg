@@ -20,7 +20,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .brand{font-weight:800;font-size:19px;display:flex;align-items:center;gap:7px;flex:1;white-space:nowrap;overflow:hidden}
 .brand img{width:26px;height:26px;border-radius:7px;flex:none}
 .brand .bt{overflow:hidden;text-overflow:ellipsis}
-@media(max-width:430px){.brand .bt{display:none}}
+@media(max-width:340px){.brand .bt{display:none}}
 .chip{font-size:13px;padding:5px 9px;border-radius:99px;background:var(--panel);color:var(--mute);white-space:nowrap}
 .chip.ok{color:#9be7b0}.chip.bad{color:#ff9b97}.chip.demo{background:var(--cy);color:#06222a;font-weight:800}
 .icon{width:44px;height:44px;border-radius:12px;background:var(--panel);display:grid;place-items:center;flex:none}
@@ -194,3 +194,12 @@ textarea{width:100%;min-height:100px;background:#0b141c;color:var(--ink);border:
 @keyframes fl{0%{opacity:1}100%{opacity:0}}
 .warnTxt{color:#ffc46b}
 @media(prefers-reduced-motion:reduce){body.alert.pulse .card{animation:none}.navb svg{transition:none}.flash.on{animation:none}}
+
+/* data freshness + new cameras */
+.dataline{flex:none;text-align:left;font-size:14px;color:var(--mute);background:var(--panel);border-radius:14px;padding:10px 12px;min-height:44px;line-height:1.3}
+.dataline:active{background:var(--panel2)}
+.nrow{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:14px;padding:10px 12px;margin-bottom:6px;color:var(--ink);text-decoration:none;min-height:56px}
+.nrow .nd{flex:none;width:14px;height:14px;border-radius:50%}
+.nrow .nm{flex:1}.nrow .nm b{display:block;font-size:16px}.nrow .nm small{color:var(--mute);font-size:13px}
+.nrow .ngo{flex:none;font-size:14px;color:var(--cy);font-weight:600}
+.scope{min-height:200px}
