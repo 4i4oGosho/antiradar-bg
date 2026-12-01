@@ -5,7 +5,7 @@
    ========================================================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,cont:true,vib:true,veh:'car',tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,range:3,view:'radar',mapTheme:'auto',bigAlert:true};
+const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,cont:true,vib:true,veh:'car',tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,range:3,view:'radar',mapTheme:'auto',bigAlert:true,bvol:80,vvol:100};
 const S=Object.assign({},DEF,LS.get('abg_set',{}));
 const save=()=>LS.set('abg_set',S);
 
@@ -38,7 +38,7 @@ started:'Radarche is on',limitX:'Limit {v} km/h',zLimits:'Car {car} · Truck {tr
 where:'Where to?',searching:'Searching…',noRes:'No results',searchFail:'Search failed — check internet',routing:'Finding the best routes…',routeFail:"Couldn't find a route — check internet",routesTo:'Routes to {n}',goNav:'Go',fastest:'Fastest',fewest:'Fewest cameras',
 noTraffic:'Routes use road speeds, without live traffic.',arrived:'You have arrived',rerouting:'Recalculating route',inD:'In {d}',etaLine:'Arrive {t} · {d} · {k}',recenter:'Recenter',allBg:'All Bulgaria',pinned:'Selected point',mapNet:'The map needs internet',waitGps:'Waiting for GPS…',noGpsYet:'No GPS signal yet — try again outside',
 mapInfo:'{n} cameras · {z} zones · tap the map to plan a route',routeHere:'Route here',mapFail:"The map can't run on this device",mapTheme:'Map',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',sndTitle:'Sound',sndTest:'Test sound',testPhrase:'Test. Speed camera in 500 metres.',sndInfo:'Beeps: {a} · voices on phone: {v} · {l} voice: {ok}',yes:'yes',no:'NO',ok:'working',noVoice:'No voice for this language on your phone — see Settings → Sound',noVoiceHelp:'Your phone has no voice for this language, so alerts are only beeps. Fix: phone Settings → General management → Text-to-speech → Preferred engine: Speech Services by Google → install voice data for the language. Menu names differ a little between phones.',navStart:"Let's go. About {d}.",
-camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones',bgTitle:'Radarche is on',bigAck:'GOT IT',bigHint:'Tap anywhere — beeping stops, you go back to Waze',bigSet:'Full-screen warning over other apps',ovTitle:'Show warnings over Waze',ovText:'To jump in front of Waze with a big warning, Android needs the permission “Display over other apps”. Tap Allow, find Радарче and switch it on, then come back.',ovAllow:'Allow',ovLater:'Later',ovOk:'Over other apps: allowed',ovNo:'Over other apps: NOT allowed',zBigT:'Slow down — average-speed zone',zDoneT:'Zone finished · {road}',zDoneB:'Average {avg} km/h · limit {lim}.',zBigB:'Average {avg} · limit {lim} · keep under {max}',dataLine:'{n} cameras + {z} zones · updated {d} · {k} new — tap',justNow:'just now',minAgo:'{m} min ago',hAgo:'{h} h ago',newTitle:'New cameras',newNone:'No cameras added in the last 4 months.',newBadge:'NEW',addedOn:'added/updated {d}',fromYou:'{d} from you',onMap:'Map',newNote:'Cameras come from OpenStreetMap (updated by drivers), the official BG TOLL zone list and your own reports. The list refreshes every 6 hours.',newFound:'{n} new cameras added',newFound1:'1 new camera added',bgMsg:'Watching for cameras and zones while you use other apps',chAlert:'Camera alerts',chLive:'Distance to camera',nZoneB:'Average {avg} · you can do {max} · {left} left',nOver:'SLOW DOWN — over the limit',bgTitleS:'Background mode',bgNote:'Alerts keep working with Waze open or the screen off. On Samsung: phone Settings → Apps → Radarche → Battery → Unrestricted.',bgBtn:'Battery settings',ttsInstall:'Install a voice',nativeFail:'Could not start background tracking',testNotif:'Test notification'},
+camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones',bgTitle:'Radarche is on',bigAck:'GOT IT',bvolL:'Beep volume',vvolL:'Voice volume',bigHint:'Tap anywhere — beeping stops, you go back to Waze',bigSet:'Full-screen warning over other apps',ovTitle:'Show warnings over Waze',ovText:'To jump in front of Waze with a big warning, Android needs the permission “Display over other apps”. Tap Allow, find Радарче and switch it on, then come back.',ovAllow:'Allow',ovLater:'Later',ovOk:'Over other apps: allowed',ovNo:'Over other apps: NOT allowed',zBigT:'Slow down — average-speed zone',zDoneT:'Zone finished · {road}',zDoneB:'Average {avg} km/h · limit {lim}.',zBigB:'Average {avg} · limit {lim} · keep under {max}',dataLine:'{n} cameras + {z} zones · updated {d} · {k} new — tap',justNow:'just now',minAgo:'{m} min ago',hAgo:'{h} h ago',newTitle:'New cameras',newNone:'No cameras added in the last 4 months.',newBadge:'NEW',addedOn:'added/updated {d}',fromYou:'{d} from you',onMap:'Map',newNote:'Cameras come from OpenStreetMap (updated by drivers), the official BG TOLL zone list and your own reports. The list refreshes every 6 hours.',newFound:'{n} new cameras added',newFound1:'1 new camera added',bgMsg:'Watching for cameras and zones while you use other apps',chAlert:'Camera alerts',chLive:'Distance to camera',nZoneB:'Average {avg} · you can do {max} · {left} left',nOver:'SLOW DOWN — over the limit',bgTitleS:'Background mode',bgNote:'Alerts keep working with Waze open or the screen off. On Samsung: phone Settings → Apps → Radarche → Battery → Unrestricted.',bgBtn:'Battery settings',ttsInstall:'Install a voice',nativeFail:'Could not start background tracking',testNotif:'Test notification'},
 bg:{start:'Старт',stop:'Стоп',report:'+ Камера',gps_wait:'GPS…',gps_ok:'GPS ±{a} м',gps_off:'GPS изкл.',gps_den:'Няма GPS',camsChip:'{n} камери',demoChip:'ДЕМО',
 tabRadar:'Радар',tabMap:'Карта',tabZones:'Зони',
 next:'Следваща камера',none_ahead:'Няма камери напред',idle:'Натисни Старт преди да тръгнеш',no_cams:'Още няма данни — Настройки → Обнови камерите',
@@ -66,7 +66,7 @@ started:'Радарчето е включено',limitX:'Ограничение 
 where:'Къде отиваш?',searching:'Търся…',noRes:'Няма резултати',searchFail:'Търсенето не успя — провери интернета',routing:'Търся най-добрите маршрути…',routeFail:'Не намерих маршрут — провери интернета',routesTo:'Маршрути до {n}',goNav:'Тръгни',fastest:'Най-бърз',fewest:'Най-малко камери',
 noTraffic:'Маршрутите са по скоростите на пътищата, без трафик на живо.',arrived:'Пристигнахте',rerouting:'Преизчислявам маршрута',inD:'След {d}',etaLine:'Пристигане {t} · {d} · {k}',recenter:'Центрирай',allBg:'Цяла България',pinned:'Избрана точка',mapNet:'Картата изисква интернет',waitGps:'Изчаквам GPS…',noGpsYet:'Още няма GPS сигнал — опитай навън',
 mapInfo:'{n} камери · {z} зони · докосни картата за маршрут',routeHere:'Маршрут дотук',mapFail:'Картата не може да се зареди на това устройство',mapTheme:'Карта',themeAuto:'Авто',themeLight:'Светла',themeDark:'Тъмна',sndTitle:'Звук',sndTest:'Тест на звука',testPhrase:'Тест. Камера за скорост след 500 метра.',sndInfo:'Бипкане: {a} · гласове в телефона: {v} · глас на {l}: {ok}',yes:'има',no:'НЯМА',ok:'работи',noVoice:'Няма български глас в телефона — виж Настройки → Звук',noVoiceHelp:'В телефона няма български глас за четене, затова чуваш само бипкане. Оправяне: Настройки на телефона → Общо управление → Изход текст-към-говор (Text-to-speech) → Предпочитан модул: Google (Услуги за говор от Google) → инсталирай гласови данни → Български. Имената на менютата може леко да се различават.',navStart:'Тръгваме. Пътят е около {d}.',
-camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони',bgTitle:'Радарчето е включено',bigAck:'РАЗБРАХ',bigHint:'Докосни където и да е — пиукането спира и се връщаш в Waze',bigSet:'Голямо предупреждение на цял екран над други приложения',ovTitle:'Показване над Waze',ovText:'За да изскача над Waze с голямо предупреждение, Android иска разрешение „Показване върху други приложения“. Натисни Разреши, намери Радарче и го включи, после се върни тук.',ovAllow:'Разреши',ovLater:'По-късно',ovOk:'Над други приложения: разрешено',ovNo:'Над други приложения: НЕ е разрешено',zBigT:'Намали — зона за средна скорост',zDoneT:'Край на зоната · {road}',zDoneB:'Средна {avg} км/ч · лимит {lim}.',zBigB:'Средна {avg} · лимит {lim} · карай до {max}',dataLine:'{n} камери + {z} зони · обновено {d} · {k} нови — виж',justNow:'току-що',minAgo:'преди {m} мин',hAgo:'преди {h} ч',newTitle:'Нови камери',newNone:'Няма добавени камери през последните 4 месеца.',newBadge:'НОВА',addedOn:'добавена/обновена {d}',fromYou:'{d} от теб',onMap:'Карта',newNote:'Камерите идват от OpenStreetMap (обновява се от шофьори), официалния списък с тол зони на БГ ТОЛ и твоите доклади. Списъкът се обновява на всеки 6 часа.',newFound:'Добавени {n} нови камери',newFound1:'Добавена 1 нова камера',bgMsg:'Следи за камери и зони, докато ползваш други приложения',chAlert:'Предупреждения за камери',chLive:'Разстояние до камерата',nZoneB:'Средна {avg} · можеш до {max} · остават {left}',nOver:'НАМАЛИ — над ограничението',bgTitleS:'Работа на заден план',bgNote:'Предупрежденията работят и с отворен Waze или заключен екран. За Samsung: Настройки на телефона → Приложения → Радарче → Батерия → Без ограничения.',bgBtn:'Настройки на батерията',ttsInstall:'Инсталирай глас',nativeFail:'Не успях да пусна следенето на заден план',testNotif:'Тестово известие'}};
+camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони',bgTitle:'Радарчето е включено',bigAck:'РАЗБРАХ',bvolL:'Сила на пиукането',vvolL:'Сила на гласа',bigHint:'Докосни където и да е — пиукането спира и се връщаш в Waze',bigSet:'Голямо предупреждение на цял екран над други приложения',ovTitle:'Показване над Waze',ovText:'За да изскача над Waze с голямо предупреждение, Android иска разрешение „Показване върху други приложения“. Натисни Разреши, намери Радарче и го включи, после се върни тук.',ovAllow:'Разреши',ovLater:'По-късно',ovOk:'Над други приложения: разрешено',ovNo:'Над други приложения: НЕ е разрешено',zBigT:'Намали — зона за средна скорост',zDoneT:'Край на зоната · {road}',zDoneB:'Средна {avg} км/ч · лимит {lim}.',zBigB:'Средна {avg} · лимит {lim} · карай до {max}',dataLine:'{n} камери + {z} зони · обновено {d} · {k} нови — виж',justNow:'току-що',minAgo:'преди {m} мин',hAgo:'преди {h} ч',newTitle:'Нови камери',newNone:'Няма добавени камери през последните 4 месеца.',newBadge:'НОВА',addedOn:'добавена/обновена {d}',fromYou:'{d} от теб',onMap:'Карта',newNote:'Камерите идват от OpenStreetMap (обновява се от шофьори), официалния списък с тол зони на БГ ТОЛ и твоите доклади. Списъкът се обновява на всеки 6 часа.',newFound:'Добавени {n} нови камери',newFound1:'Добавена 1 нова камера',bgMsg:'Следи за камери и зони, докато ползваш други приложения',chAlert:'Предупреждения за камери',chLive:'Разстояние до камерата',nZoneB:'Средна {avg} · можеш до {max} · остават {left}',nOver:'НАМАЛИ — над ограничението',bgTitleS:'Работа на заден план',bgNote:'Предупрежденията работят и с отворен Waze или заключен екран. За Samsung: Настройки на телефона → Приложения → Радарче → Батерия → Без ограничения.',bgBtn:'Настройки на батерията',ttsInstall:'Инсталирай глас',nativeFail:'Не успях да пусна следенето на заден план',testNotif:'Тестово известие'}};
 const t=(k,o)=>{let s=T[S.lang]&&T[S.lang][k];if(s==null)s=T.en[k];if(s==null)s=k;return o?s.replace(/\{(\w+)\}/g,(_,x)=>o[x]==null?'':o[x]):s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const m=String(v==null?'':v).match(/\d+/);return m?+m[0]:null};
@@ -83,7 +83,8 @@ async function nativeInit(){
   if(!NATIVE)return;
   document.documentElement.classList.add('native');
   try{await NAP.configure({fade:false,focus:false})}catch(e){}
-  for(const id of['b1','b2','b3','alarm','chime']){try{await NAP.preload({assetId:id,assetPath:'public/snd/'+id+'.wav',audioChannelNum:1,isUrl:false})}catch(e){console.warn('preload',id,e)}}
+  for(const id of SNDS){try{await NAP.preload({assetId:id,assetPath:'public/snd/'+id+'.wav',audioChannelNum:1,isUrl:false,volume:S.bvol/100})}catch(e){console.warn('preload',id,e)}}
+  applyBeepVol();
   try{await LNP.createChannel({id:'cam_alert',name:t('chAlert'),importance:5,visibility:1,vibration:true,lights:true,lightColor:'#E3342F',sound:'alert.wav'})}catch(e){console.warn('channel',e)}
   try{await LNP.createChannel({id:'cam_live',name:t('chLive'),importance:2,visibility:1,vibration:false})}catch(e){console.warn('channel',e)}
   try{const r=await TTSP.getSupportedLanguages();ttsLangs=(r&&r.languages)||[]}catch(e){}
@@ -105,17 +106,26 @@ async function startNativeWatch(){
     bgWatch=r&&typeof r.then==='function'?await r:r;return true;
   }catch(e){console.warn('bg watch',e);msg(t('nativeFail'));return false}
 }
-function stopNativeWatch(){if(BGP&&bgWatch!=null){try{BGP.removeWatcher({id:bgWatch})}catch(e){}bgWatch=null}clearNotif()}
+function stopNativeWatch(){setLoop(null);if(BGP&&bgWatch!=null){try{BGP.removeWatcher({id:bgWatch})}catch(e){}bgWatch=null}clearNotif()}
 function nbeep(id){if(NAP&&S.beep)try{NAP.play({assetId:id}).catch(()=>{})}catch(e){}}
+const SNDS=['b1','b2','b3','alarm','chime','l1','l2','l3','l4','la'];
+function applyBeepVol(){if(!NAP)return;for(const id of SNDS){try{NAP.setVolume({assetId:id,volume:Math.max(0,Math.min(1,S.bvol/100))}).catch(()=>{})}catch(e){}}}
+let loopId=null;
+function setLoop(id){
+  if(id===loopId||!NAP)return;
+  if(loopId){try{NAP.stop({assetId:loopId}).catch(()=>{})}catch(e){}}
+  loopId=id;if(id){try{NAP.loop({assetId:id}).catch(()=>{})}catch(e){}}
+}
+/* continuous radar-detector beeping, played natively so it never stutters in the background */
 function nativeBeepTick(){
-  if(!NATIVE||!S.beep||!S.cont||!running)return;
-  if(performance.now()<quietUntil)return;
-  if(zone&&zone.status==='over'){if(!zone.ack)nbeep('b1');return}
-  if(!next)return;const s=st.get(next.c.id);if(!s||s.stage<1||s.passed||s.ack)return;
-  if(next.c.t==='avg'&&next.c.role==='to'&&!(zone&&!zone.ack&&zone.z.id===next.c.zone&&(zone.status==='watch'||zone.status==='over')))return;
+  if(!NATIVE)return;
+  if(!S.beep||!S.cont||!running||performance.now()<quietUntil){setLoop(null);return}
+  if(zone&&zone.status==='over'){setLoop(zone.ack?null:'l2');return}
+  const s=next&&st.get(next.c.id);
+  if(!s||s.stage<1||s.passed||s.ack){setLoop(null);return}
+  if(next.c.t==='avg'&&next.c.role==='to'&&!(zone&&!zone.ack&&zone.z.id===next.c.zone&&(zone.status==='watch'||zone.status==='over'))){setLoop(null);return}
   const ad=Math.max(250,spd*S.sec),fr=Math.min(1,next.d/ad),over=next.c.max&&!next.c.zone&&spd*3.6>next.c.max+3&&next.d<Math.max(400,spd*25);
-  nbCount++;
-  if(over)nbeep('alarm');else if(next.d<300)nbeep('b3');else if(fr<.3)nbeep('b2');else if(fr<.6||nbCount%2===0)nbeep('b1');
+  setLoop(over?'la':next.d<300?'l4':fr<.3?'l3':fr<.6?'l2':'l1');
 }
 function postNotif(key,title,body,loud,hush){
   if(!LNP)return;const now=Date.now(),isNew=notif.key!==key;
@@ -304,7 +314,7 @@ function afterData(){renderCount();renderData();evaluate();renderSet()}
 let ac=null,acAt=0,hiddenAt=0,quietUntil=0,lastBeep=0,fixAt=0,voices=[];
 function newCtx(){try{if(ac&&ac.close)ac.close().catch(()=>{})}catch(e){}ac=null;try{ac=new(window.AudioContext||window.webkitAudioContext)();acAt=Date.now()}catch(e){ac=null}}
 function wakeAudio(){if(!ac||ac.state==='closed')newCtx();if(ac&&ac.state!=='running'){try{ac.resume()}catch(e){}}}
-function tone(f,len,vol){wakeAudio();if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+.01;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(vol||.3,s0+.008);g.gain.exponentialRampToValueAtTime(.0001,s0+len);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+len+.02)}catch(e){}}
+function tone(f,len,vol){wakeAudio();if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+.01;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,(vol||.3)*S.bvol/100),s0+.008);g.gain.exponentialRampToValueAtTime(.0001,s0+len);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+len+.02)}catch(e){}}
 function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
 const langVoice=()=>voices.find(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(S.lang));
 const voiceOK=()=>NATIVE?nativeVoiceOK():(!voices.length||!!langVoice());
@@ -315,7 +325,7 @@ function unlock(){
   loadVoices();
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hiddenAt=Date.now()});
-function beep(n,f){if(!S.beep)return;if(NATIVE){lastBeep=performance.now()+n*220;nbeep(n>=3?'alarm':n===2?'b2':'b1');return}wakeAudio();if(!ac)return;lastBeep=performance.now()+n*220;try{for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+i*.22;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(.3,s0+.01);g.gain.exponentialRampToValueAtTime(.0001,s0+.17);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+.19)}}catch(e){}}
+function beep(n,f){if(!S.beep)return;if(NATIVE){lastBeep=performance.now()+n*220;nbeep(n>=3?'alarm':n===2?'b2':'b1');return}wakeAudio();if(!ac)return;lastBeep=performance.now()+n*220;try{for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+i*.22;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,.3*S.bvol/100),s0+.01);g.gain.exponentialRampToValueAtTime(.0001,s0+.17);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+.19)}}catch(e){}}
 let sq=[],speaking=false,spT=0,curU=null;
 function say(txt){if(NATIVE&&TTSP){if(!S.voice||!txt)return;sq.push(txt);if(sq.length>3)sq.splice(0,sq.length-3);if(!speaking)speakNextNative();return}if(!S.voice||!('speechSynthesis'in window)||!txt)return;sq.push(txt);if(sq.length>3)sq.splice(0,sq.length-3);if(!speaking)speakNext()}
 function speakNext(){
@@ -324,7 +334,7 @@ function speakNext(){
   try{
     const ss=speechSynthesis;if(!curU&&(ss.speaking||ss.pending))ss.cancel();
     const u=new SpeechSynthesisUtterance(txt);curU=u;u.lang=S.lang==='bg'?'bg-BG':'en-GB';
-    const v=langVoice();if(v)u.voice=v;u.rate=1.05;u.volume=1;
+    const v=langVoice();if(v)u.voice=v;u.rate=1.05;u.volume=Math.max(0,Math.min(1,S.vvol/100));
     let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(spT);setTimeout(speakNext,120)};
     u.onend=fin;u.onerror=ev=>{lastSpeechErr=(ev&&ev.error)||'error';fin()};spT=setTimeout(fin,Math.min(12000,2500+txt.length*90));
     setTimeout(()=>{try{ss.resume();ss.speak(u)}catch(e){fin()}},60);
@@ -332,9 +342,9 @@ function speakNext(){
 }
 let lastSpeechErr='';
 async function speakNextNative(){
-  const txt=sq.shift();if(!txt){speaking=false;quietUntil=performance.now()+250;return}
-  speaking=true;quietUntil=performance.now()+15000;
-  try{await TTSP.speak({text:txt,lang:S.lang==='bg'?'bg-BG':'en-US',rate:1.0,pitch:1.0,volume:1.0,category:'playback',queueStrategy:1})}catch(e){lastSpeechErr=String((e&&e.message)||e).slice(0,60)}
+  const txt=sq.shift();if(!txt){speaking=false;quietUntil=performance.now()+250;setTimeout(nativeBeepTick,300);return}
+  speaking=true;quietUntil=performance.now()+15000;setLoop(null);
+  try{await TTSP.speak({text:txt,lang:S.lang==='bg'?'bg-BG':'en-US',rate:1.0,pitch:1.0,volume:Math.max(0,Math.min(1,S.vvol/100)),category:'playback',queueStrategy:1})}catch(e){lastSpeechErr=String((e&&e.message)||e).slice(0,60)}
   setTimeout(speakNextNative,120);
 }
 function resetVoice(){sq=[];speaking=false;curU=null;clearTimeout(spT);if(NATIVE&&TTSP){try{TTSP.stop()}catch(e){}}try{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.resume()}}catch(e){}quietUntil=0}
@@ -481,7 +491,7 @@ setInterval(()=>{
   const s=st.get(next.c.id);if(!s||s.stage<1||s.passed||s.ack)return;
   if(next.c.t==='avg'&&next.c.role==='to'&&!(zone&&!zone.ack&&zone.z.id===next.c.zone&&(zone.status==='watch'||zone.status==='over')))return;
   const d=Math.max(0,next.d-spd*(now-fixAt)/1000),ad=Math.max(250,spd*S.sec),fr=Math.min(1,d/ad);
-  const over=next.c.max&&!next.c.zone&&spd*3.6>next.c.max+3&&d<Math.max(400,spd*25),gap=over?170:160+fr*1500;
+  const over=next.c.max&&!next.c.zone&&spd*3.6>next.c.max+3&&d<Math.max(400,spd*25),gap=over?170:d<300?150:140+fr*860;
   if(now-lastBeep<gap)return;lastBeep=now;
   tone(over?1500:d<300?1150:900,over?.07:.08,over?.35:.25);
 },60);
@@ -515,6 +525,7 @@ function ackBig(){
   if(bigFor==='zone'){if(zone)zone.ack=true}
   else if(bigFor){const s=st.get(bigFor);if(s)s.ack=true}
   resetVoice();try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
+  if(NATIVE)setLoop(null);
   hideBig(true);document.body.classList.remove('pulse');
 }
 function bigTick(){
@@ -710,6 +721,7 @@ $('#repMobile').onclick=()=>addPin('mobile');
 function renderSet(){
   if(set.hidden)return;
   const tg=(k,label)=>'<div class="row"><label for="s_'+k+'">'+esc(label)+'</label><input type="checkbox" class="tg" id="s_'+k+'" data-k="'+k+'"'+(S[k]?' checked':'')+'></div>';
+  const rng=(k,label)=>'<div class="row rng"><label for="r_'+k+'">'+esc(label)+' <b id="rv_'+k+'">'+S[k]+'%</b></label><input type="range" min="0" max="100" step="5" id="r_'+k+'" data-r="'+k+'" value="'+S[k]+'"></div>';
   const seg=(k,opts)=>'<div class="seg" data-seg="'+k+'">'+opts.map(o=>'<button data-v="'+o[0]+'" class="'+(String(S[k])===String(o[0])?'on':'')+'">'+esc(o[1])+'</button>').join('')+'</div>';
   const cd=cams.ts?new Date(cams.ts).toLocaleDateString(loc()):'';
   $('#setPanel').innerHTML='<h2><span>'+esc(t('settings'))+'</span><button class="x" data-close aria-label="Close">×</button></h2>'+
@@ -717,6 +729,7 @@ function renderSet(){
   '<div class="row"><span>'+esc(t('veh'))+'</span>'+seg('veh',[['car',t('car')],['truck',t('truck')],['bus',t('bus')],['moto',t('moto')]])+'</div>'+
   '<div class="row"><span>'+esc(t('warn'))+'</span>'+seg('sec',[[60,'1 '+t('minu')],[120,'2 '+t('minu')],[180,'3 '+t('minu')]])+'</div>'+
   (NATIVE?'<h3>'+esc(t('bgTitleS'))+'</h3><p class="note">'+esc(t('bgNote'))+'</p><div class="btns"><button class="btn" id="b_bat">'+esc(t('bgBtn'))+'</button><button class="btn" id="b_ntest">'+esc(t('testNotif'))+'</button></div>':'')+'<h3>'+esc(t('sndTitle'))+'</h3><div class="btns"><button class="btn pri" id="b_snd">'+esc(t('sndTest'))+'</button>'+(NATIVE?'<button class="btn" id="b_tts">'+esc(t('ttsInstall'))+'</button>':'')+'</div><p class="note">'+esc(sndInfo())+'</p>'+(S.voice&&!voiceOK()?'<p class="note warnTxt">'+esc(t('noVoiceHelp'))+'</p>':'')+
+  rng('bvol',t('bvolL'))+rng('vvol',t('vvolL'))+
   tg('voice',t('voice'))+tg('beep',t('beep'))+tg('cont',t('cont'))+tg('vib',t('vib'))+tg('bigAlert',t('bigSet'))+(NATIVE&&S.bigAlert?'<div class="row"><span class="'+(ovGranted?'':'warnTxt')+'">'+esc(ovGranted?t('ovOk'):t('ovNo'))+'</span>'+(ovGranted?'':'<button class="btn pri" id="b_ov">'+esc(t('ovAllow'))+'</button>')+'</div>':'')+
   '<h3>'+esc(t('types'))+'</h3>'+tg('tSpeed',t('speed'))+tg('tAvg',t('avg'))+tg('tRed',t('red'))+tg('tMobile',t('mobile'))+tg('dirOnly',t('dirOnly'))+
   '<h3>'+esc(t('demoTitle'))+'</h3><div class="btns"><button class="btn pri" id="b_dCam">'+esc(t('demoCam'))+'</button><button class="btn pri" id="b_dZone">'+esc(t('demoZone'))+'</button>'+'</div><p class="note">'+esc(t('demoNote'))+'</p>'+
@@ -730,7 +743,9 @@ function renderSet(){
 }
 function sndInfo(){if(NATIVE)return t('sndInfo',{a:NAP?t('ok'):'—',v:ttsLangs.length,l:S.lang==='bg'?'БГ':'EN',ok:ttsLangs.length?(nativeVoiceOK()?t('yes'):t('no')):'?'})+(lastSpeechErr?' · '+lastSpeechErr:'');return t('sndInfo',{a:ac?(ac.state==='running'?t('ok'):ac.state):'—',v:voices.length,l:S.lang==='bg'?'БГ':'EN',ok:voices.length?(langVoice()?t('yes'):t('no')):'?'})+(lastSpeechErr?' · '+lastSpeechErr:'')}
 $('#openSet').onclick=()=>{loadVoices();set.hidden=false;renderSet();if(NATIVE&&OVP)OVP.canDrawOverlays().then(r=>{ovGranted=!!(r&&r.granted);renderSet()}).catch(()=>{})};
-$('#setPanel').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();if(k==='tAvg'||k==='tSpeed'||k==='tRed'||k==='tMobile'){afterData()}else evaluate()});
+$('#setPanel').addEventListener('input',e=>{const r=e.target.dataset.r;if(!r)return;S[r]=+e.target.value;const v=$('#rv_'+r);if(v)v.textContent=S[r]+'%'});
+$('#setPanel').addEventListener('change',e=>{const r=e.target.dataset.r;if(r){S[r]=+e.target.value;save();unlock();if(r==='bvol'){applyBeepVol();beep(2,880)}else{resetVoice();say(t('testPhrase'))}return}
+  const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();if(k==='tAvg'||k==='tSpeed'||k==='tRed'||k==='tMobile'){afterData()}else evaluate()});
 $('#setPanel').addEventListener('click',async e=>{
   const sb=e.target.closest('[data-seg] button');
   if(sb){const k=sb.parentNode.dataset.seg,v=sb.dataset.v;S[k]=k==='sec'?+v:v;save();if(k==='lang')applyLang();if(k==='veh'){buildZoneCams();afterData()}renderSet();evaluate();renderAll();return}
