@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="app.css?v=9">
 </head>
 <body class="view-radar">
 <header class="top">
@@ -85,7 +85,24 @@
   <div class="panel" id="setPanel"></div>
 </div>
 
+<div class="bigalert" id="bigAlert" hidden role="alertdialog" aria-live="assertive">
+  <div class="bsign" id="bSign">50</div>
+  <div class="btype" id="bType"></div>
+  <div class="bdist" id="bDist"></div>
+  <div class="beta" id="bEta"></div>
+  <button class="back" id="bAck">РАЗБРАХ</button>
+  <div class="bhint" id="bHint"></div>
+</div>
+
+<div class="sheet" id="ovSheet" hidden>
+  <div class="panel">
+    <h2><span id="ovTitle">Показване над Waze</span></h2>
+    <p id="ovText"></p>
+    <div class="btns"><button class="btn pri" id="ovAllow">Разреши</button><button class="btn" id="ovLater">По-късно</button></div>
+  </div>
+</div>
+
 <div id="flash" class="flash" aria-hidden="true"></div>
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 </body>
 </html>
