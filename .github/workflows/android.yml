@@ -1,0 +1,85 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'app.css'
+      - 'zones.json'
+      - 'icons/**'
+      - 'native/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor
+        working-directory: native
+        run: npm ci || npm install
+
+      - name: Copy the web app into the Android app
+        working-directory: native
+        run: ./prepare-www.sh && npx cap sync android
+
+      # The signing key lives only in this repository's private Actions cache, never in the code.
+      # Same key every build => each new APK installs as an update over the old one.
+      - name: Restore signing key
+        id: key
+        uses: actions/cache@v4
+        with:
+          path: native/android/app/release.p12
+          key: antiradar-release-key-v1
+
+      - name: Create signing key (first build only)
+        if: steps.key.outputs.cache-hit != 'true'
+        run: |
+          keytool -genkeypair -storetype PKCS12 -keystore native/android/app/release.p12 \
+            -alias antiradar -keyalg RSA -keysize 3072 -validity 18250 \
+            -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=Antiradar BG, C=BG"
+        env:
+          KS_PASS: antiradar-bg-key
+
+      - name: Build APK
+        working-directory: native/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk ../../antiradar-bg.apk
+        env:
+          KS_PASS: antiradar-bg-key
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-${{ github.run_number }}
+          name: Antiradar BG за Android (build ${{ github.run_number }})
+          body: |
+            Изтегли antiradar-bg.apk на телефона и го инсталирай.
+            Download antiradar-bg.apk on your Android phone and install it.
+          files: antiradar-bg.apk
+          make_latest: true

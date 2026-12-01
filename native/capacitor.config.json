@@ -1,0 +1,19 @@
+{
+  "appId": "bg.antiradar.app",
+  "appName": "Antiradar BG",
+  "webDir": "www",
+  "android": {
+    "useLegacyBridge": true,
+    "backgroundColor": "#0f171e"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_antiradar",
+      "iconColor": "#E3342F"
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    }
+  }
+}
