@@ -72,10 +72,10 @@ body.alert .ctype,body.alert .ceta{color:#ffc9c7}
 .sec{min-height:64px;padding:0 18px;border-radius:18px;background:var(--panel);font-size:17px;font-weight:600;white-space:nowrap}
 .sheet{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet[hidden]{display:none}
-.panel{background:#121d28;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(var(--sab) + 18px)}
+.panel{background:#121d28;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;overflow-x:hidden;border-radius:22px 22px 0 0;padding:18px 16px calc(var(--sab) + 18px)}
 .panel h2{margin:0 0 10px;font-size:24px;display:flex;justify-content:space-between;align-items:center}
 .panel h3{margin:18px 0 6px;font-size:15px;color:var(--mute);font-weight:600}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line)}
 .row label{flex:1}
 .seg{display:flex;background:var(--panel);border-radius:12px;padding:3px;gap:3px}
 .seg button{min-height:40px;padding:0 12px;white-space:nowrap;border-radius:9px;background:transparent;color:var(--mute);font-size:15px}
@@ -205,9 +205,10 @@ const adiff=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d};
 const dest=(lat,lon,br,m)=>{const d=m/ER,b=br*rad,p1=lat*rad,l1=lon*rad,p2=Math.asin(Math.sin(p1)*Math.cos(d)+Math.cos(p1)*Math.sin(d)*Math.cos(b)),l2=l1+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(p1),Math.cos(d)-Math.sin(p1)*Math.sin(p2));return{lat:p2/rad,lon:l2/rad}};
 
 /* ---------- camera data (OpenStreetMap / Overpass) ---------- */
-const Q='[out:json][timeout:150];area["ISO3166-1"="BG"][admin_level=2]->.bg;(node(area.bg)["highway"="speed_camera"];node(area.bg)["enforcement"];)->.n;rel(area.bg)["type"="enforcement"]->.r;(node(r.r:"device");node(r.r:"from");node(r.r:"to");)->.m;(.n;.m;.r;);out body;';
-const Q2='[out:json][timeout:150];area["ISO3166-1"="BG"][admin_level=2]->.bg;(node(area.bg)["highway"="speed_camera"];node(area.bg)["enforcement"];);out body;';
-const EPS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+const BB='(41.2,22.3,44.25,28.7)';
+const Q='[out:json][timeout:90];(node["highway"="speed_camera"]'+BB+';node["enforcement"]'+BB+';)->.n;rel["type"="enforcement"]'+BB+'->.r;(node(r.r:"device");node(r.r:"from");node(r.r:"to");)->.m;(.n;.m;.r;);out body;';
+const Q2='[out:json][timeout:90];(node["highway"="speed_camera"]'+BB+';node["enforcement"]'+BB+';);out body;';
+const EPS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.osm.jp/api/interpreter'];
 const num=v=>{const m=String(v==null?'':v).match(/\d+/);return m?+m[0]:null};
 const CARD={N:0,NNE:22.5,NE:45,ENE:67.5,E:90,ESE:112.5,SE:135,SSE:157.5,S:180,SSW:202.5,SW:225,WSW:247.5,W:270,WNW:292.5,NW:315,NNW:337.5};
 const dirOf=v=>{if(v==null)return null;v=String(v).trim().toUpperCase().split(/[;,]/)[0];if(v in CARD)return CARD[v];if(!/^-?\d+(\.\d+)?$/.test(v))return null;const n=parseFloat(v);return((n%360)+360)%360};
@@ -240,18 +241,20 @@ function parseOSM(j){
 let cams=LS.get('abg_cams',null)||{ts:0,list:[]};
 let pins=LS.get('abg_pins',[]);
 let busy=false;
+function grab(ep,q,ms){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms);
+  return fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctl.signal})
+    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{const l=parseOSM(j);if(!l.length)throw new Error('empty');return l})
+    .finally(()=>clearTimeout(to));
+}
 async function update(silent){
   if(busy)return;busy=true;if(!silent)msg(t('updating'));renderSet();
-  for(const[q,ep]of[[Q,EPS[0]],[Q,EPS[1]],[Q2,EPS[0]],[Q2,EPS[2]]]){
-    try{
-      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),160000);
-      const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctl.signal});
-      clearTimeout(to);if(!r.ok)throw new Error('HTTP '+r.status);
-      const list=parseOSM(await r.json());if(!list.length)throw new Error('empty');
-      cams={ts:Date.now(),list};LS.set('abg_cams',cams);busy=false;msg(t('updated',{n:list.length}));renderCount();renderSet();evaluate();return true;
-    }catch(e){console.warn('overpass',ep,e)}
-  }
-  busy=false;if(!silent)msg(t('upd_fail'));renderSet();return false;
+  let list=null;
+  try{list=await Promise.any(EPS.map(ep=>grab(ep,Q,70000)))}catch(e){console.warn('full query failed',e)}
+  if(!list){try{list=await Promise.any(EPS.map(ep=>grab(ep,Q2,60000)))}catch(e){console.warn('simple query failed',e)}}
+  busy=false;
+  if(list){cams={ts:Date.now(),list};LS.set('abg_cams',cams);msg(t('updated',{n:list.length}));renderCount();renderSet();evaluate();return true}
+  if(!silent)msg(t('upd_fail'));renderSet();return false;
 }
 function allCams(){
   const now=Date.now(),n0=pins.length;pins=pins.filter(p=>p.t!=='mobile'||now-p.ts<3*3600e3);if(pins.length!==n0)LS.set('abg_pins',pins);
