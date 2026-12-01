@@ -9,9 +9,10 @@ https://4i4ogosho.github.io/antiradar-bg/ in Chrome → ⋮ → Install app.
 - **Zone meter**: live running average, the maximum speed you can still drive to finish under the limit, distance and time left, safe / careful / slow-down status with voice
 - **Zone history**: every zone you drive is saved with your average, top speed and a speed graph
 - **Warnings ~2 minutes ahead** (1/2/3 min), again at 300 m, "slow down" if over the limit, continuous radar-style beeping until you pass
+- **Map**: free OpenFreeMap vector map (no API key) with day/night style; tap anywhere → "Route here"
 - **Navigation**: search places, up to 3 route options with time, distance and the number of cameras and zones on each, voice turn-by-turn in Bulgarian, auto re-routing
 - Report your own fixed cameras or mobile radars, and share the list with friends
-- Demo drives (camera / zone / your route) to try everything at home
+- Demo drives (camera / zone / your route) to try everything at home, and a sound test that tells you if your phone lacks a voice for the language
 - Bulgarian and English, works offline for alerts once data is downloaded
 
 ## Limitations

@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" crossorigin="">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body class="view-radar">
 <header class="top">
@@ -53,13 +53,13 @@
         <div class="navt"><b id="navDist"></b><span id="navText"></span></div>
         <button id="navEnd" aria-label="End navigation">×</button>
       </div>
+      <div class="navfoot" id="navFoot" hidden></div>
     </div>
     <div class="mside">
       <button id="recenter" class="mbtn pri" hidden>Центрирай</button>
       <button id="bgBtn" class="mbtn">Цяла България</button>
     </div>
     <div class="mspeed" id="mspeed"><b id="mspd">0</b><small>km/h</small></div>
-    <div class="navfoot" id="navFoot" hidden></div>
     <div class="mhint" id="mhint"></div>
   </section>
 
@@ -121,7 +121,8 @@
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
-<script src="app.js?v=4" defer></script>
+<div id="flash" class="flash" aria-hidden="true"></div>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" crossorigin="" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>

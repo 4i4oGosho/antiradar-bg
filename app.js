@@ -5,7 +5,7 @@
    ========================================================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,cont:true,vib:true,veh:'car',tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,range:3,view:'radar'};
+const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,cont:true,vib:true,veh:'car',tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,range:3,view:'radar',mapTheme:'auto'};
 const S=Object.assign({},DEF,LS.get('abg_set',{}));
 const save=()=>LS.set('abg_set',S);
 
@@ -37,7 +37,7 @@ about:'Cameras © OpenStreetMap contributors (ODbL). Average-speed zones: offici
 started:'Antiradar on',limitX:'Limit {v} km/h',zLimits:'Car {car} · Truck {truck} · Bus {bus} · Moto {moto}',verified:'Checked {d}',
 where:'Where to?',searching:'Searching…',noRes:'No results',searchFail:'Search failed — check internet',routing:'Finding the best routes…',routeFail:"Couldn't find a route — check internet",routesTo:'Routes to {n}',goNav:'Go',fastest:'Fastest',fewest:'Fewest cameras',
 noTraffic:'Routes use road speeds, without live traffic.',arrived:'You have arrived',rerouting:'Recalculating route',inD:'In {d}',etaLine:'Arrive {t} · {d} · {k}',recenter:'Recenter',allBg:'All Bulgaria',pinned:'Selected point',mapNet:'The map needs internet',waitGps:'Waiting for GPS…',noGpsYet:'No GPS signal yet — try again outside',
-mapInfo:'{n} cameras · {z} zones · long-press to pick a destination',navStart:"Let's go. About {d}.",
+mapInfo:'{n} cameras · {z} zones · tap the map to plan a route',routeHere:'Route here',mapFail:"The map can't run on this device",mapTheme:'Map',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',sndTitle:'Sound',sndTest:'Test sound',testPhrase:'Test. Speed camera in 500 metres.',sndInfo:'Beeps: {a} · voices on phone: {v} · {l} voice: {ok}',yes:'yes',no:'NO',ok:'working',noVoice:'No voice for this language on your phone — see Settings → Sound',noVoiceHelp:'Your phone has no voice for this language, so alerts are only beeps. Fix: phone Settings → General management → Text-to-speech → Preferred engine: Speech Services by Google → install voice data for the language. Menu names differ a little between phones.',navStart:"Let's go. About {d}.",
 camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones'},
 bg:{start:'Старт',stop:'Стоп',report:'+ Камера',gps_wait:'GPS…',gps_ok:'GPS ±{a} м',gps_off:'GPS изкл.',gps_den:'Няма GPS',camsChip:'{n} камери',demoChip:'ДЕМО',
 tabRadar:'Радар',tabMap:'Карта',tabZones:'Зони',
@@ -65,7 +65,7 @@ about:'Камери © OpenStreetMap contributors (ODbL). Зони за сред
 started:'Антирадарът е включен',limitX:'Ограничение {v} км/ч',zLimits:'Кола {car} · Камион {truck} · Автобус {bus} · Мотор {moto}',verified:'Проверено {d}',
 where:'Къде отиваш?',searching:'Търся…',noRes:'Няма резултати',searchFail:'Търсенето не успя — провери интернета',routing:'Търся най-добрите маршрути…',routeFail:'Не намерих маршрут — провери интернета',routesTo:'Маршрути до {n}',goNav:'Тръгни',fastest:'Най-бърз',fewest:'Най-малко камери',
 noTraffic:'Маршрутите са по скоростите на пътищата, без трафик на живо.',arrived:'Пристигнахте',rerouting:'Преизчислявам маршрута',inD:'След {d}',etaLine:'Пристигане {t} · {d} · {k}',recenter:'Центрирай',allBg:'Цяла България',pinned:'Избрана точка',mapNet:'Картата изисква интернет',waitGps:'Изчаквам GPS…',noGpsYet:'Още няма GPS сигнал — опитай навън',
-mapInfo:'{n} камери · {z} зони · задръж пръст за дестинация',navStart:'Тръгваме. Пътят е около {d}.',
+mapInfo:'{n} камери · {z} зони · докосни картата за маршрут',routeHere:'Маршрут дотук',mapFail:'Картата не може да се зареди на това устройство',mapTheme:'Карта',themeAuto:'Авто',themeLight:'Светла',themeDark:'Тъмна',sndTitle:'Звук',sndTest:'Тест на звука',testPhrase:'Тест. Камера за скорост след 500 метра.',sndInfo:'Бипкане: {a} · гласове в телефона: {v} · глас на {l}: {ok}',yes:'има',no:'НЯМА',ok:'работи',noVoice:'Няма български глас в телефона — виж Настройки → Звук',noVoiceHelp:'В телефона няма български глас за четене, затова чуваш само бипкане. Оправяне: Настройки на телефона → Общо управление → Изход текст-към-говор (Text-to-speech) → Предпочитан модул: Google (Услуги за говор от Google) → инсталирай гласови данни → Български. Имената на менютата може леко да се различават.',navStart:'Тръгваме. Пътят е около {d}.',
 camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони'}};
 const t=(k,o)=>{let s=T[S.lang]&&T[S.lang][k];if(s==null)s=T.en[k];if(s==null)s=k;return o?s.replace(/\{(\w+)\}/g,(_,x)=>o[x]==null?'':o[x]):s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -214,27 +214,40 @@ const COL={speed:'#e3342f',avg:'#6f9dff',red:'#ff8a3d',mobile:'#ff5fa2',user:'#4
 function afterData(){renderCount();refreshMapData();evaluate();renderSet();if(S.view==='zones')renderZonesView()}
 
 /* ---------- sound / voice ---------- */
-let ac=null,quietUntil=0,lastBeep=0,fixAt=0;
-function wakeAudio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}}
+let ac=null,acAt=0,hiddenAt=0,quietUntil=0,lastBeep=0,fixAt=0,voices=[];
+function newCtx(){try{if(ac&&ac.close)ac.close().catch(()=>{})}catch(e){}ac=null;try{ac=new(window.AudioContext||window.webkitAudioContext)();acAt=Date.now()}catch(e){ac=null}}
+function wakeAudio(){if(!ac||ac.state==='closed')newCtx();if(ac&&ac.state!=='running'){try{ac.resume()}catch(e){}}}
 function tone(f,len,vol){wakeAudio();if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+.01;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(vol||.3,s0+.008);g.gain.exponentialRampToValueAtTime(.0001,s0+len);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+len+.02)}catch(e){}}
-function unlock(){wakeAudio();try{if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
+const langVoice=()=>voices.find(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(S.lang));
+const voiceOK=()=>!voices.length||!!langVoice();
+if('speechSynthesis'in window){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+function unlock(){
+  if(!ac||ac.state==='closed'||hiddenAt>acAt)newCtx();wakeAudio();
+  try{const b=ac.createBuffer(1,1,22050),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0)}catch(e){}
+  loadVoices();
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hiddenAt=Date.now()});
 function beep(n,f){if(!S.beep)return;wakeAudio();if(!ac)return;lastBeep=performance.now()+n*220;try{for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+i*.22;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(.3,s0+.01);g.gain.exponentialRampToValueAtTime(.0001,s0+.17);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+.19)}}catch(e){}}
-let sq=[],speaking=false,spT=0;
+let sq=[],speaking=false,spT=0,curU=null;
 function say(txt){if(!S.voice||!('speechSynthesis'in window)||!txt)return;sq.push(txt);if(sq.length>3)sq.splice(0,sq.length-3);if(!speaking)speakNext()}
 function speakNext(){
-  const txt=sq.shift();if(!txt){speaking=false;quietUntil=performance.now()+250;return}
+  const txt=sq.shift();if(!txt){speaking=false;curU=null;quietUntil=performance.now()+250;return}
   speaking=true;quietUntil=performance.now()+12000;
   try{
-    const ss=speechSynthesis,u=new SpeechSynthesisUtterance(txt);u.lang=S.lang==='bg'?'bg-BG':'en-GB';
-    const v=ss.getVoices().find(v=>(v.lang||'').toLowerCase().startsWith(S.lang));if(v)u.voice=v;u.rate=1.05;
+    const ss=speechSynthesis;if(!curU&&(ss.speaking||ss.pending))ss.cancel();
+    const u=new SpeechSynthesisUtterance(txt);curU=u;u.lang=S.lang==='bg'?'bg-BG':'en-GB';
+    const v=langVoice();if(v)u.voice=v;u.rate=1.05;u.volume=1;
     let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(spT);setTimeout(speakNext,120)};
-    u.onend=u.onerror=fin;spT=setTimeout(fin,Math.min(12000,2500+txt.length*90));
+    u.onend=fin;u.onerror=ev=>{lastSpeechErr=(ev&&ev.error)||'error';fin()};spT=setTimeout(fin,Math.min(12000,2500+txt.length*90));
     setTimeout(()=>{try{ss.resume();ss.speak(u)}catch(e){fin()}},60);
-  }catch(e){speaking=false;quietUntil=0}
+  }catch(e){speaking=false;curU=null;quietUntil=0}
 }
-function resetVoice(){sq=[];speaking=false;clearTimeout(spT);try{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.resume()}}catch(e){}quietUntil=0}
+let lastSpeechErr='';
+function resetVoice(){sq=[];speaking=false;curU=null;clearTimeout(spT);try{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.resume()}}catch(e){}quietUntil=0}
 function vib(p){if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
-function alertOut(txt,n,f,v){beep(n,f);vib(v);setTimeout(()=>say(txt),S.beep?n*230+80:0)}
+function flash(){const el=$('#flash');if(!el)return;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+function alertOut(txt,n,f,v){beep(n,f);vib(v);flash();setTimeout(()=>say(txt),S.beep?n*230+80:0)}
 
 /* ---------- tracking + camera alerts ---------- */
 let running=false,watchId=null,last=null,spd=0,hdg=null,demoT=null,wake=null,next=null,nearby=[],aheadList=[],nearZones=[],zone=null,nav=null;
@@ -383,7 +396,7 @@ function renderCard(){
   const sp=Math.round(spd*3.6),over=!!(next&&next.c.max&&!next.c.zone&&sp>next.c.max+3&&(st.get(next.c.id)||{}).stage>0);
   $('#spd').textContent=sp;$('#mspd').textContent=sp;
   $('#speedBox').classList.toggle('over',over);$('#mspeed').classList.toggle('over',over);
-  const lim=$('#lim'),set3=(a,b,c)=>{$('#ctype').textContent=a;$('#cdist').textContent=b;$('#ceta').textContent=c};
+  const lim=$('#lim'),set3=(a,b,c)=>{$('#ctype').textContent=a;const cd=$('#cdist');cd.textContent=b;cd.classList.toggle('txt',!/\d/.test(b)||b.length>9);$('#ceta').textContent=c};
   if(!cams.list.length&&!pins.length&&!zones.length){set3(t('next'),'—',t('no_cams'));lim.className='sign none';lim.textContent='–'}
   else if(!running&&!last){set3(t('next'),'—',t('idle'));lim.className='sign none';lim.textContent='–'}
   else if(!next){set3(t('next'),t('none_ahead'),'');lim.className='sign none';lim.textContent='–'}
@@ -451,7 +464,7 @@ function setView(v){
   document.body.classList.remove('view-radar','view-map','view-zones');document.body.classList.add('view-'+v);
   $('#scope').hidden=v!=='radar';$('#mapView').hidden=v!=='map';$('#zonesView').hidden=v!=='zones';
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
-  if(v==='map'&&initMap())setTimeout(()=>{map.invalidateSize();if(last&&follow)mapUpdate(true)},60);
+  if(v==='map'&&initMap())setTimeout(()=>{map.resize();if(last&&follow)mapUpdate(true)},60);
   if(v==='zones')renderZonesView();
   if(v==='radar')setTimeout(draw,30);
 }
@@ -495,53 +508,98 @@ $('#zlist').addEventListener('click',e=>{
   const hr=e.target.closest('.hrow');
   if(hr){const x=LS.get('abg_hist',[])[+hr.dataset.h],g=hr.querySelector('.hg');if(x&&g)g.innerHTML=g.innerHTML?'':graphSVG(x);return}
   const zr=e.target.closest('.zrow');
-  if(zr){const z=zones.find(q=>q.id===zr.dataset.z);if(!z)return;setView('map');if(!map)return;follow=false;$('#recenter').hidden=!last;setTimeout(()=>{map.invalidateSize();map.fitBounds(z.line,{padding:[40,40]});L.popup().setLatLng(z.line[Math.floor(z.line.length/2)]).setContent(zonePopup(z)).openOn(map)},80)}
+  if(zr){const z=zones.find(q=>q.id===zr.dataset.z);if(!z)return;setView('map');if(!map)return;follow=false;$('#recenter').hidden=!last;setTimeout(()=>{map.resize();fitLine(z.line,{top:60,bottom:60});const m=z.line[Math.floor(z.line.length/2)];openPop([m[1],m[0]],zonePopup(z))},120)}
 });
 
-/* ---------- map ---------- */
-let map=null,camLayer=null,zoneLayer=null,routeLayer=null,meMk=null,follow=true,camMarkers=[];
-const BG_BOUNDS=[[41.23,22.35],[44.22,28.62]];
+/* ---------- map: MapLibre + OpenFreeMap (free, no API key) ---------- */
+let map=null,meMk=null,follow=true,mapCams=[],popup=null,themeNow='';
+const BGB=[[22.35,41.23],[28.62,44.22]];
+const STYLE={light:'https://tiles.openfreemap.org/styles/liberty',dark:'https://tiles.openfreemap.org/styles/dark'};
+const theme=()=>S.mapTheme==='light'||S.mapTheme==='dark'?S.mapTheme:((h=>h>=19||h<7)(new Date().getHours())?'dark':'light');
+const backupStyle=dark=>({version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}},layers:[{id:'osm',type:'raster',source:'osm',paint:dark?{'raster-brightness-max':.62,'raster-saturation':-.35,'raster-contrast':.12}:{}}]});
+let styleT=0,styleOK=false,usingBackup=false;
+function loadStyle(){styleOK=false;clearTimeout(styleT);if(!usingBackup)styleT=setTimeout(()=>{if(!styleOK&&map){usingBackup=true;map.setStyle(backupStyle(themeNow==='dark'),{diff:false})}},8000);map.setStyle(usingBackup?backupStyle(themeNow==='dark'):STYLE[themeNow],{diff:false})}
 function initMap(){
   if(map)return true;
-  if(!window.L){msg(t('mapNet'));return false}
-  map=L.map('map',{zoomControl:false,preferCanvas:true,attributionControl:true,minZoom:5});
-  if(last)map.setView([last.lat,last.lon],15);else map.fitBounds(BG_BOUNDS);
-  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
-  zoneLayer=L.layerGroup().addTo(map);routeLayer=L.layerGroup().addTo(map);camLayer=L.layerGroup().addTo(map);
-  meMk=L.marker([0,0],{icon:L.divIcon({className:'',html:'<div class="me" id="meIc"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#4fd1e0" opacity=".28"/><path d="M17 5 L26 27 L17 22 L8 27 Z" fill="#fff" stroke="#0f171e" stroke-width="1.5" stroke-linejoin="round"/></svg></div>',iconSize:[34,34],iconAnchor:[17,17]}),interactive:false,keyboard:false,zIndexOffset:1000});
-  map.on('dragstart',()=>{follow=false;$('#recenter').hidden=!last});
-  map.on('zoomend',()=>{const r=camR();for(const m of camMarkers)m.setRadius(r)});
-  map.on('contextmenu',e=>pickDest({name:t('pinned'),sub:e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5),lat:e.latlng.lat,lon:e.latlng.lng}));
-  refreshMapData();
+  if(!window.maplibregl){msg(t('mapNet'));return false}
+  themeNow=theme();
+  const o={container:'map',style:{version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#0c151d'}}]},attributionControl:{compact:true},maxPitch:60,dragRotate:true,touchPitch:true};
+  if(last){o.center=[last.lon,last.lat];o.zoom=15}else{o.center=[25.48,42.73];o.zoom=6}
+  try{map=new maplibregl.Map(o)}catch(e){console.warn('map',e);map=null;msg(t('mapFail'));return false}
+  if(!last)map.fitBounds(BGB,{padding:20,duration:0});
+  map.on('style.load',onStyle);
+  loadStyle();
+  map.on('movestart',e=>{if(e&&e.originalEvent){follow=false;$('#recenter').hidden=!last}});
+  map.on('click',onMapClick);
+  map.on('error',e=>console.warn('map error',e&&e.error&&e.error.message));
   return true;
 }
-const camR=()=>{const z=map?map.getZoom():10;return z<8?2.5:z<10?3.5:z<13?5:7};
+function onStyle(){
+  if(map.getStyle().name!==undefined||map.getStyle().layers.length>1){styleOK=true;clearTimeout(styleT)}
+  try{
+    const tf=S.lang==='bg'?['coalesce',['get','name:bg'],['get','name']]:['coalesce',['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']];
+    for(const l of map.getStyle().layers||[]){if(l.type!=='symbol')continue;const v=map.getLayoutProperty(l.id,'text-field');if(v&&JSON.stringify(v).includes('name'))map.setLayoutProperty(l.id,'text-field',tf)}
+  }catch(e){console.warn('labels',e)}
+  addOverlays();
+}
+function addOverlays(){
+  if(!map)return;
+  const dark=themeNow==='dark',src=(id,data)=>{if(!map.getSource(id))map.addSource(id,{type:'geojson',data})},add=l=>{if(!map.getLayer(l.id))map.addLayer(l)},lay={'line-cap':'round','line-join':'round'};
+  src('zones',zonesGeo());src('routes',routesGeo());src('cams',camsGeo());
+  add({id:'zones-line',type:'line',source:'zones',layout:lay,paint:{'line-color':'#6f9dff','line-width':['interpolate',['linear'],['zoom'],6,2.5,12,5,17,9],'line-opacity':.9}});
+  add({id:'route-alt',type:'line',source:'routes',filter:['==',['get','sel'],0],layout:lay,paint:{'line-color':dark?'#7d8fa1':'#8193a8','line-width':['interpolate',['linear'],['zoom'],8,4,16,9],'line-opacity':.95}});
+  add({id:'route-case',type:'line',source:'routes',filter:['==',['get','sel'],1],layout:lay,paint:{'line-color':'#06323a','line-width':['interpolate',['linear'],['zoom'],8,7,16,14]}});
+  add({id:'route-main',type:'line',source:'routes',filter:['==',['get','sel'],1],layout:lay,paint:{'line-color':dark?'#4fd1e0':'#12a4bb','line-width':['interpolate',['linear'],['zoom'],8,4.5,16,9]}});
+  add({id:'cams-c',type:'circle',source:'cams',paint:{'circle-color':['match',['get','t'],'speed','#e3342f','avg','#6f9dff','red','#ff8a3d','mobile','#ff5fa2','user','#4fd1e0','#ffffff'],'circle-radius':['interpolate',['linear'],['zoom'],5,2.5,9,4,13,6.5,17,9],'circle-stroke-width':1.5,'circle-stroke-color':dark?'#0b1218':'#ffffff'}});
+}
+const zonesGeo=()=>({type:'FeatureCollection',features:zones.map((z,i)=>({type:'Feature',properties:{i},geometry:{type:'LineString',coordinates:z.line.map(p=>[p[1],p[0]])}}))});
+function camsGeo(){mapCams=allCams();return{type:'FeatureCollection',features:mapCams.map((c,i)=>({type:'Feature',properties:{i,t:c.t},geometry:{type:'Point',coordinates:[c.lon,c.lat]}}))}}
+const routesGeo=()=>({type:'FeatureCollection',features:routeOpts.map((o,i)=>({type:'Feature',properties:{i,sel:i===selRoute?1:0},geometry:{type:'LineString',coordinates:o.co.map(p=>[p[1],p[0]])}}))});
+function setSrc(id,data){const sc=map&&map.getSource(id);if(sc)sc.setData(data)}
+function refreshMapData(){if(!map)return;setSrc('zones',zonesGeo());setSrc('cams',camsGeo())}
+function refreshRoutes(){if(map)setSrc('routes',routesGeo())}
 function pop(title,lines){const d=document.createElement('div'),b=document.createElement('b');b.textContent=title;d.appendChild(b);for(const l of lines){if(!l)continue;const p=document.createElement('div');p.className='pm';p.textContent=l;d.appendChild(p)}return d}
 function zonePopup(z){return pop(z.road+' · '+z.desc,[t('dir_'+z.dir)+' · '+fmtDist(z.len),t('zLimits',{car:z.lim.car||'–',truck:z.lim.truck||'–',bus:z.lim.bus||'–',moto:z.lim.moto||'–'}),z.s.km?'km '+z.s.km+' → '+z.e.km:'',z.ver?t('verified',{d:fmtDay(z.ver)}):''])}
 function camPopup(c){if(c.zone){const z=zones.find(x=>x.id===c.zone);if(z)return zonePopup(z)}return pop(t(typeKey(c)),[c.max?t('limitX',{v:c.max}):'',c.t==='mobile'?t('repMobileS'):''])}
-function refreshMapData(){
-  if(!map)return;
-  const rd=L.canvas({padding:.3}),r=camR();
-  camLayer.clearLayers();zoneLayer.clearLayers();camMarkers=[];
-  for(const z of zones)L.polyline(z.line,{renderer:rd,color:'#6f9dff',weight:5,opacity:.9}).bindPopup(()=>zonePopup(z)).addTo(zoneLayer);
-  for(const c of allCams()){const m=L.circleMarker([c.lat,c.lon],{renderer:rd,radius:r,color:'#0b1218',weight:1.5,fillColor:COL[c.t]||'#fff',fillOpacity:1}).bindPopup(()=>camPopup(c));m.addTo(camLayer);camMarkers.push(m)}
+function routeBtn(d){const b=document.createElement('button');b.className='btn pri popbtn';b.textContent=t('routeHere');b.onclick=()=>{closePop();pickDest(d)};return b}
+function openPop(ll,el,d){closePop();if(d&&!nav)el.appendChild(routeBtn(d));popup=new maplibregl.Popup({closeButton:true,maxWidth:'290px',offset:12}).setLngLat(ll).setDOMContent(el).addTo(map)}
+function closePop(){if(popup){popup.remove();popup=null}}
+function onMapClick(e){
+  const p=e.point,box=[[p.x-14,p.y-14],[p.x+14,p.y+14]],ids=['cams-c','route-alt','zones-line'].filter(id=>map.getLayer(id));
+  const fs=ids.length?map.queryRenderedFeatures(box,{layers:ids}):[];
+  const f=fs.find(x=>x.layer.id==='cams-c')||fs.find(x=>x.layer.id==='route-alt')||fs.find(x=>x.layer.id==='zones-line');
+  if(f&&f.layer.id==='cams-c'){const c=mapCams[+f.properties.i];if(c)openPop(e.lngLat,camPopup(c),{name:t(typeKey(c)),sub:'',lat:c.lat,lon:c.lon});return}
+  if(f&&f.layer.id==='route-alt'){selRoute=+f.properties.i;refreshRoutes();showRouteSheet();return}
+  const ll={lat:e.lngLat.lat,lon:e.lngLat.lng};
+  if(f&&f.layer.id==='zones-line'){const z=zones[+f.properties.i];if(z)openPop(e.lngLat,zonePopup(z),{name:z.road+' · '+z.desc,sub:'',lat:ll.lat,lon:ll.lon});return}
+  if(nav){closePop();return}
+  const sub=ll.lat.toFixed(5)+', '+ll.lon.toFixed(5);openPop(e.lngLat,pop(t('pinned'),[sub]),{name:t('pinned'),sub,lat:ll.lat,lon:ll.lon});
+}
+function fitLine(co,pad){
+  let a=90,b=-90,c=180,d=-180;for(const p of co){if(p[0]<a)a=p[0];if(p[0]>b)b=p[0];if(p[1]<c)c=p[1];if(p[1]>d)d=p[1]}
+  const H=map.getContainer().clientHeight||400,P=Object.assign({top:80,bottom:40,left:30,right:30},pad||{});
+  if(P.top+P.bottom>H-60){const k=(H-60)/(P.top+P.bottom);P.top=Math.round(P.top*k);P.bottom=Math.round(P.bottom*k)}
+  map.fitBounds([[c,a],[d,b]],{padding:P,bearing:0,pitch:0,duration:600,maxZoom:16});
 }
 function mapUpdate(force){
   if(!map||!mapOn||!last)return;
-  const ll=[last.lat,last.lon];if(!map.hasLayer(meMk))meMk.addTo(map);meMk.setLatLng(ll);
-  const ic=document.getElementById('meIc');if(ic)ic.style.transform='rotate('+(hdg||0)+'deg)';
-  if(follow){const z=nav?(spd>25?14:spd>13?15:16):Math.max(map.getZoom(),force?15:0);map.setView(ll,z,{animate:!force})}
+  if(!meMk){const el=document.createElement('div');el.className='me';el.innerHTML='<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#4fd1e0" opacity=".3"/><path d="M17 5 L26 27 L17 22 L8 27 Z" fill="#fff" stroke="#0f171e" stroke-width="1.5" stroke-linejoin="round"/></svg>';meMk=new maplibregl.Marker({element:el,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([last.lon,last.lat]).addTo(map)}
+  meMk.setLngLat([last.lon,last.lat]);meMk.setRotation(hdg||0);
+  if(!follow)return;
+  const H=map.getContainer().clientHeight||400;
+  if(nav)map.easeTo({center:[last.lon,last.lat],zoom:spd>25?15:spd>13?16:17,bearing:hdg==null?map.getBearing():hdg,pitch:50,padding:{top:Math.round(H*.42),bottom:0,left:0,right:0},duration:force?0:950,easing:x=>x});
+  else map.easeTo({center:[last.lon,last.lat],zoom:force?Math.max(map.getZoom(),15):map.getZoom(),bearing:0,pitch:0,padding:{top:0,bottom:0,left:0,right:0},duration:force?0:800});
 }
-$('#bgBtn').onclick=()=>{if(!initMap())return;follow=false;$('#recenter').hidden=!last;map.fitBounds(BG_BOUNDS)};
+$('#bgBtn').onclick=()=>{if(!initMap())return;follow=false;$('#recenter').hidden=!last;map.fitBounds(BGB,{padding:20,bearing:0,pitch:0,duration:700})};
 $('#recenter').onclick=()=>{follow=true;$('#recenter').hidden=true;mapUpdate(true)};
+setInterval(()=>{if(map&&theme()!==themeNow){themeNow=theme();loadStyle()}},300000);
 
 /* ---------- search + routes + navigation ---------- */
 let qT=0,qCtl=null,resItems=[],routeOpts=[],selRoute=0,destP=null;
 $('#q').addEventListener('input',()=>{clearTimeout(qT);const v=$('#q').value.trim();$('#qx').hidden=!v;if(v.length<2){showRecent();return}qT=setTimeout(()=>search(v),350)});
 $('#q').addEventListener('focus',()=>{if(!$('#q').value.trim())showRecent()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&resItems[0])pickDest(resItems[0])});
-$('#qx').onclick=()=>{$('#q').value='';$('#qx').hidden=true;$('#results').hidden=true;if(!nav){routeOpts=[];if(routeLayer)routeLayer.clearLayers();$('#routeSheet').hidden=true}};
+$('#qx').onclick=()=>{$('#q').value='';$('#qx').hidden=true;$('#results').hidden=true;if(!nav){routeOpts=[];refreshRoutes();$('#routeSheet').hidden=true}};
 async function search(v){
   if(qCtl)qCtl.abort();qCtl=new AbortController();showResults(null,t('searching'));
   let u='https://photon.komoot.io/api/?limit=7&bbox=22.3,41.2,28.7,44.25&q='+encodeURIComponent(v);
@@ -572,7 +630,7 @@ async function pickDest(d){
   try{
     const rs=await getRoutes(last,d);
     routeOpts=rs.map(prepRoute).sort((a,b)=>a.dur-b.dur);selRoute=0;
-    drawRoutes(true);showRouteSheet();msg('');
+    showRouteSheet();drawRoutes(true);msg('');
   }catch(e){console.warn('route',e);msg(t('routeFail'))}
 }
 async function getRoutes(a,b){
@@ -608,12 +666,8 @@ function prepRoute(r){
   return{co,xy,kx,ky,cum,steps,camPos,nc,nz,total:cum[n-1]||1,dur:r.duration,dist:r.distance};
 }
 function drawRoutes(fit){
-  if(!map)return;routeLayer.clearLayers();
-  routeOpts.forEach((o,i)=>{if(i!==selRoute)L.polyline(o.co,{color:'#56697c',weight:7,opacity:.95}).on('click',()=>{selRoute=i;drawRoutes(false);showRouteSheet()}).addTo(routeLayer)});
-  const s=routeOpts[selRoute];if(!s)return;
-  L.polyline(s.co,{color:'#06323a',weight:11,interactive:false}).addTo(routeLayer);
-  L.polyline(s.co,{color:'#4fd1e0',weight:7,interactive:false}).addTo(routeLayer);
-  if(fit){follow=false;$('#recenter').hidden=false;map.fitBounds(L.latLngBounds(s.co),{paddingTopLeft:[24,80],paddingBottomRight:[24,Math.round(innerHeight*.33)]})}
+  if(!map)return;refreshRoutes();const sr=routeOpts[selRoute];
+  if(fit&&sr){follow=false;$('#recenter').hidden=false;const R=map.getContainer().getBoundingClientRect(),pn=$('#routeSheet .panel'),over=pn&&!$('#routeSheet').hidden?Math.max(0,R.bottom-(innerHeight-pn.offsetHeight)):0;fitLine(sr.co,{top:80,bottom:over+30})}
 }
 function showRouteSheet(){
   let few=0;routeOpts.forEach((o,i)=>{if(o.nc+o.nz<routeOpts[few].nc+routeOpts[few].nz)few=i});
@@ -623,9 +677,9 @@ function showRouteSheet(){
 }
 $('#routeList').addEventListener('click',e=>{
   if(e.target.closest('#rGo')){startNav();return}
-  const b=e.target.closest('.ropt');if(b){selRoute=+b.dataset.r;drawRoutes(true);showRouteSheet()}
+  const b=e.target.closest('.ropt');if(b){selRoute=+b.dataset.r;showRouteSheet();drawRoutes(true)}
 });
-$('#rX').onclick=()=>{$('#routeSheet').hidden=true;if(!nav){routeOpts=[];if(routeLayer)routeLayer.clearLayers()}};
+$('#rX').onclick=()=>{$('#routeSheet').hidden=true;if(!nav){routeOpts=[];refreshRoutes()}};
 function startNav(){
   const o=routeOpts[selRoute];if(!o)return;
   nav=Object.assign(o,{idx:0,pos:0,off:0,lastRe:Date.now(),dest:destP,busy:false});
@@ -637,7 +691,7 @@ function startNav(){
   const s0=nav.steps[0];say((s0&&s0.type==='depart'?stepText(s0)+'. ':'')+t('navStart',{d:fmtDur(nav.dur)}));
 }
 function endNav(){
-  nav=null;routeOpts=[];if(routeLayer)routeLayer.clearLayers();
+  nav=null;routeOpts=[];refreshRoutes();closePop();if(map){map.setPadding({top:0,bottom:0,left:0,right:0});map.easeTo({bearing:0,pitch:0,duration:500})}
   $('#navBanner').hidden=true;$('#navFoot').hidden=true;$('#searchBox').hidden=false;$('#mhint').hidden=false;$('#bgBtn').hidden=false;$('#q').value='';$('#qx').hidden=true;
 }
 $('#navEnd').onclick=()=>{endNav();st.clear();evaluate();renderAll()};
@@ -718,7 +772,7 @@ $('#range').onclick=()=>{S.range=S.range===1?3:S.range===3?6:1;save();$('#range'
 function follow_(path,v){
   const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1][0],path[i-1][1],path[i][0],path[i][1]));
   const total=cum[cum.length-1];let d=0,i=0;
-  last=null;spd=0;hdg=null;setRunning(true);unlock();
+  last=null;spd=0;hdg=null;setRunning(true);unlock();if(S.voice&&!voiceOK())msg(t('noVoice'));
   $('#gps').textContent=t('demoChip');$('#gps').className='chip demo';
   demoT=setInterval(()=>{
     while(i<cum.length-2&&cum[i+1]<d)i++;
@@ -772,6 +826,8 @@ function renderSet(){
   '<div class="row"><span>'+esc(t('lang'))+'</span>'+seg('lang',[['bg','БГ'],['en','EN']])+'</div>'+
   '<div class="row"><span>'+esc(t('veh'))+'</span>'+seg('veh',[['car',t('car')],['truck',t('truck')],['bus',t('bus')],['moto',t('moto')]])+'</div>'+
   '<div class="row"><span>'+esc(t('warn'))+'</span>'+seg('sec',[[60,'1 '+t('minu')],[120,'2 '+t('minu')],[180,'3 '+t('minu')]])+'</div>'+
+  '<div class="row"><span>'+esc(t('mapTheme'))+'</span>'+seg('mapTheme',[['auto',t('themeAuto')],['light',t('themeLight')],['dark',t('themeDark')]])+'</div>'+
+  '<h3>'+esc(t('sndTitle'))+'</h3><div class="btns"><button class="btn pri" id="b_snd">'+esc(t('sndTest'))+'</button></div><p class="note">'+esc(sndInfo())+'</p>'+(S.voice&&!voiceOK()?'<p class="note warnTxt">'+esc(t('noVoiceHelp'))+'</p>':'')+
   tg('voice',t('voice'))+tg('beep',t('beep'))+tg('cont',t('cont'))+tg('vib',t('vib'))+
   '<h3>'+esc(t('types'))+'</h3>'+tg('tSpeed',t('speed'))+tg('tAvg',t('avg'))+tg('tRed',t('red'))+tg('tMobile',t('mobile'))+tg('dirOnly',t('dirOnly'))+
   '<h3>'+esc(t('demoTitle'))+'</h3><div class="btns"><button class="btn pri" id="b_dCam">'+esc(t('demoCam'))+'</button><button class="btn pri" id="b_dZone">'+esc(t('demoZone'))+'</button>'+(nav?'<button class="btn pri" id="b_dRoute">'+esc(t('demoRoute'))+'</button>':'')+'</div><p class="note">'+esc(t('demoNote'))+'</p>'+
@@ -783,13 +839,15 @@ function renderSet(){
   '<p class="note">'+esc(t('paste'))+'</p><textarea id="io" spellcheck="false"></textarea>'+
   '<p class="note">'+esc(t('about'))+'</p>';
 }
-$('#openSet').onclick=()=>{set.hidden=false;renderSet()};
+function sndInfo(){return t('sndInfo',{a:ac?(ac.state==='running'?t('ok'):ac.state):'—',v:voices.length,l:S.lang==='bg'?'БГ':'EN',ok:voices.length?(langVoice()?t('yes'):t('no')):'?'})+(lastSpeechErr?' · '+lastSpeechErr:'')}
+$('#openSet').onclick=()=>{loadVoices();set.hidden=false;renderSet()};
 $('#setPanel').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();if(k==='tAvg'||k==='tSpeed'||k==='tRed'||k==='tMobile'){afterData()}else evaluate()});
 $('#setPanel').addEventListener('click',async e=>{
   const sb=e.target.closest('[data-seg] button');
-  if(sb){const k=sb.parentNode.dataset.seg,v=sb.dataset.v;S[k]=k==='sec'?+v:v;save();if(k==='lang')applyLang();if(k==='veh'){buildZoneCams();afterData()}renderSet();evaluate();renderAll();return}
+  if(sb){const k=sb.parentNode.dataset.seg,v=sb.dataset.v;S[k]=k==='sec'?+v:v;save();if(k==='lang')applyLang();if(k==='veh'){buildZoneCams();afterData()}if(k==='mapTheme'&&map&&theme()!==themeNow){themeNow=theme();loadStyle()}renderSet();evaluate();renderAll();return}
   const id=e.target.id;
-  if(id==='b_upd'){unlock();update()}
+  if(id==='b_snd'){unlock();beep(2,880);vib([200,100,200]);flash();setTimeout(()=>say(t('testPhrase')),520);setTimeout(()=>{loadVoices();renderSet()},1600)}
+  else if(id==='b_upd'){unlock();update()}
   else if(id==='b_zupd'){checkZones(false)}
   else if(id==='b_dCam')demoCam();
   else if(id==='b_dZone')demoZone();
@@ -812,6 +870,7 @@ function applyLang(){
   $('#q').placeholder=t('where');$('#recenter').textContent=t('recenter');$('#bgBtn').textContent=t('allBg');
   $('#range').textContent=S.range+' '+t('km');if(!running)$('#gps').textContent=t('gps_off');
   renderLegend();renderCount();renderAll();if(S.view==='zones')renderZonesView();
+  if(map&&map.isStyleLoaded())onStyle();
 }
 
 /* ---------- boot ---------- */

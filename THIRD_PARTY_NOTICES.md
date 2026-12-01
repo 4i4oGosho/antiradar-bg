@@ -31,5 +31,6 @@ SOFTWARE.
 © OpenStreetMap contributors, available under the Open Database License (ODbL), fetched live via the Overpass API.
 
 ## Map, routing, search
-Map tiles © OpenStreetMap contributors © CARTO. Map library: Leaflet (BSD-2-Clause).
+Map: OpenFreeMap (tiles.openfreemap.org, no API key) © OpenMapTiles, data © OpenStreetMap contributors;
+backup map: OpenStreetMap standard tiles. Map library: MapLibre GL JS (BSD-3-Clause).
 Routing: OSRM demo server (Project OSRM). Place search: Photon by Komoot.
