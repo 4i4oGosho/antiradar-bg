@@ -155,7 +155,7 @@ textarea{width:100%;min-height:110px;background:#0b141c;color:var(--ink);border:
 {
 const $=s=>document.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,vib:true,tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,range:3};
+const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,vib:true,cont:true,tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,range:3};
 const S=Object.assign({},DEF,LS.get('abg_set',{}));
 const save=()=>LS.set('abg_set',S);
 
@@ -176,7 +176,7 @@ mine:'My cameras',mineCount:'{n} saved on this phone',exp:'Copy / share mine',im
 copied:'Copied — send it to a friend',imported:'Imported {n} cameras',badImport:'That doesn\'t look like a camera list',cleared:'Deleted',
 demo:'Test drive (demo)',demoNote:'Simulates driving at 90 km/h towards the nearest camera so you can hear the alerts at home.',demo_done:'Demo finished',demoChip:'DEMO',
 about:'Camera data © OpenStreetMap contributors (ODbL), downloaded live. It can be incomplete — mobile police radars only show if you or a friend reported them. Keep the app open on screen while driving. Drive within the limit.',
-started:'Antiradar on',passed:'Passed'},
+started:'Antiradar on',passed:'Passed',cont:'Keep beeping until I pass the camera'},
 bg:{start:'Старт',stop:'Стоп',report:'+ Камера',gps_wait:'GPS…',gps_ok:'GPS ±{a} м',gps_off:'GPS изкл.',gps_den:'Няма GPS',cams:'{n} камери',
 next:'Следваща камера',none_ahead:'Няма камери напред',idle:'Натисни Старт преди да тръгнеш',updating:'Тегля всички камери в България…',updated:'Обновено: {n} камери',
 upd_fail:'Неуспешно — провери интернета и опитай пак',no_cams:'Още няма данни — Настройки → Обнови камерите',
@@ -193,7 +193,7 @@ mine:'Моите камери',mineCount:'{n} запазени на телефо
 copied:'Копирано — прати го на приятел',imported:'Добавени {n} камери',badImport:'Това не прилича на списък с камери',cleared:'Изтрито',
 demo:'Тестово каране (демо)',demoNote:'Симулира каране с 90 км/ч към най-близката камера, за да чуеш предупрежденията вкъщи.',demo_done:'Демото приключи',demoChip:'ДЕМО',
 about:'Данни за камерите © OpenStreetMap contributors (ODbL), теглят се на живо. Може да са непълни — мобилните радари се виждат само ако ти или приятел ги докладвате. Дръж приложението отворено на екрана докато караш. Карай в ограничението.',
-started:'Антирадарът е включен',passed:'Подмина'}};
+started:'Антирадарът е включен',passed:'Подмина',cont:'Пиукай постоянно, докато подмина камерата'}};
 const t=(k,o={})=>((T[S.lang]&&T[S.lang][k])||T.en[k]||k).replace(/\{(\w+)\}/g,(_,x)=>o[x]==null?'':o[x]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -265,9 +265,13 @@ const COL={speed:'#e3342f',avg:'#6f9dff',red:'#ff8a3d',mobile:'#ff5fa2',user:'#4
 
 /* ---------- sound / voice ---------- */
 let ac=null;
-function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}try{if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
-function beep(n,f){if(!S.beep||!ac)return;try{for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+i*.22;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(.3,s0+.01);g.gain.exponentialRampToValueAtTime(.0001,s0+.17);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+.19)}}catch(e){}}
-function say(txt){if(!S.voice||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=S.lang==='bg'?'bg-BG':'en-GB';const v=speechSynthesis.getVoices().find(v=>(v.lang||'').toLowerCase().startsWith(S.lang));if(v)u.voice=v;u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
+let quietUntil=0,lastBeep=0,utt=null,fixAt=0;
+function wakeAudio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}}
+function tone(f,len,vol){wakeAudio();if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+.01;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(vol||.3,s0+.008);g.gain.exponentialRampToValueAtTime(.0001,s0+len);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+len+.02)}catch(e){}}
+function unlock(){wakeAudio();try{if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+function beep(n,f){if(!S.beep)return;wakeAudio();if(!ac)return;lastBeep=performance.now()+n*220;try{for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),s0=ac.currentTime+i*.22;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(.3,s0+.01);g.gain.exponentialRampToValueAtTime(.0001,s0+.17);o.connect(g);g.connect(ac.destination);o.start(s0);o.stop(s0+.19)}}catch(e){}}
+function say(txt){if(!S.voice||!('speechSynthesis'in window))return;try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();ss.resume();utt=new SpeechSynthesisUtterance(txt);utt.lang=S.lang==='bg'?'bg-BG':'en-GB';const v=ss.getVoices().find(v=>(v.lang||'').toLowerCase().startsWith(S.lang));if(v)utt.voice=v;utt.rate=1.05;quietUntil=performance.now()+6000;utt.onend=utt.onerror=()=>{quietUntil=performance.now()+250};setTimeout(()=>{try{ss.resume();ss.speak(utt)}catch(e){}},80)}catch(e){}}
+function resetVoice(){try{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.resume()}}catch(e){}quietUntil=0}
 function vib(p){if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
 function alertOut(txt,n,f,v){beep(n,f);vib(v);setTimeout(()=>say(txt),S.beep?n*230+80:0)}
 const sayDist=d=>d>=950?(Math.round(d/100)/10).toString().replace('.',S.lang==='bg'?',':'.')+' '+t('kmw'):Math.max(50,Math.round(d/50)*50)+' '+t('mw');
@@ -289,7 +293,7 @@ function onPos(p){
   }
   v=v||0;spd=last?spd*.35+v*.65:v;if(v<.5)spd=v;
   if(h!=null&&spd>1.5)hdg=h;
-  last={lat:c.latitude,lon:c.longitude,t:now,acc:c.accuracy||0};
+  last={lat:c.latitude,lon:c.longitude,t:now,acc:c.accuracy||0};fixAt=performance.now();
   const g=$('#gps');g.textContent=demoT?t('demoChip'):t('gps_ok',{a:Math.round(last.acc)});g.className='chip '+(demoT?'demo':last.acc<40?'ok':'');
   evaluate();
 }
@@ -403,6 +407,18 @@ function loop(){draw();raf=requestAnimationFrame(loop)}
 new ResizeObserver(()=>draw()).observe(cv);
 function renderLegend(){$('#legend').innerHTML=['speed','avg','red','mobile','user'].map(k=>'<span><i style="background:'+COL[k]+'"></i>'+esc(t(k))+'</span>').join('')}
 
+/* ---------- continuous radar-detector beeping ---------- */
+setInterval(()=>{
+  if(!running||!S.cont||!S.beep||!next)return;
+  const s=st.get(next.c.id);if(!s||s.stage<1||s.passed)return;
+  if(next.c.t==='avg'&&next.c.role==='to'&&!(zone&&zone.rel===next.c.rel))return;
+  const now=performance.now();if(now<quietUntil)return;
+  const d=Math.max(0,next.d-spd*(now-fixAt)/1000),ad=Math.max(250,spd*S.sec),fr=Math.min(1,d/ad);
+  const over=next.c.max&&spd*3.6>next.c.max+3,gap=over?170:160+fr*1500;
+  if(now-lastBeep<gap)return;lastBeep=now;
+  tone(over?1500:d<300?1150:900,over?.07:.08,over?.35:.25);
+},60);
+
 /* ---------- start / stop ---------- */
 async function keepAwake(){try{if('wakeLock'in navigator&&document.visibilityState==='visible')wake=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)keepAwake()});
@@ -422,7 +438,7 @@ function stop(){
   if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
   if(demoT){clearInterval(demoT);demoT=null}
   try{wake&&wake.release()}catch(e){}wake=null;
-  setRunning(false);st.clear();zone=null;document.body.classList.remove('alert','pulse');
+  setRunning(false);st.clear();zone=null;next=null;aheadList=[];nearby=[];resetVoice();document.body.classList.remove('alert','pulse');
   $('#gps').textContent=t('gps_off');$('#gps').className='chip';renderCard();
 }
 $('#go').onclick=()=>running?stop():start();
@@ -461,7 +477,7 @@ function renderSet(){
   $('#setPanel').innerHTML='<h2>'+esc(t('settings'))+'<button class="x" data-close aria-label="Close">×</button></h2>'+
   '<div class="row"><span>'+esc(t('lang'))+'</span>'+seg('lang',[['bg','БГ'],['en','EN']])+'</div>'+
   '<div class="row"><span>'+esc(t('warn'))+'</span>'+seg('sec',[[60,'1 min'],[120,'2 min'],[180,'3 min']])+'</div>'+
-  tg('voice',t('voice'))+tg('beep',t('beep'))+tg('vib',t('vib'))+
+  tg('voice',t('voice'))+tg('beep',t('beep'))+tg('cont',t('cont'))+tg('vib',t('vib'))+
   '<h3>'+esc(t('types'))+'</h3>'+tg('tSpeed',t('speed'))+tg('tAvg',t('avg'))+tg('tRed',t('red'))+tg('tMobile',t('mobile'))+tg('dirOnly',t('dirOnly'))+
   '<h3>'+esc(t('data'))+'</h3><div>'+esc(cams.ts?t('lastUpd',{n:cams.list.length,d}):t('never'))+'</div>'+
   '<div class="btns"><button class="btn pri" id="b_upd"'+(busy?' disabled':'')+'>'+esc(busy?t('updating'):t('updateBtn'))+'</button><button class="btn" id="b_demo">'+esc(t('demo'))+'</button></div><p class="note">'+esc(t('demoNote'))+'</p>'+
