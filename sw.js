@@ -1,5 +1,5 @@
-const V='abg-v12';
-const SHELL=['./','./index.html','./app.js?v=12','./app.css?v=12','./fonts/manrope-cyrillic-500-normal.woff2','./fonts/manrope-cyrillic-700-normal.woff2','./fonts/manrope-cyrillic-800-normal.woff2','./fonts/manrope-latin-500-normal.woff2','./fonts/manrope-latin-700-normal.woff2','./fonts/manrope-latin-800-normal.woff2','./zones.json?v=4','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
+const V='abg-v13';
+const SHELL=['./','./index.html','./app.js?v=13','./app.css?v=13','./fonts/manrope-cyrillic-500-normal.woff2','./fonts/manrope-cyrillic-700-normal.woff2','./fonts/manrope-cyrillic-800-normal.woff2','./fonts/manrope-latin-500-normal.woff2','./fonts/manrope-latin-700-normal.woff2','./fonts/manrope-latin-800-normal.woff2','./zones.json?v=4','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))));self.clients.claim()});
 const put=(r,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res};

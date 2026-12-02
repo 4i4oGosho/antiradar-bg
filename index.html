@@ -15,7 +15,7 @@
 <title>Радарче</title>
 <link rel="preload" href="fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" crossorigin="">
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=13">
 </head>
 <body>
 <div class="app">
@@ -23,6 +23,15 @@
 
   <!-- top: status, next camera / zone meter, compass -->
   <div class="top">
+    <div class="planbar" id="planBar" hidden>
+      <button class="iconbtn" id="planBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
+      <div class="ptxt"><span id="pFrom">Вашата локация</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b id="pTo"></b></div>
+    </div>
+    <button class="chip2" id="avoidBtn" hidden><span id="avoidT">Избягвай</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <section class="navban" id="navBanner" hidden>
+      <div class="nicon" id="navIcon"></div>
+      <div class="ntxt"><b id="navDist"></b><span id="navText"></span></div>
+    </section>
     <div class="toprow">
       <button class="pill" id="go" aria-label="Пауза / старт"><i class="dot"></i><span id="gps">Радарче</span></button>
       <button class="compass" id="compass" aria-label="2D / 3D">
@@ -68,21 +77,37 @@
 
   <div class="msg" id="msg" role="status"></div>
 
+  <section class="rpanel" id="routePanel" hidden>
+    <div class="rtop"><b id="rTime">…</b><span id="rKm"></span></div>
+    <div class="rvia" id="rVia"></div>
+    <div class="rtraf" id="rTraf"></div>
+    <div class="rcams" id="rCams"></div>
+    <div class="rbtns"><button class="btn2" id="rLater">По-късно</button><button class="btn2 pri" id="rGo">Старт</button></div>
+  </section>
+
+  <section class="navfoot" id="navFoot" hidden>
+    <div class="nfinfo"><b id="nfEta"></b><small id="nfLeft"></small></div>
+    <button class="nfend" id="navEnd" aria-label="Край"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </section>
+
   <nav class="bnav">
     <button class="tab on" id="navMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span id="navMapT">Карта</span></button>
-    <button class="center" id="report"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span id="navRepT">Докладвай</span></button>
+    <button class="center" id="where"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></i><span id="navWhereT">Накъде?</span></button>
     <button class="tab" id="openSet"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg><span id="navSetT">Опции</span></button>
   </nav>
 </div>
 
-<div class="sheet" id="repSheet" hidden>
-  <div class="panel">
-    <h2><span id="repTitle">Докладвай камера тук</span><button class="x" data-close aria-label="Close">×</button></h2>
-    <div class="big">
-      <button id="repFixed"><span id="repFixedT">Стационарна камера</span><small id="repFixedS"></small></button>
-      <button id="repMobile"><span id="repMobileT">Мобилен радар / полиция</span><small id="repMobileS"></small></button>
-    </div>
+<div class="search" id="searchSheet" hidden>
+  <div class="sbar">
+    <button class="iconbtn" id="sBack" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Накъде?">
+    <button class="iconbtn" id="qx" hidden aria-label="Изчисти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
+  <div class="slist"><h4 id="sHead"></h4><ul class="results" id="results"></ul><p class="note" id="sNote"></p></div>
+</div>
+
+<div class="sheet" id="avoidSheet" hidden>
+  <div class="panel" id="avoidPanel"></div>
 </div>
 
 <div class="sheet" id="newSheet" hidden>
@@ -115,6 +140,6 @@
 
 <div id="flash" class="flash" aria-hidden="true"></div>
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" crossorigin="" defer></script>
-<script src="app.js?v=12" defer></script>
+<script src="app.js?v=13" defer></script>
 </body>
 </html>

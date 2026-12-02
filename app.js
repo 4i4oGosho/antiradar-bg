@@ -5,7 +5,7 @@
    ========================================================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,cont:true,vib:true,veh:'car',tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,mapTheme:'dark',mapMode:'3d',overWarn:true,bigAlert:true,bvol:80,vvol:100};
+const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,cont:true,vib:true,veh:'car',tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,mapTheme:'dark',mapMode:'3d',overWarn:true,rType:'fast',avMw:false,avUnp:false,traffic:true,bigAlert:true,bvol:80,vvol:100};
 const S=Object.assign({},DEF,LS.get('abg_set',{}));if(S.mapTheme!=='light')S.mapTheme='dark';if(S.mapMode!=='2d')S.mapMode='3d';
 const save=()=>LS.set('abg_set',S);
 
@@ -38,7 +38,7 @@ started:'Radarche is on',limitX:'Limit {v} km/h',zLimits:'Car {car} · Truck {tr
 where:'Where to?',searching:'Searching…',noRes:'No results',searchFail:'Search failed — check internet',routing:'Finding the best routes…',routeFail:"Couldn't find a route — check internet",routesTo:'Routes to {n}',goNav:'Go',fastest:'Fastest',fewest:'Fewest cameras',
 noTraffic:'Routes use road speeds, without live traffic.',arrived:'You have arrived',rerouting:'Recalculating route',inD:'In {d}',etaLine:'Arrive {t} · {d} · {k}',recenter:'Recenter',allBg:'All Bulgaria',pinned:'Selected point',mapNet:'The map needs internet',waitGps:'Waiting for GPS…',noGpsYet:'No GPS signal yet — try again outside',
 mapInfo:'{n} cameras · {z} zones · tap the map to plan a route',routeHere:'Route here',mapFail:"The map can't run on this device",mapTheme:'Map',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',sndTitle:'Sound',sndTest:'Test sound',testPhrase:'Test. Speed camera in 500 metres.',sndInfo:'Beeps: {a} · voices on phone: {v} · {l} voice: {ok}',yes:'yes',no:'NO',ok:'working',noVoice:'No voice for this language on your phone — see Settings → Sound',noVoiceHelp:'Your phone has no voice for this language, so alerts are only beeps. Fix: phone Settings → General management → Text-to-speech → Preferred engine: Speech Services by Google → install voice data for the language. Menu names differ a little between phones.',navStart:"Let's go. About {d}.",
-camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones',bgTitle:'Radarche is on',bigAck:'GOT IT',bvolL:'Beep volume',vvolL:'Voice volume',bigHint:'Tap anywhere — beeping stops, you go back to Waze',bigSet:'Full-screen warning over other apps',ovTitle:'Show warnings over Waze',ovText:'To jump in front of Waze with a big warning, Android needs the permission “Display over other apps”. Tap Allow, find Радарче and switch it on, then come back.',ovAllow:'Allow',ovLater:'Later',ovOk:'Over other apps: allowed',ovNo:'Over other apps: NOT allowed',zBigT:'Slow down — average-speed zone',zDoneT:'Zone finished · {road}',zDoneB:'Average {avg} km/h · limit {lim}.',zBigB:'Average {avg} · limit {lim} · keep under {max}',dataLine:'{n} cameras + {z} zones · updated {d} · {k} new — tap',justNow:'just now',minAgo:'{m} min ago',hAgo:'{h} h ago',newTitle:'New cameras',newNone:'No cameras added in the last 4 months.',newBadge:'NEW',addedOn:'added/updated {d}',fromYou:'{d} from you',onMap:'Map',newNote:'Cameras come from OpenStreetMap (updated by drivers), the official BG TOLL zone list and your own reports. The list refreshes every 6 hours.',newFound:'{n} new cameras added',newFound1:'1 new camera added',bgMsg:'Watching for cameras and zones while you use other apps',chAlert:'Camera alerts',chLive:'Distance to camera',nZoneB:'Average {avg} · you can do {max} · {left} left',nOver:'SLOW DOWN — over the limit',bgTitleS:'Background mode',bgNote:'Alerts keep working with Waze open or the screen off. On Samsung: phone Settings → Apps → Radarche → Battery → Unrestricted.',bgBtn:'Battery settings',ttsInstall:'Install a voice',nativeFail:'Could not start background tracking',testNotif:'Test notification',st_on:'Radarche is on',st_off:'Paused · tap to start',st_wait:'Finding GPS…',st_den:'No GPS access',paused:'Paused — tap the top button to start again',rep:'Report',opts:'Options',mapH:'Map',mapView:'View',theme:'Theme',overWarn:'Chime when I go over the road limit',newBtn:'{n} cameras + {z} zones · updated {d}',newBtn2:'{k} new cameras in the last 4 months',newBtn1:'1 new camera in the last 4 months'},
+camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones',bgTitle:'Radarche is on',bigAck:'GOT IT',bvolL:'Beep volume',vvolL:'Voice volume',bigHint:'Tap anywhere — beeping stops, you go back to Waze',bigSet:'Full-screen warning over other apps',ovTitle:'Show warnings over Waze',ovText:'To jump in front of Waze with a big warning, Android needs the permission “Display over other apps”. Tap Allow, find Радарче and switch it on, then come back.',ovAllow:'Allow',ovLater:'Later',ovOk:'Over other apps: allowed',ovNo:'Over other apps: NOT allowed',zBigT:'Slow down — average-speed zone',zDoneT:'Zone finished · {road}',zDoneB:'Average {avg} km/h · limit {lim}.',zBigB:'Average {avg} · limit {lim} · keep under {max}',dataLine:'{n} cameras + {z} zones · updated {d} · {k} new — tap',justNow:'just now',minAgo:'{m} min ago',hAgo:'{h} h ago',newTitle:'New cameras',newNone:'No cameras added in the last 4 months.',newBadge:'NEW',addedOn:'added/updated {d}',fromYou:'{d} from you',onMap:'Map',newNote:'Cameras come from OpenStreetMap (updated by drivers), the official BG TOLL zone list and your own reports. The list refreshes every 6 hours.',newFound:'{n} new cameras added',newFound1:'1 new camera added',bgMsg:'Watching for cameras and zones while you use other apps',chAlert:'Camera alerts',chLive:'Distance to camera',nZoneB:'Average {avg} · you can do {max} · {left} left',nOver:'SLOW DOWN — over the limit',bgTitleS:'Background mode',bgNote:'Alerts keep working with Waze open or the screen off. On Samsung: phone Settings → Apps → Radarche → Battery → Unrestricted.',bgBtn:'Battery settings',ttsInstall:'Install a voice',nativeFail:'Could not start background tracking',testNotif:'Test notification',st_on:'Radarche is on',st_off:'Paused · tap to start',st_wait:'Finding GPS…',st_den:'No GPS access',paused:'Paused — tap the top button to start again',rep:'Report',opts:'Options',mapH:'Map',mapView:'View',theme:'Theme',overWarn:'Chime when I go over the road limit',newBtn:'{n} cameras + {z} zones · updated {d}',newBtn2:'{k} new cameras in the last 4 months',newBtn1:'1 new camera in the last 4 months',startNav:'Start',whereQ:'Where to?',yourLoc:'Your location',later:'Later',avoid:'Avoid',routeType:'Route',rFast:'Fastest',rShort:'Shortest',avMw:'Motorways',avUnp:'Unpaved roads',apply:'Show routes',noMw:'No motorways',best:'Best',bestRoute:'Best route',trafOk:'Normal traffic',trafDelay:'Traffic: +{m} min',noTrafKey:'No live traffic — add a TomTom key in Options',viaL:'via {v}',recentT:'Recent',sNoKey:'Without a TomTom key search is weaker and routes have no traffic. Tip: long-press the map to pick a point.',keyBad:'The TomTom key does not work — using routes without traffic',ttH:'TomTom (traffic and routes)',ttNote:'Paste your free TomTom key. It stays only on this phone.',ttPh:'Paste the key here',ttSave:'Save and check',ttNone:'No key: search and routes without traffic.',ttUntested:'Key saved — tap Save and check.',ttTesting:'Checking the key…',ttRoutes:'routes',ttTraffic:'traffic map',ttSearchL:'search',ttBad:'Routes do not work with this key — check that you copied all of it.',trafficL:'Traffic on the map (red = jam)'},
 bg:{start:'Старт',stop:'Стоп',report:'+ Камера',gps_wait:'GPS…',gps_ok:'GPS ±{a} м',gps_off:'GPS изкл.',gps_den:'Няма GPS',camsChip:'{n} камери',demoChip:'ДЕМО',
 tabRadar:'Радар',tabMap:'Карта',tabZones:'Зони',
 next:'Следваща камера',none_ahead:'Няма камери напред',idle:'Натисни Старт преди да тръгнеш',no_cams:'Още няма данни — Настройки → Обнови камерите',
@@ -66,7 +66,7 @@ started:'Радарчето е включено',limitX:'Ограничение 
 where:'Къде отиваш?',searching:'Търся…',noRes:'Няма резултати',searchFail:'Търсенето не успя — провери интернета',routing:'Търся най-добрите маршрути…',routeFail:'Не намерих маршрут — провери интернета',routesTo:'Маршрути до {n}',goNav:'Тръгни',fastest:'Най-бърз',fewest:'Най-малко камери',
 noTraffic:'Маршрутите са по скоростите на пътищата, без трафик на живо.',arrived:'Пристигнахте',rerouting:'Преизчислявам маршрута',inD:'След {d}',etaLine:'Пристигане {t} · {d} · {k}',recenter:'Центрирай',allBg:'Цяла България',pinned:'Избрана точка',mapNet:'Картата изисква интернет',waitGps:'Изчаквам GPS…',noGpsYet:'Още няма GPS сигнал — опитай навън',
 mapInfo:'{n} камери · {z} зони · докосни картата за маршрут',routeHere:'Маршрут дотук',mapFail:'Картата не може да се зареди на това устройство',mapTheme:'Карта',themeAuto:'Авто',themeLight:'Светла',themeDark:'Тъмна',sndTitle:'Звук',sndTest:'Тест на звука',testPhrase:'Тест. Камера за скорост след 500 метра.',sndInfo:'Бипкане: {a} · гласове в телефона: {v} · глас на {l}: {ok}',yes:'има',no:'НЯМА',ok:'работи',noVoice:'Няма български глас в телефона — виж Настройки → Звук',noVoiceHelp:'В телефона няма български глас за четене, затова чуваш само бипкане. Оправяне: Настройки на телефона → Общо управление → Изход текст-към-говор (Text-to-speech) → Предпочитан модул: Google (Услуги за говор от Google) → инсталирай гласови данни → Български. Имената на менютата може леко да се различават.',navStart:'Тръгваме. Пътят е около {d}.',
-camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони',bgTitle:'Радарчето е включено',bigAck:'РАЗБРАХ',bvolL:'Сила на пиукането',vvolL:'Сила на гласа',bigHint:'Докосни където и да е — пиукането спира и се връщаш в Waze',bigSet:'Голямо предупреждение на цял екран над други приложения',ovTitle:'Показване над Waze',ovText:'За да изскача над Waze с голямо предупреждение, Android иска разрешение „Показване върху други приложения“. Натисни Разреши, намери Радарче и го включи, после се върни тук.',ovAllow:'Разреши',ovLater:'По-късно',ovOk:'Над други приложения: разрешено',ovNo:'Над други приложения: НЕ е разрешено',zBigT:'Намали — зона за средна скорост',zDoneT:'Край на зоната · {road}',zDoneB:'Средна {avg} км/ч · лимит {lim}.',zBigB:'Средна {avg} · лимит {lim} · карай до {max}',dataLine:'{n} камери + {z} зони · обновено {d} · {k} нови — виж',justNow:'току-що',minAgo:'преди {m} мин',hAgo:'преди {h} ч',newTitle:'Нови камери',newNone:'Няма добавени камери през последните 4 месеца.',newBadge:'НОВА',addedOn:'добавена/обновена {d}',fromYou:'{d} от теб',onMap:'Карта',newNote:'Камерите идват от OpenStreetMap (обновява се от шофьори), официалния списък с тол зони на БГ ТОЛ и твоите доклади. Списъкът се обновява на всеки 6 часа.',newFound:'Добавени {n} нови камери',newFound1:'Добавена 1 нова камера',bgMsg:'Следи за камери и зони, докато ползваш други приложения',chAlert:'Предупреждения за камери',chLive:'Разстояние до камерата',nZoneB:'Средна {avg} · можеш до {max} · остават {left}',nOver:'НАМАЛИ — над ограничението',bgTitleS:'Работа на заден план',bgNote:'Предупрежденията работят и с отворен Waze или заключен екран. За Samsung: Настройки на телефона → Приложения → Радарче → Батерия → Без ограничения.',bgBtn:'Настройки на батерията',ttsInstall:'Инсталирай глас',nativeFail:'Не успях да пусна следенето на заден план',testNotif:'Тестово известие',st_on:'Радарче работи',st_off:'Пауза · докосни за старт',st_wait:'Търся GPS…',st_den:'Няма достъп до GPS',paused:'Пауза — докосни горния бутон, за да тръгне пак',rep:'Докладвай',opts:'Опции',mapH:'Карта',mapView:'Изглед',theme:'Тема',overWarn:'Сигнал, когато карам над ограничението на пътя',newBtn:'{n} камери + {z} зони · обновено {d}',newBtn2:'{k} нови камери за последните 4 месеца',newBtn1:'1 нова камера за последните 4 месеца'}};
+camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони',bgTitle:'Радарчето е включено',bigAck:'РАЗБРАХ',bvolL:'Сила на пиукането',vvolL:'Сила на гласа',bigHint:'Докосни където и да е — пиукането спира и се връщаш в Waze',bigSet:'Голямо предупреждение на цял екран над други приложения',ovTitle:'Показване над Waze',ovText:'За да изскача над Waze с голямо предупреждение, Android иска разрешение „Показване върху други приложения“. Натисни Разреши, намери Радарче и го включи, после се върни тук.',ovAllow:'Разреши',ovLater:'По-късно',ovOk:'Над други приложения: разрешено',ovNo:'Над други приложения: НЕ е разрешено',zBigT:'Намали — зона за средна скорост',zDoneT:'Край на зоната · {road}',zDoneB:'Средна {avg} км/ч · лимит {lim}.',zBigB:'Средна {avg} · лимит {lim} · карай до {max}',dataLine:'{n} камери + {z} зони · обновено {d} · {k} нови — виж',justNow:'току-що',minAgo:'преди {m} мин',hAgo:'преди {h} ч',newTitle:'Нови камери',newNone:'Няма добавени камери през последните 4 месеца.',newBadge:'НОВА',addedOn:'добавена/обновена {d}',fromYou:'{d} от теб',onMap:'Карта',newNote:'Камерите идват от OpenStreetMap (обновява се от шофьори), официалния списък с тол зони на БГ ТОЛ и твоите доклади. Списъкът се обновява на всеки 6 часа.',newFound:'Добавени {n} нови камери',newFound1:'Добавена 1 нова камера',bgMsg:'Следи за камери и зони, докато ползваш други приложения',chAlert:'Предупреждения за камери',chLive:'Разстояние до камерата',nZoneB:'Средна {avg} · можеш до {max} · остават {left}',nOver:'НАМАЛИ — над ограничението',bgTitleS:'Работа на заден план',bgNote:'Предупрежденията работят и с отворен Waze или заключен екран. За Samsung: Настройки на телефона → Приложения → Радарче → Батерия → Без ограничения.',bgBtn:'Настройки на батерията',ttsInstall:'Инсталирай глас',nativeFail:'Не успях да пусна следенето на заден план',testNotif:'Тестово известие',st_on:'Радарче работи',st_off:'Пауза · докосни за старт',st_wait:'Търся GPS…',st_den:'Няма достъп до GPS',paused:'Пауза — докосни горния бутон, за да тръгне пак',rep:'Докладвай',opts:'Опции',mapH:'Карта',mapView:'Изглед',theme:'Тема',overWarn:'Сигнал, когато карам над ограничението на пътя',newBtn:'{n} камери + {z} зони · обновено {d}',newBtn2:'{k} нови камери за последните 4 месеца',newBtn1:'1 нова камера за последните 4 месеца',startNav:'Старт',whereQ:'Накъде?',yourLoc:'Вашата локация',later:'По-късно',avoid:'Избягвай',routeType:'Маршрут',rFast:'Най-бърз',rShort:'Най-кратък',avMw:'Магистрали',avUnp:'Черни пътища',apply:'Покажи маршрутите',noMw:'Без магистрали',best:'Най-добър',bestRoute:'Най-добър маршрут',trafOk:'Нормален трафик',trafDelay:'Трафик: +{m} мин',noTrafKey:'Без трафик на живо — добави TomTom ключ в Опции',viaL:'през {v}',recentT:'Последни',sNoKey:'Без TomTom ключ търсенето е по-слабо, а маршрутите са без трафик. Съвет: задръж пръст на картата, за да избереш точка.',keyBad:'TomTom ключът не работи — ползвам маршрути без трафик',ttH:'TomTom (трафик и маршрути)',ttNote:'Постави безплатния си TomTom ключ. Остава само на този телефон.',ttPh:'Постави ключа тук',ttSave:'Запази и провери',ttNone:'Няма ключ: търсене и маршрути без трафик.',ttUntested:'Ключът е запазен — натисни Запази и провери.',ttTesting:'Проверявам ключа…',ttRoutes:'маршрути',ttTraffic:'трафик на картата',ttSearchL:'търсене',ttBad:'Маршрутите не работят с този ключ — провери дали си го копирал целия.',trafficL:'Трафик на картата (червено = задръстване)'}};
 const t=(k,o)=>{let s=T[S.lang]&&T[S.lang][k];if(s==null)s=T.en[k];if(s==null)s=k;return o?s.replace(/\{(\w+)\}/g,(_,x)=>o[x]==null?'':o[x]):s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const m=String(v==null?'':v).match(/\d+/);return m?+m[0]:null};
@@ -90,7 +90,7 @@ async function nativeInit(){
   try{const r=await TTSP.getSupportedLanguages();ttsLangs=(r&&r.languages)||[]}catch(e){}
   if(APPP){
     try{APPP.addListener('appStateChange',st=>{appVisible=!!(st&&st.isActive);if(appVisible){clearNotif();if(OVP)OVP.canDrawOverlays().then(r=>{ovGranted=!!(r&&r.granted);renderSet()}).catch(()=>{})}})}catch(e){}
-    try{APPP.addListener('backButton',()=>{if(!$('#bigAlert').hidden){ackBig()}else if(!rep.hidden||!set.hidden||!$('#newSheet').hidden||!$('#ovSheet').hidden){closeSheets();$('#ovSheet').hidden=true}else APPP.minimizeApp()})}catch(e){}
+    try{APPP.addListener('backButton',()=>{if(!$('#bigAlert').hidden){ackBig()}else if(!$('#searchSheet').hidden){closeSearch()}else if(planOn&&rep.hidden){exitPlan()}else if(!rep.hidden||!set.hidden||!$('#newSheet').hidden||!$('#ovSheet').hidden){closeSheets();$('#ovSheet').hidden=true}else APPP.minimizeApp()})}catch(e){}
   }
 }
 document.addEventListener('visibilitychange',()=>{appVisible=document.visibilityState==='visible';if(appVisible)clearNotif()});
@@ -632,13 +632,20 @@ function initMap(){
     map.on('click',L,e=>{const f=e.features&&e.features[0];if(f)openPop(f.properties.id)});
     map.on('mouseenter',L,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',L,()=>{map.getCanvas().style.cursor=''});
   }
+  map.on('click','route-alt',e=>{const f=e.features&&e.features[0];if(f&&planOn)selectRoute(+f.properties.i)});
+  map.on('contextmenu',e=>longPress(e.lngLat));
+  {let lpT=0,lp=null;const clr=()=>{clearTimeout(lpT);lp=null};
+   cc.addEventListener('touchstart',e=>{clr();if(e.touches.length!==1)return;const p=e.touches[0];lp=[p.clientX,p.clientY];lpT=setTimeout(()=>{if(!lp)return;const r=cc.getBoundingClientRect();longPress(map.unproject([lp[0]-r.left,lp[1]-r.top]));lp=null},650)},{passive:true});
+   cc.addEventListener('touchmove',e=>{if(lp&&e.touches[0]&&Math.hypot(e.touches[0].clientX-lp[0],e.touches[0].clientY-lp[1])>10)clr()},{passive:true});
+   cc.addEventListener('touchend',clr,{passive:true});cc.addEventListener('touchcancel',clr,{passive:true});}
   map.on('click','zone-hit',e=>{const f=e.features&&e.features[0];if(f&&!map.queryRenderedFeatures(e.point,{layers:['cam-pin','cam-dot']}).length)zonePop(f.properties.id,e.lngLat)});
 }
 function onStyle(){
   mapLoaded=true;clearTimeout(styleT);
   try{tint()}catch(e){console.warn('tint',e)}
   try{addLayers()}catch(e){console.warn('layers',e)}
-  nextId=zoneOnId=null;refreshMapData();mapUpdate();needle();
+  try{applyTraffic()}catch(e){}
+  nextId=zoneOnId=null;refreshMapData();refreshRoutes();if(planOn)placeBubbles();mapUpdate();needle();
 }
 function localize(){
   for(const l of map.getStyle().layers||[]){
@@ -685,6 +692,7 @@ function addLayers(){
   map.addLayer({id:'zone-line',type:'line',source:'zones',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#f2b134','line-width':W(1.6,3.6,8)}},firstSym);
   map.addLayer({id:'zone-on',type:'line',source:'zones',filter:['==',['get','id'],''],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#3ddc97','line-width':W(2,4.5,9)}},firstSym);
   map.addLayer({id:'zone-hit',type:'line',source:'zones',paint:{'line-color':'#000','line-opacity':0,'line-width':W(10,18,28)}},firstSym);
+  addRouteLayers(firstSym);
   map.addLayer({id:'next-ring',type:'circle',source:'cams',filter:['==',['get','id'],''],paint:{'circle-radius':['interpolate',['linear'],['zoom'],8,12,16,30],'circle-color':'rgba(227,52,47,.22)','circle-stroke-color':'#ff6b66','circle-stroke-width':2.5,'circle-pitch-alignment':'map'}});
   map.addLayer({id:'cam-dot',type:'circle',source:'cams',maxzoom:10.5,paint:{'circle-radius':['interpolate',['linear'],['zoom'],5,2.8,10.5,6],'circle-color':['match',['get','t'],'red','#ff8a3d','avg','#f2b134','mobile','#ff5fa2','user','#4fd1e0','#e3342f'],'circle-stroke-color':dark()?'#0f1522':'#ffffff','circle-stroke-width':1.4}});
   map.addLayer({id:'cam-pin',type:'symbol',source:'cams',minzoom:10.5,layout:{'icon-image':['concat','pin-',['get','t']],'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true,'icon-size':['interpolate',['linear'],['zoom'],10.5,.72,15,1],'symbol-sort-key':['get','k']}});
@@ -729,7 +737,7 @@ const cam={p:null,p0:null,p1:null,t0:0,dur:1000,h:0,ht:0,z:null,pitch:0,pt:0,pb:
 function camTarget(){
   const H=window.innerHeight||700,kmh=spd*3.6,three=S.mapMode==='3d';
   const z=(kmh<20?16.6:kmh<50?16.2:kmh<80?15.6:kmh<110?15.1:14.6)-(three?0:.5);
-  return{z,pitch:three?58:0,h:three&&hdg!=null?hdg:0,pt:three?Math.round(H*.44):110,pb:three?90:200};
+  return{z,pitch:three?58:0,h:three&&hdg!=null?hdg:0,pt:three?Math.round(H*(nav?.5:.44)):(nav?170:110),pb:(three?90:200)+(nav?40:0)};
 }
 function moveMe(){
   if(!map||!last)return;
@@ -817,8 +825,398 @@ function overChime(){
   vib([90,60,90]);
 }
 
-/* ---------- no navigation yet ---------- */
-function navUpdate(){}function endNav(){nav=null}
+/* ---------- search, routes, navigation ----------
+   With a TomTom key: TomTom search + routes with live traffic (classic Routing v1, or Orbis v2 if the key only allows that).
+   Without a key: Photon search + OSRM routes (no traffic). Directions are shown on screen only (no voice). */
+const TT='https://api.tomtom.com';
+const ttKey=()=>String(LS.get('abg_tt','')||'').trim();
+let resItems=[],routeOpts=[],selRoute=0,destP=null,bubbles=[],planOn=false,qSeq=0,qT=0,ttMode=LS.get('abg_ttmode','v1'),ttStat=LS.get('abg_ttstat',null);
+function fetchJ(u,ms,opt){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms||20000);
+  return fetch(u,Object.assign({signal:ctl.signal},opt||{})).then(r=>{if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()}).finally(()=>clearTimeout(to));
+}
+const ICON={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'};
+
+/* search screen */
+function openSearch(){closeSheets();closePop();$('#searchSheet').hidden=false;const q=$('#q');q.placeholder=t('whereQ');q.value='';$('#qx').hidden=true;showRecent();setTimeout(()=>{try{q.focus()}catch(e){}},80)}
+function closeSearch(){$('#searchSheet').hidden=true;try{$('#q').blur()}catch(e){}}
+$('#where').onclick=openSearch;
+$('#sBack').onclick=closeSearch;
+$('#q').addEventListener('input',()=>{clearTimeout(qT);const v=$('#q').value.trim();$('#qx').hidden=!v;if(v.length<2){showRecent();return}qT=setTimeout(()=>search(v),350)});
+$('#q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;clearTimeout(qT);const v=$('#q').value.trim();if(resItems[0]&&!resItems[0].recent)pickDest(resItems[0]);else if(v.length>1)search(v)});
+$('#qx').onclick=()=>{$('#q').value='';$('#qx').hidden=true;showRecent();try{$('#q').focus()}catch(e){}};
+$('#results').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pickDest(resItems[+b.dataset.i])});
+async function photon(v,ref){
+  let u='https://photon.komoot.io/api/?limit=8&bbox=22.3,41.2,28.7,44.25&q='+encodeURIComponent(v);
+  if(ref)u+='&lat='+ref.lat.toFixed(4)+'&lon='+ref.lon.toFixed(4);
+  const j=await fetchJ(u,12000);
+  return(j.features||[]).map(f=>{const p=f.properties||{},co=(f.geometry&&f.geometry.coordinates)||[0,0],street=[p.street,p.housenumber].filter(Boolean).join(' '),name=String(p.name||street||p.city||'?');
+    const sub=[p.name&&street?street:'',p.city||p.town||p.village||'',p.state||''].filter((x,i,a)=>x&&a.indexOf(x)===i&&x!==name).join(', ');return{name,sub,lat:+co[1],lon:+co[0]}}).filter(x=>isFinite(x.lat)&&isFinite(x.lon));
+}
+async function ttSearch(v,ref,k){
+  let u=TT+'/search/2/search/'+encodeURIComponent(v)+'.json?key='+encodeURIComponent(k)+'&countrySet=BG&limit=8&typeahead=true&language='+(S.lang==='bg'?'bg-BG':'en-GB');
+  if(ref)u+='&lat='+ref.lat.toFixed(4)+'&lon='+ref.lon.toFixed(4);
+  const j=await fetchJ(u,12000);
+  return(j.results||[]).map(r=>{const a=r.address||{},p=r.position||{},poi=r.poi&&r.poi.name,street=[a.streetName,a.streetNumber].filter(Boolean).join(' '),name=poi||street||a.municipality||a.freeformAddress||'?';
+    const sub=[poi?street:'',a.municipality||a.municipalitySubdivision||'',a.countrySubdivision||''].filter((x,i,arr)=>x&&arr.indexOf(x)===i&&x!==name).join(', ');return{name,sub,lat:+p.lat,lon:+p.lon}}).filter(x=>isFinite(x.lat)&&isFinite(x.lon));
+}
+async function search(v){
+  const my=++qSeq,k=ttKey(),ref=last||(map?{lat:map.getCenter().lat,lon:map.getCenter().lng}:null);
+  showResults(null,t('searching'),'');
+  let items=null;
+  if(k){try{items=await ttSearch(v,ref,k)}catch(e){console.warn('tt search',e&&e.message)}}
+  if(!items||!items.length){try{const p=await photon(v,ref);if(p.length||!items)items=p}catch(e){if(!items){if(my===qSeq)showResults([],t('searchFail'),'');return}}}
+  if(my===qSeq)showResults(items,t('noRes'),'');
+}
+function showResults(items,empty,head){
+  const ul=$('#results');resItems=items||[];$('#sHead').textContent=head||'';
+  $('#sNote').textContent=ttKey()?'':t('sNoKey');
+  ul.innerHTML=resItems.length?resItems.map((r,i)=>'<li><button data-i="'+i+'"><span class="ri">'+(r.recent?ICON.clock:ICON.pin)+'</span><span class="rt"><b>'+esc(r.name)+'</b>'+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</span>'+(last?'<span class="rd">'+esc(fmtDist(dist(last.lat,last.lon,r.lat,r.lon)))+'</span>':'')+'</button></li>').join(''):(items===null||empty?'<li class="empty">'+esc(empty||'')+'</li>':'');
+}
+function showRecent(){const rc=LS.get('abg_recent',[]).map(x=>Object.assign({},x,{recent:true}));showResults(rc,'',rc.length?t('recentT'):'')}
+
+/* destination chosen → routes */
+async function pickDest(d){
+  if(!d)return;closeSearch();closePop();
+  destP={name:d.name,sub:d.sub||'',lat:+d.lat,lon:+d.lon};
+  if(!d.pinned){const rc=LS.get('abg_recent',[]).filter(x=>!(Math.abs(x.lat-d.lat)<1e-4&&Math.abs(x.lon-d.lon)<1e-4));rc.unshift({name:d.name,sub:d.sub||'',lat:+d.lat,lon:+d.lon});LS.set('abg_recent',rc.slice(0,8))}
+  if(nav)endNav();
+  if(!running)start(false);
+  enterPlan();
+  if(!last){$('#rTime').textContent=t('waitGps');const t0=Date.now();while(!last&&Date.now()-t0<25000&&planOn)await new Promise(r=>setTimeout(r,300))}
+  if(!planOn)return;
+  if(!last){msg(t('noGpsYet'));exitPlan();return}
+  await plan();
+}
+async function plan(){
+  if(!destP||!last)return;
+  $('#rTime').textContent=t('routing');$('#rKm').textContent='';$('#rVia').textContent='';$('#rTraf').textContent='';$('#rCams').innerHTML='';$('#rGo').disabled=true;
+  try{
+    const rs=await getRoutes(last,destP,2);if(!planOn)return;
+    routeOpts=rs.map(prepRoute);selRoute=0;markFewest();
+    refreshRoutes();renderPlan();fitRoutes();clearBubbles();setTimeout(placeBubbles,reduce?60:1000);
+  }catch(e){console.warn('route',e);if(planOn){$('#rTime').textContent=t('routeFail');routeOpts=[];refreshRoutes();clearBubbles()}}
+}
+function markFewest(){let f=0;routeOpts.forEach((o,i)=>{if(o.nc+o.nz<routeOpts[f].nc+routeOpts[f].nz)f=i});routeOpts.forEach((o,i)=>{o.fewest=routeOpts.length>1&&i===f&&o.nc+o.nz<routeOpts[0].nc+routeOpts[0].nz})}
+
+/* route providers */
+async function getRoutes(a,b,alts){
+  const k=ttKey();
+  if(k){
+    const order=ttMode==='v2'?['v2','v1']:['v1','v2'];
+    for(const m of order){
+      try{const r=m==='v1'?await ttV1(a,b,alts,k):await ttV2(a,b,alts,k);if(ttMode!==m){ttMode=m;LS.set('abg_ttmode',m)}return r}
+      catch(e){console.warn('tomtom '+m,e&&e.message);if(!(e&&(e.status===401||e.status===403||e.status===404||e.status===400||e.status===596)))break}
+    }
+    msg(t('keyBad'));
+  }
+  return osrm(a,b,alts);
+}
+function ttCommon(a,b,alts,k){
+  const av=[];if(S.avMw)av.push('motorways');if(S.avUnp)av.push('unpavedRoads');
+  return'/'+a.lat.toFixed(6)+','+a.lon.toFixed(6)+':'+b.lat.toFixed(6)+','+b.lon.toFixed(6)+'/json?key='+encodeURIComponent(k)+'&maxAlternatives='+alts+'&sectionType=traffic&travelMode=car'+av.map(x=>'&avoid='+x).join('')+(hdg!=null&&spd>3?'&vehicleHeading='+Math.round(hdg):'');
+}
+function ttParse(j,withGuide){
+  if(!j||!j.routes||!j.routes.length)throw new Error('no route');
+  return j.routes.map(r=>{
+    const co=[];for(const L of r.legs||[])for(const p of L.points||[])co.push([+p.latitude,+p.longitude]);
+    const traffic=(r.sections||[]).filter(s=>String(s.sectionType).toUpperCase()==='TRAFFIC').map(s=>[s.startPointIndex|0,s.endPointIndex|0,s.magnitudeOfDelay|0,s.simpleCategory||'']);
+    const ins=(withGuide&&r.guidance&&r.guidance.instructions)||[],via=[];
+    for(const i of ins)for(const n of i.roadNumbers||[])if(!via.includes(n))via.push(n);
+    const sm=r.summary||{};
+    return{co,dur:+sm.travelTimeInSeconds||0,dist:+sm.lengthInMeters||0,delay:+sm.trafficDelayInSeconds||0,traffic,steps:ins.length?ins.map(i=>Object.assign(ttStep(i),{idx:i.pointIndex|0})):null,via:via.slice(0,4),tt:true};
+  });
+}
+async function ttV1(a,b,alts,k){
+  const u=TT+'/routing/1/calculateRoute'+ttCommon(a,b,alts,k)+'&traffic=true&routeType='+(S.rType==='short'?'shortest':'fastest')+'&instructionsType=coded&language='+(S.lang==='bg'?'bg-BG':'en-GB');
+  return ttParse(await fetchJ(u,20000),true);
+}
+async function ttV2(a,b,alts,k){
+  const u=TT+'/maps/orbis/routing/calculateRoute'+ttCommon(a,b,alts,k)+'&apiVersion=2&traffic=live&routeType='+(S.rType==='short'?'short':'fast');
+  return ttParse(await fetchJ(u,20000),false);
+}
+function ttStep(i){
+  const m=String(i.maneuver||''),name=i.street||(i.roadNumbers||[]).join(', ')||i.signpostText||'';
+  const side=/LEFT/.test(m)?'left':/RIGHT/.test(m)?'right':'straight';
+  if(m==='DEPART')return{type:'depart',mod:'',name};
+  if(/^ARRIVE/.test(m))return{type:'arrive',mod:'',name};
+  if(/^ROUNDABOUT/.test(m))return{type:'roundabout',mod:m==='ROUNDABOUT_BACK'?'uturn':m==='ROUNDABOUT_CROSS'?'straight':side,exit:i.roundaboutExitNumber|0,name};
+  if(/UTURN/.test(m))return{type:'turn',mod:'uturn',name};
+  if(/^TURN_/.test(m))return{type:'turn',mod:side,name};
+  if(/^BEAR_/.test(m))return{type:'turn',mod:'slight '+side,name};
+  if(/^SHARP_/.test(m))return{type:'turn',mod:'sharp '+side,name};
+  if(/^KEEP_/.test(m))return{type:'fork',mod:'slight '+side,name};
+  if(/EXIT/.test(m))return{type:'off ramp',mod:side==='left'?'slight left':'slight right',name};
+  if(/^ENTER_|ENTRANCE_RAMP/.test(m))return{type:'on ramp',mod:(+i.turnAngleInDecimalDegrees||0)<0?'slight left':'slight right',name};
+  return{type:'continue',mod:'straight',name};
+}
+async function osrm(a,b,alts){
+  const base='https://router.project-osrm.org/route/v1/driving/'+a.lon.toFixed(6)+','+a.lat.toFixed(6)+';'+b.lon.toFixed(6)+','+b.lat.toFixed(6)+'?overview=full&geometries=geojson&steps=true&alternatives='+(alts?alts:'false');
+  let j;
+  try{j=await fetchJ(base+(S.avMw?'&exclude=motorway':''),20000)}catch(e){if(S.avMw)j=await fetchJ(base,20000);else throw e}
+  if(j.code!=='Ok'||!j.routes||!j.routes.length)throw new Error(j.code||'no route');
+  return j.routes.sort((x,y)=>S.rType==='short'?x.distance-y.distance:x.duration-y.duration).map(r=>{
+    const co=r.geometry.coordinates.map(c=>[c[1],c[0]]),steps=[],via=[];
+    for(const leg of r.legs||[])for(const s of leg.steps||[]){const m=s.maneuver||{};steps.push({type:m.type||'',mod:m.modifier||'',exit:m.exit||0,name:String(s.name||s.ref||''),loc:m.location});if(s.ref)for(const x of String(s.ref).split(';'))if(x&&!via.includes(x.trim()))via.push(x.trim())}
+    return{co,dur:r.duration,dist:r.distance,delay:0,traffic:[],steps,via:via.slice(0,4),tt:false};
+  });
+}
+/* turns from the route shape when the provider gives no instructions (Orbis v2) */
+function shapeSteps(o){
+  const out=[{type:'depart',mod:'',name:'',idx:0}],n=o.co.length,W=25;let lastPos=-1e9;
+  const at=(pos)=>{let i=0;while(i<n-2&&o.cum[i+1]<pos)i++;return i};
+  for(let i=1;i<n-1;i++){
+    const p=o.cum[i];if(p-lastPos<60||p<30||o.total-p<30)continue;
+    const i0=at(p-W),i1=Math.min(n-1,at(p+W)+1);if(i0>=i||i1<=i)continue;
+    const b0=brgXY(o.xy[i0],o.xy[i]),b1=brgXY(o.xy[i],o.xy[i1]),d=((b1-b0+540)%360)-180,ad=Math.abs(d);
+    if(ad<35)continue;
+    const side=d<0?'left':'right',mod=ad>150?'uturn':ad>120?'sharp '+side:ad>60?side:'slight '+side;
+    out.push({type:'turn',mod,name:'',idx:i});lastPos=p;
+  }
+  out.push({type:'arrive',mod:'',name:'',idx:n-1});
+  return out;
+}
+function prepRoute(r){
+  const co=r.co,n=co.length,kx=Math.cos(co[0][0]*rad)*111320,ky=110540,xy=co.map(c=>[c[1]*kx,c[0]*ky]),cum=[0];
+  let a=90,b=-90,c1=180,d1=-180;
+  for(let i=0;i<n;i++){if(i)cum.push(cum[i-1]+Math.hypot(xy[i][0]-xy[i-1][0],xy[i][1]-xy[i-1][1]));const p=co[i];if(p[0]<a)a=p[0];if(p[0]>b)b=p[0];if(p[1]<c1)c1=p[1];if(p[1]>d1)d1=p[1]}
+  const o=Object.assign(r,{xy,kx,ky,cum,total:cum[n-1]||1,bb:[a,c1,b,d1]});
+  if(!o.steps||!o.steps.length)o.steps=shapeSteps(o);
+  let si=0;
+  for(const s of o.steps){
+    if(s.loc){const px=s.loc[0]*kx,py=s.loc[1]*ky;let bi=si,bd=1e18;for(let i=si;i<Math.min(n,si+8000);i++){const dd=(xy[i][0]-px)**2+(xy[i][1]-py)**2;if(dd<bd){bd=dd;bi=i}}s.idx=bi}
+    s.idx=Math.max(0,Math.min(n-1,s.idx|0));si=s.idx;s.cum=cum[s.idx];
+  }
+  const camPos=new Map();let nc=0,nz=0;const mg=.004;
+  for(const c of allCams()){
+    if(c.lat<a-mg||c.lat>b+mg||c.lon<c1-mg||c.lon>d1+mg)continue;
+    const px=c.lon*kx,py=c.lat*ky;let bd=1e18,bi=0,bt=0;
+    for(let i=0;i<n-1;i++){const A=xy[i],B=xy[i+1];if((A[0]-px>300&&B[0]-px>300)||(px-A[0]>300&&px-B[0]>300)||(A[1]-py>300&&B[1]-py>300)||(py-A[1]>300&&py-B[1]>300))continue;const rr=segDT(px,py,A,B);if(rr[0]<bd){bd=rr[0];bi=i;bt=rr[1]}}
+    if(bd>(c.zone?40:30))continue;
+    const br=brgXY(xy[bi],xy[bi+1]);
+    if(c.dir!=null&&(c.zone||S.dirOnly)&&adiff(c.dir,br)>(c.zone?70:100))continue;
+    camPos.set(c.id,{pos:cum[bi]+bt*(cum[bi+1]-cum[bi]),br});
+    if(c.zone){if(c.role==='from')nz++}else nc++;
+  }
+  return Object.assign(o,{camPos,nc,nz});
+}
+
+/* drawing */
+function routesGJ(){return{type:'FeatureCollection',features:routeOpts.map((o,i)=>({type:'Feature',geometry:{type:'LineString',coordinates:o.co.map(p=>[p[1],p[0]])},properties:{i,sel:i===selRoute?1:0}}))}}
+function trafGJ(){
+  const o=routeOpts[selRoute],f=[];
+  if(o&&o.traffic)for(const s of o.traffic){const seg=o.co.slice(Math.max(0,s[0]),Math.min(o.co.length,s[1]+1));if(seg.length>1)f.push({type:'Feature',geometry:{type:'LineString',coordinates:seg.map(p=>[p[1],p[0]])},properties:{mag:s[3]==='ROAD_CLOSURE'?4:s[2]}})}
+  return{type:'FeatureCollection',features:f};
+}
+function refreshRoutes(){
+  if(!map||!mapLoaded)return;
+  try{const a=map.getSource('routes');if(a)a.setData(routesGJ());const b=map.getSource('rtraf');if(b)b.setData(trafGJ())}catch(e){}
+}
+function addRouteLayers(before){
+  if(!map.getSource('routes'))map.addSource('routes',{type:'geojson',data:routesGJ()});
+  if(!map.getSource('rtraf'))map.addSource('rtraf',{type:'geojson',data:trafGJ()});
+  const W=(a,b,c)=>['interpolate',['linear'],['zoom'],6,a,11,b,16,c],L={'line-cap':'round','line-join':'round'};
+  map.addLayer({id:'route-alt-case',type:'line',source:'routes',filter:['==',['get','sel'],0],layout:L,paint:{'line-color':dark()?'#0d1219':'#ffffff','line-width':W(6,9,16)}},before);
+  map.addLayer({id:'route-alt',type:'line',source:'routes',filter:['==',['get','sel'],0],layout:L,paint:{'line-color':dark()?'#6b768d':'#9aa3b5','line-width':W(3.5,6,11)}},before);
+  map.addLayer({id:'route-case',type:'line',source:'routes',filter:['==',['get','sel'],1],layout:L,paint:{'line-color':dark()?'#0a4a55':'#0b6a78','line-width':W(8,12,20)}},before);
+  map.addLayer({id:'route-line',type:'line',source:'routes',filter:['==',['get','sel'],1],layout:L,paint:{'line-color':'#4fd1e0','line-width':W(5,8,14)}},before);
+  map.addLayer({id:'route-traf',type:'line',source:'rtraf',layout:L,paint:{'line-color':['match',['get','mag'],4,'#9b0d1e',3,'#e3342f',2,'#ff7a2f','#f5b942'],'line-width':W(5,8,14)}},before);
+}
+function routeAt(o,f){const want=o.total*f;let i=0;while(i<o.cum.length-2&&o.cum[i+1]<want)i++;return o.co[i]}
+function clearBubbles(){for(const b of bubbles)try{b.remove()}catch(e){}bubbles=[]}
+function placeBubbles(){
+  clearBubbles();if(!map||!planOn||!routeOpts.length)return;
+  if(map.isMoving()){map.once('moveend',()=>placeBubbles());return}
+  const W=map.getContainer().clientWidth,H=map.getContainer().clientHeight,rp=$('#routePanel'),ph=rp&&!rp.hidden?rp.offsetHeight:220;
+  const top=Math.min(140,H*.2),bot=H-ph-8,placed=[],hit=(a,b)=>a[0]<b[2]+6&&a[2]>b[0]-6&&a[1]<b[3]+6&&a[3]>b[1]-6;
+  const order=routeOpts.map((o,i)=>i).sort((x,y)=>(y===selRoute)-(x===selRoute));
+  for(const i of order){
+    const o=routeOpts[i],n=o.co.length,step=Math.max(1,Math.floor(n/120)),tags=[];
+    if(i===0&&o.tt)tags.push(t('best'));if(o.fewest)tags.push(t('fewest'));
+    const bw=i===selRoute?150:128,bh=38+(tags.length?18:0)+(o.delay>300?18:0);
+    let best=null,bs=-1;
+    for(let k=Math.floor(n*.06);k<n*.94;k+=step){
+      const p=o.co[k],sp=map.project([p[1],p[0]]),right=sp.x>W*.55;
+      const r=right?[sp.x+16-bw,sp.y-bh-10,sp.x+16,sp.y-10]:[sp.x-16,sp.y-bh-10,sp.x-16+bw,sp.y-10];
+      if(r[0]<6||r[2]>W-6||r[1]<top||r[3]>bot)continue;
+      if(placed.some(q=>hit(r,q)))continue;
+      let md=1e18;routeOpts.forEach((q,j)=>{if(j===i)return;const s2=Math.max(1,Math.floor(q.co.length/150));for(let m=0;m<q.co.length;m+=s2){const d=(q.co[m][0]-p[0])**2+((q.co[m][1]-p[1])*.74)**2;if(d<md)md=d}});
+      if(routeOpts.length===1)md=1-Math.abs(k/n-.5);
+      if(md>bs){bs=md;best={p,r,right}}
+    }
+    if(!best){const p=routeAt(o,.5),sp=map.project([p[1],p[0]]),right=sp.x>W*.55;best={p,right,r:[sp.x-80,sp.y-60,sp.x+80,sp.y]}}
+    placed.push(best.r);
+    const el=document.createElement('div');el.className='rbub'+(i===selRoute?' on':'')+(best.right?' r':'');
+    el.innerHTML=esc(fmtDur(o.dur))+(tags.length?'<small>'+esc(tags.join(' · '))+'</small>':'')+(o.delay>300?'<small class="bad">+'+esc(fmtDur(o.delay))+'</small>':'');
+    el.onclick=ev=>{ev.stopPropagation();selectRoute(i)};
+    bubbles.push(new maplibregl.Marker({element:el,anchor:best.right?'bottom-right':'bottom-left',offset:[best.right?16:-16,0]}).setLngLat([best.p[1],best.p[0]]).addTo(map));
+  }
+}
+function selectRoute(i){if(!routeOpts[i]||i===selRoute)return;selRoute=i;refreshRoutes();renderPlan();placeBubbles()}
+function fitRoutes(){
+  if(!map||!routeOpts.length)return;let a=90,b=-90,c=180,d=-180;
+  for(const o of routeOpts){a=Math.min(a,o.bb[0]);c=Math.min(c,o.bb[1]);b=Math.max(b,o.bb[2]);d=Math.max(d,o.bb[3])}
+  const rp=$('#routePanel'),ph=rp&&!rp.hidden?rp.offsetHeight:220,H=window.innerHeight||700;
+  try{map.setPadding({top:0,bottom:0,left:0,right:0});map.fitBounds([[c,a],[d,b]],{padding:{top:Math.min(170,H*.22),bottom:Math.min(H*.55,ph+40),left:36,right:56},bearing:0,pitch:0,duration:reduce?0:900,maxZoom:16})}catch(e){}
+}
+
+/* plan mode (route overview) */
+function enterPlan(){
+  planOn=true;document.body.classList.add('plan');setFollow(false);
+  $('#pFrom').textContent=t('yourLoc');$('#pTo').textContent=destP?destP.name:'';$('#avoidT').textContent=t('avoid');
+  $('#planBar').hidden=false;$('#avoidBtn').hidden=false;$('#routePanel').hidden=false;
+  $('#rLater').textContent=t('later');$('#rGo').textContent=t('startNav');$('#rTime').textContent='…';
+  document.documentElement.style.setProperty('--rph',($('#routePanel').offsetHeight||240)+'px');
+}
+function exitPlan(){
+  planOn=false;document.body.classList.remove('plan');
+  $('#planBar').hidden=true;$('#avoidBtn').hidden=true;$('#routePanel').hidden=true;clearBubbles();
+  if(!nav){routeOpts=[];refreshRoutes()}
+  cam.z=null;if(last)setFollow(true);
+}
+function renderPlan(){
+  const o=routeOpts[selRoute];if(!o)return;
+  $('#rGo').disabled=false;
+  $('#rTime').textContent=fmtDur(o.dur);$('#rKm').textContent=fmtDist(o.dist);
+  $('#rVia').textContent=o.via&&o.via.length?t('viaL',{v:o.via.join(', ')}):'';
+  const rt=$('#rTraf');
+  if(!o.tt){rt.className='rtraf none';rt.textContent=t('noTrafKey')}
+  else if(o.delay>120){rt.className='rtraf bad';rt.textContent=t('trafDelay',{m:Math.round(o.delay/60)})}
+  else{rt.className='rtraf';rt.textContent=selRoute===0?t('bestRoute')+', '+t('trafOk').toLowerCase():t('trafOk')}
+  $('#rCams').innerHTML='<span class="'+(o.nc?'':'')+'">'+esc(camsTxt(o.nc))+'</span><span>'+esc(zonesTxt(o.nz))+'</span>'+(o.fewest?'<span class="hl">'+esc(t('fewest'))+'</span>':'')+(S.rType==='short'?'<span>'+esc(t('rShort'))+'</span>':'')+(S.avMw?'<span>'+esc(t('noMw'))+'</span>':'');
+  document.documentElement.style.setProperty('--rph',($('#routePanel').offsetHeight||240)+'px');
+}
+$('#planBack').onclick=()=>{exitPlan();openSearch()};
+$('#rLater').onclick=()=>exitPlan();
+$('#rGo').onclick=()=>startNav();
+$('#avoidBtn').onclick=()=>{renderAvoid();$('#avoidSheet').hidden=false};
+function renderAvoid(){
+  const seg=(k,opts)=>'<div class="seg" data-aseg="'+k+'">'+opts.map(o=>'<button data-v="'+o[0]+'" class="'+(String(S[k])===String(o[0])?'on':'')+'">'+esc(o[1])+'</button>').join('')+'</div>';
+  const tg=(k,label)=>'<div class="row"><label for="a_'+k+'">'+esc(label)+'</label><input type="checkbox" class="tg" id="a_'+k+'" data-ak="'+k+'"'+(S[k]?' checked':'')+'></div>';
+  $('#avoidPanel').innerHTML='<h2><span>'+esc(t('avoid'))+'</span><button class="x" data-close aria-label="Close">×</button></h2>'+
+    '<div class="row"><span>'+esc(t('routeType'))+'</span>'+seg('rType',[['fast',t('rFast')],['short',t('rShort')]])+'</div>'+
+    tg('avMw',t('avMw'))+tg('avUnp',t('avUnp'))+'<div class="btns"><button class="btn pri" id="a_ok">'+esc(t('apply'))+'</button></div>';
+}
+$('#avoidPanel').addEventListener('click',e=>{
+  const sb=e.target.closest('[data-aseg] button');if(sb){S[sb.parentNode.dataset.aseg]=sb.dataset.v;save();renderAvoid();return}
+  if(e.target.id==='a_ok'){$('#avoidSheet').hidden=true;if(planOn)plan()}
+});
+$('#avoidPanel').addEventListener('change',e=>{const k=e.target.dataset.ak;if(k){S[k]=e.target.checked;save()}});
+
+/* turn-by-turn on screen */
+const MOD={bg:{left:'наляво',right:'надясно','slight left':'леко наляво','slight right':'леко надясно','sharp left':'рязко наляво','sharp right':'рязко надясно',straight:'направо',uturn:'обратно'},en:{left:'left',right:'right','slight left':'slightly left','slight right':'slightly right','sharp left':'sharp left','sharp right':'sharp right',straight:'straight',uturn:'around'}};
+const ORD={bg:['','първия','втория','третия','четвъртия','петия','шестия','седмия'],en:['','first','second','third','fourth','fifth','sixth','seventh']};
+function stepText(s){
+  const bg=S.lang==='bg',m=(MOD[S.lang]||MOD.en)[s.mod]||'',side=s.mod.includes('left')?(bg?'вляво':'left'):s.mod.includes('right')?(bg?'вдясно':'right'):(bg?'направо':'straight'),nm=s.name?(bg?' по ':' onto ')+s.name:'',to=s.name?(bg?' към ':' towards ')+s.name:'';
+  switch(s.type){
+    case'depart':return bg?'Тръгни'+nm:'Head out'+(s.name?' on '+s.name:'');
+    case'arrive':return destP?destP.name:(bg?'Пристигане':'Arrival');
+    case'roundabout':case'rotary':case'roundabout turn':{const o=(ORD[bg?'bg':'en'][s.exit])||(s.exit?s.exit+'.':'');return bg?'На кръговото вземи '+(o?o+' ':'')+'изход'+to:'At the roundabout take the '+(o?o+' ':'')+'exit'+nm}
+    case'fork':return bg?'Дръж '+side+to:'Keep '+side+to;
+    case'on ramp':return bg?'Поеми по отбивката '+side+to:'Take the ramp on the '+side+to;
+    case'off ramp':return bg?'Излез '+side+to:'Take the exit on the '+side+to;
+    case'merge':return bg?'Влез в движението'+nm:'Merge'+nm;
+    case'end of road':case'turn':return s.mod==='uturn'?(bg?'Направи обратен завой':'Make a U-turn'):s.mod==='straight'?(bg?'Продължи направо'+nm:'Continue straight'+nm):(bg?'Завий '+m+nm:'Turn '+m+nm);
+    default:return(bg?'Продължи':'Continue')+(s.mod&&s.mod!=='straight'&&s.mod!=='uturn'?' '+m:'')+nm;
+  }
+}
+const ARW={straight:0,'slight right':45,right:90,'sharp right':135,uturn:180,'sharp left':-135,left:-90,'slight left':-45};
+function stepIcon(s){
+  if(s.type==='arrive')return'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44s13-11 13-22a13 13 0 0 0-26 0c0 11 13 22 13 22z"/><circle cx="24" cy="22" r="4.5" fill="currentColor"/></svg>';
+  if(/roundabout|rotary/.test(s.type)){const L=s.mod.includes('left'),Sx=s.mod==='straight'||!s.mod;
+    const ex=Sx?'<path d="M24 12V3"/><path d="M18 8l6-6 6 6"/>':L?'<path d="M16 20H5"/><path d="M10 14l-6 6 6 6"/>':'<path d="M32 20h11"/><path d="M38 14l6 6-6 6"/>';
+    return'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="20" r="8" stroke-dasharray="4 3"/><path d="M24 45V28"/>'+ex+'</svg>'}
+  if(s.mod==='uturn')return'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 44V18a10 10 0 0 0-20 0v14"/><path d="M5 25l7 8 7-8"/></svg>';
+  const a=ARW[s.mod]||0;
+  return'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate('+a+' 24 26)"><path d="M24 44V8"/><path d="M13 19 24 8l11 11"/></g></svg>';
+}
+function startNav(){
+  const o=routeOpts[selRoute];if(!o)return;
+  nav=Object.assign(o,{idx:0,pos:0,off:0,lastRe:Date.now(),lastTr:Date.now(),dest:destP,busy:false});
+  routeOpts=[nav];selRoute=0;planOn=false;document.body.classList.remove('plan');document.body.classList.add('nav');
+  $('#planBar').hidden=true;$('#avoidBtn').hidden=true;$('#routePanel').hidden=true;clearBubbles();refreshRoutes();
+  $('#navBanner').hidden=false;$('#navFoot').hidden=false;
+  if(!running)start(false);
+  cam.z=null;setFollow(true);navUpdate();evaluate();renderAll();
+}
+function endNav(){
+  nav=null;routeOpts=[];document.body.classList.remove('nav');
+  $('#navBanner').hidden=true;$('#navFoot').hidden=true;refreshRoutes();clearBubbles();
+  cam.z=null;if(last)setFollow(true);
+}
+$('#navEnd').onclick=()=>{endNav();evaluate();renderAll()};
+function navUpdate(){
+  if(!nav||!last)return;
+  const px=last.lon*nav.kx,py=last.lat*nav.ky,xy=nav.xy,a0=Math.max(0,nav.idx-5),a1=Math.min(xy.length-2,nav.idx+800);
+  let bi=-1,bd=1e18,bt=0;
+  for(let i=a0;i<=a1;i++){const r=segDT(px,py,xy[i],xy[i+1]);if(r[0]<bd){bd=r[0];bi=i;bt=r[1]}}
+  if(bi<0)return;
+  if(bd>Math.max(45,last.acc*1.5)){nav.off++;if(nav.off>=3&&Date.now()-nav.lastRe>12000)reroute(false)}
+  else{nav.off=0;nav.idx=bi;nav.pos=nav.cum[bi]+bt*(nav.cum[bi+1]-nav.cum[bi])}
+  const remain=Math.max(0,nav.total-nav.pos);
+  if(remain<35&&nav.off===0){if(NATIVE)nbeep('chime');else tone(660,.1,.2);msg(t('arrived'));endNav();return}
+  let s=nav.steps.find(x=>x.cum>nav.pos+3&&x.type!=='depart');if(!s)s=nav.steps[nav.steps.length-1];if(!s)return;
+  const dS=Math.max(0,s.cum-nav.pos);
+  $('#navDist').textContent=fmtDist(dS);$('#navText').textContent=stepText(s);
+  const ic=$('#navIcon'),key=s.type+'|'+s.mod;if(ic.dataset.k!==key){ic.dataset.k=key;ic.innerHTML=stepIcon(s)}
+  const left=nav.dur*remain/nav.total;
+  $('#nfEta').textContent=fmtClock(Date.now()+left*1000);
+  $('#nfLeft').innerHTML=esc(fmtDur(left))+' · '+esc(fmtDist(remain))+(nav.tt&&nav.delay>120?' · <span class="bad">+'+esc(fmtDur(nav.delay))+'</span>':'');
+  /* refresh live traffic + arrival time every 4 minutes */
+  if(nav.tt&&!nav.busy&&Date.now()-nav.lastTr>240000&&remain>2000)reroute(true);
+}
+async function reroute(quiet){
+  if(!nav||nav.busy||!last)return;nav.busy=true;nav.lastRe=nav.lastTr=Date.now();if(!quiet)msg(t('rerouting'));
+  const d=nav.dest;
+  try{
+    const rs=await getRoutes(last,d,0);if(!nav)return;
+    const o=prepRoute(rs[0]);nav=Object.assign(o,{idx:0,pos:0,off:0,lastRe:Date.now(),lastTr:Date.now(),dest:d,busy:false});
+    routeOpts=[nav];selRoute=0;refreshRoutes();navUpdate();
+  }catch(e){if(nav)nav.busy=false}
+}
+
+/* long-press on the map → route to that point */
+function longPress(ll){
+  if(!map||nav)return;closePop();vib(30);
+  pop=new maplibregl.Popup({maxWidth:'260px'}).setLngLat(ll).setHTML('<b>'+esc(t('pinned'))+'</b><div class="pm">'+(last?esc(t('fromYou',{d:fmtDist(dist(last.lat,last.lon,ll.lat,ll.lng))})):'')+'</div><button class="btn pri popbtn" id="popRoute">'+esc(t('routeHere'))+'</button>').addTo(map);
+  const b=pop.getElement().querySelector('#popRoute');if(b)b.onclick=()=>{closePop();pickDest({name:t('pinned'),sub:'',lat:ll.lat,lon:ll.lng,pinned:true})};
+}
+
+/* TomTom key + traffic layer */
+function trafficURL(){return TT+'/traffic/map/4/tile/flow/relative-delay/{z}/{x}/{y}.png?key='+encodeURIComponent(ttKey())+'&tileSize=512&thickness=10&ts='+Math.floor(Date.now()/300000)}
+function applyTraffic(){
+  if(!map||!mapLoaded)return;
+  try{if(map.getLayer('traffic'))map.removeLayer('traffic');if(map.getSource('traffic'))map.removeSource('traffic')}catch(e){}
+  if(!ttKey()||!S.traffic)return;
+  try{
+    map.addSource('traffic',{type:'raster',tiles:[trafficURL()],tileSize:512,minzoom:6,maxzoom:15,attribution:'Traffic © TomTom'});
+    map.addLayer({id:'traffic',type:'raster',source:'traffic',paint:{'raster-opacity':.95,'raster-fade-duration':0}},map.getLayer('zone-case')?'zone-case':undefined);
+  }catch(e){console.warn('traffic',e)}
+}
+setInterval(()=>{try{const s=map&&mapLoaded&&map.getSource('traffic');if(s&&s.setTiles)s.setTiles([trafficURL()])}catch(e){}},300000);
+async function testKey(){
+  const k=ttKey(),r={v1:false,v2:false,search:false,traffic:false,at:Date.now()};
+  if(!k){ttStat=null;LS.set('abg_ttstat',null);renderSet();return}
+  ttStat={busy:true};renderSet();
+  const a={lat:42.1354,lon:24.7453},b={lat:42.6977,lon:23.3219};
+  await Promise.all([
+    ttV1(a,b,0,k).then(()=>{r.v1=true}).catch(()=>{}),
+    ttV2(a,b,0,k).then(()=>{r.v2=true}).catch(()=>{}),
+    ttSearch('Пловдив',a,k).then(x=>{r.search=x.length>0}).catch(()=>{}),
+    fetch(TT+'/traffic/map/4/tile/flow/relative-delay/10/583/379.png?key='+encodeURIComponent(k)+'&tileSize=256').then(x=>{r.traffic=x.ok}).catch(()=>{})
+  ]);
+  if(r.v1){ttMode='v1'}else if(r.v2){ttMode='v2'}LS.set('abg_ttmode',ttMode);
+  ttStat=r;LS.set('abg_ttstat',r);renderSet();applyTraffic();
+}
+function keyStatus(){
+  if(!ttKey())return'<p class="note">'+esc(t('ttNone'))+'</p>';
+  if(!ttStat)return'<p class="note">'+esc(t('ttUntested'))+'</p>';
+  if(ttStat.busy)return'<p class="note">'+esc(t('ttTesting'))+'</p>';
+  const y=(ok,l)=>'<span class="'+(ok?'ok2':'warnTxt')+'">'+(ok?'✓ ':'✗ ')+esc(l)+'</span>';
+  return'<p class="note">'+[y(ttStat.v1||ttStat.v2,t('ttRoutes')+(ttStat.v1?'':ttStat.v2?' (Orbis)':'')),y(ttStat.traffic,t('ttTraffic')),y(ttStat.search,t('ttSearchL'))].join(' · ')+'</p>'+(!(ttStat.v1||ttStat.v2)?'<p class="note warnTxt">'+esc(t('ttBad'))+'</p>':'');
+}
+
 /* new / recently added cameras */
 const DAY=864e5;
 function camDate(c){return c.d||''}
@@ -870,7 +1268,7 @@ function stopTracking(){
   setRunning(false);hideBig(false);st.clear();zone=null;next=null;spd=0;aheadList=[];nearby=[];RL.overN=0;resetVoice();document.body.classList.remove('alert','pulse');
   if(stState!=='bad')setStatus('off','st_off');
 }
-function stop(){stopTracking();renderAll();mapUpdate()}
+function stop(){stopTracking();if(nav)endNav();if(planOn)exitPlan();renderAll();mapUpdate()}
 $('#go').onclick=()=>{if(running){stop();msg(t('paused'))}else start(false)};
 
 /* ---------- demo drives ---------- */
@@ -902,22 +1300,16 @@ function demoZone(){
   const zv=(zl(best)+12)/3.6;follow_([dest(best.s.lat,best.s.lon,(best.br0+180)%360,zv*S.sec+250)].concat(best.line,[dest(best.e.lat,best.e.lon,best.br1,600)]),(zl(best)+12)/3.6);
 }
 /* ---------- report ---------- */
-const rep=$('#repSheet'),set=$('#setSheet');
-function closeSheets(){rep.hidden=true;set.hidden=true;$('#newSheet').hidden=true}
+const rep=$('#avoidSheet'),set=$('#setSheet');
+function closeSheets(){rep.hidden=true;set.hidden=true;$('#newSheet').hidden=true;$('#ovSheet').hidden=true}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===rep||e.target===set||e.target===$('#newSheet'))closeSheets()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
-$('#report').onclick=()=>{$('#repTitle').textContent=t('repTitle');for(const k of['repFixedT','repFixedS','repMobileT','repMobileS'])$('#'+k).textContent=t(k);rep.hidden=false};
-function addPin(kind){
-  closeSheets();if(!last){msg(t('need_gps'));return}
-  pins.push({id:'u'+Date.now(),lat:+last.lat.toFixed(6),lon:+last.lon.toFixed(6),t:kind,dir:hdg==null?null:Math.round(hdg),ts:Date.now(),max:null});
-  LS.set('abg_pins',pins);afterData();msg(t('saved'));beep(1,660);
-}
-$('#repFixed').onclick=()=>addPin('user');
-$('#repMobile').onclick=()=>addPin('mobile');
+
 
 /* ---------- settings ---------- */
 function renderSet(){
   if(set.hidden)return;
+  if(document.activeElement&&document.activeElement.id==='ttKey')return;
   const tg=(k,label)=>'<div class="row"><label for="s_'+k+'">'+esc(label)+'</label><input type="checkbox" class="tg" id="s_'+k+'" data-k="'+k+'"'+(S[k]?' checked':'')+'></div>';
   const rng=(k,label)=>'<div class="row rng"><label for="r_'+k+'">'+esc(label)+' <b id="rv_'+k+'">'+S[k]+'%</b></label><input type="range" min="0" max="100" step="5" id="r_'+k+'" data-r="'+k+'" value="'+S[k]+'"></div>';
   const seg=(k,opts)=>'<div class="seg" data-seg="'+k+'">'+opts.map(o=>'<button data-v="'+o[0]+'" class="'+(String(S[k])===String(o[0])?'on':'')+'">'+esc(o[1])+'</button>').join('')+'</div>';
@@ -927,6 +1319,7 @@ function renderSet(){
   '<button class="card2'+(running?' on':'')+'" id="b_run"><i class="dot"></i><span>'+esc(running?t('st_on'):t('st_off'))+'</span><em>'+esc(running?t('stop'):t('start'))+'</em></button>'+
   '<button class="card2" id="b_new"><span>'+esc(t('newBtn',{n:allCams().filter(c=>!c.zone).length,z:zones.length,d:ts?fmtAgo(ts):t('never')}))+'<small>'+esc(t(nn===1?'newBtn1':'newBtn2',{k:nn}))+'</small></span><em>›</em></button>'+
   '<h3>'+esc(t('mapH'))+'</h3><div class="row"><span>'+esc(t('mapView'))+'</span>'+seg('mapMode',[['2d','2D'],['3d','3D']])+'</div><div class="row"><span>'+esc(t('theme'))+'</span>'+seg('mapTheme',[['dark',t('themeDark')],['light',t('themeLight')]])+'</div>'+tg('overWarn',t('overWarn'))+
+  '<h3>'+esc(t('ttH'))+'</h3><p class="note">'+esc(t('ttNote'))+'</p><div class="keyrow"><input id="ttKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(t('ttPh'))+'" value="'+esc(ttKey())+'"></div><div class="btns"><button class="btn pri" id="b_tt">'+esc(t('ttSave'))+'</button></div>'+keyStatus()+(ttKey()?tg('traffic',t('trafficL')):'')+
   '<h3>'+esc(t('settings'))+'</h3>'+
   '<div class="row"><span>'+esc(t('lang'))+'</span>'+seg('lang',[['bg','БГ'],['en','EN']])+'</div>'+
   '<div class="row"><span>'+esc(t('veh'))+'</span>'+seg('veh',[['car',t('car')],['truck',t('truck')],['bus',t('bus')],['moto',t('moto')]])+'</div>'+
@@ -948,11 +1341,12 @@ function sndInfo(){if(NATIVE)return t('sndInfo',{a:NAP?t('ok'):'—',v:ttsLangs.
 $('#openSet').onclick=()=>{loadVoices();set.hidden=false;renderSet();if(NATIVE&&OVP)OVP.canDrawOverlays().then(r=>{ovGranted=!!(r&&r.granted);renderSet()}).catch(()=>{})};
 $('#setPanel').addEventListener('input',e=>{const r=e.target.dataset.r;if(!r)return;S[r]=+e.target.value;const v=$('#rv_'+r);if(v)v.textContent=S[r]+'%'});
 $('#setPanel').addEventListener('change',e=>{const r=e.target.dataset.r;if(r){S[r]=+e.target.value;save();unlock();if(r==='bvol'){applyBeepVol();beep(2,880)}else{resetVoice();say(t('testPhrase'))}return}
-  const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();if(k==='tAvg'||k==='tSpeed'||k==='tRed'||k==='tMobile'){afterData()}if(k==='overWarn')RL.chimeAt=-1e9;else evaluate()});
+  const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();if(k==='tAvg'||k==='tSpeed'||k==='tRed'||k==='tMobile'){afterData()}if(k==='overWarn')RL.chimeAt=-1e9;if(k==='traffic')applyTraffic();else evaluate()});
 $('#setPanel').addEventListener('click',async e=>{
   const sb=e.target.closest('[data-seg] button');
   if(sb){const k=sb.parentNode.dataset.seg,v=sb.dataset.v;S[k]=k==='sec'?+v:v;save();if(k==='lang')applyLang();if(k==='veh'){buildZoneCams();afterData()}if(k==='mapMode'){needle();if(last){cam.z=null;setFollow(true)}}if(k==='mapTheme')setMapTheme();renderSet();evaluate();renderAll();return}
   const id=(e.target.closest('button')||e.target).id;
+  if(id==='b_tt'){const v=($('#ttKey').value||'').replace(/\s+/g,'');LS.set('abg_tt',v);$('#ttKey').blur();testKey();return}
   if(id==='b_run'){closeSheets();if(running){stop();msg(t('paused'))}else start(false);return}
   if(id==='b_new'){closeSheets();renderNewSheet();$('#newSheet').hidden=false;return}
   if(id==='b_ov'){try{OVP&&OVP.requestPermission()}catch(err){}return}
@@ -978,7 +1372,7 @@ $('#setPanel').addEventListener('click',async e=>{
 let msgT=0;function msg(s){const m=$('#msg');m.textContent=s||'';clearTimeout(msgT);if(s)msgT=setTimeout(()=>{m.textContent=''},7000)}
 function applyLang(){
   document.documentElement.lang=S.lang;$('#bAck').textContent=t('bigAck');$('#bHint').textContent=t('bigHint');
-  $('#navMapT').textContent=t('tabMap');$('#navRepT').textContent=t('rep');$('#navSetT').textContent=t('opts');$('#spdU').textContent=S.lang==='bg'?'км/ч':'km/h';
+  $('#navMapT').textContent=t('tabMap');$('#navWhereT').textContent=t('whereQ');$('#navSetT').textContent=t('opts');$('#spdU').textContent=S.lang==='bg'?'км/ч':'km/h';
   $('#gps').textContent=t(stKey);
   if(map&&mapLoaded&&!usedRaster)localize();
   renderCount();renderData();renderAll();
