@@ -15,7 +15,7 @@
 <title>Радарче</title>
 <link rel="preload" href="fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" crossorigin="">
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body>
 <div class="app">
@@ -29,8 +29,8 @@
     </div>
     <button class="chip2" id="avoidBtn" hidden><span id="avoidT">Избягвай</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <section class="navban" id="navBanner" hidden>
-      <div class="nicon" id="navIcon"></div>
-      <div class="ntxt"><b id="navDist"></b><span id="navText"></span></div>
+      <div class="nmain"><div class="nicon" id="navIcon"></div><div class="ntxt"><b id="navDist"></b><em id="navStreet"></em><span id="navText"></span></div></div>
+      <div class="nthen" id="navThen" hidden><span id="navThenT">и после</span><i id="navThenIcon"></i></div>
     </section>
     <div class="toprow">
       <button class="pill" id="go" aria-label="Пауза / старт"><i class="dot"></i><span id="gps">Радарче</span></button>
@@ -84,6 +84,8 @@
     <div class="rcams" id="rCams"></div>
     <div class="rbtns"><button class="btn2" id="rLater">По-късно</button><button class="btn2 pri" id="rGo">Старт</button></div>
   </section>
+
+  <div class="roadchip" id="roadChip" hidden></div>
 
   <section class="navfoot" id="navFoot" hidden>
     <div class="nfinfo"><b id="nfEta"></b><small id="nfLeft"></small></div>
@@ -140,6 +142,6 @@
 
 <div id="flash" class="flash" aria-hidden="true"></div>
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" crossorigin="" defer></script>
-<script src="app.js?v=15" defer></script>
+<script src="app.js?v=16" defer></script>
 </body>
 </html>

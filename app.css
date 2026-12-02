@@ -226,12 +226,18 @@ body.plan .maplibregl-ctrl-bottom-right,body.plan .maplibregl-ctrl-bottom-left{b
 .btn2.pri{background:var(--cy);color:#062a32}
 
 /* navigation banner + footer */
-.navban{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:22px;background:#12623b;box-shadow:var(--sh);min-height:84px}
+.navban{display:block;padding:0;overflow:hidden;border-radius:22px;background:#12623b;box-shadow:var(--sh)}
+.nmain{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;min-height:84px}
+.ntxt em{font-style:normal;font-size:21px;font-weight:800;color:#fff;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntxt em:empty{display:none}
+.nthen{display:flex;align-items:center;gap:10px;padding:7px 18px;background:#0d4a2b;font-size:15px;font-weight:700;color:#cfeedd}
+.nthen i{display:grid;width:30px;height:30px}.nthen i svg{width:30px;height:30px;color:#fff}
+.roadchip{position:absolute;left:146px;bottom:calc(var(--sab) + 112px);z-index:6;max-width:calc(100% - 226px);padding:8px 16px;border-radius:14px;background:#1d5f8c;color:#fff;font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:var(--sh);pointer-events:none}
 .nicon{flex:none;width:60px;height:60px;display:grid;place-items:center}
 .nicon svg{width:56px;height:56px;color:#fff}
 .ntxt{display:grid;gap:2px;min-width:0}
 .ntxt b{font-size:32px;line-height:1.05;font-variant-numeric:tabular-nums}
-.ntxt span{font-size:17px;font-weight:700;color:#d9f5e6;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ntxt span{font-size:16px;font-weight:700;color:#cfeedd;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .navfoot{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;align-items:center;gap:12px;padding:12px 16px calc(var(--sab) + 12px) 22px;background:#151c2b;border-top:1px solid #222c40}
 .nfinfo{flex:1;display:grid}
 .nfinfo b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
