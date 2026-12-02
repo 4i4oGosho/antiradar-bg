@@ -5,8 +5,8 @@
    ========================================================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,cont:true,vib:true,veh:'car',tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,range:3,view:'radar',mapTheme:'auto',bigAlert:true,bvol:80,vvol:100};
-const S=Object.assign({},DEF,LS.get('abg_set',{}));
+const DEF={lang:(navigator.language||'').toLowerCase().startsWith('bg')?'bg':'en',sec:120,voice:true,beep:true,cont:true,vib:true,veh:'car',tSpeed:true,tAvg:true,tRed:true,tMobile:true,dirOnly:true,mapTheme:'dark',mapMode:'3d',overWarn:true,bigAlert:true,bvol:80,vvol:100};
+const S=Object.assign({},DEF,LS.get('abg_set',{}));if(S.mapTheme!=='light')S.mapTheme='dark';if(S.mapMode!=='2d')S.mapMode='3d';
 const save=()=>LS.set('abg_set',S);
 
 /* ---------- text ---------- */
@@ -38,7 +38,7 @@ started:'Radarche is on',limitX:'Limit {v} km/h',zLimits:'Car {car} · Truck {tr
 where:'Where to?',searching:'Searching…',noRes:'No results',searchFail:'Search failed — check internet',routing:'Finding the best routes…',routeFail:"Couldn't find a route — check internet",routesTo:'Routes to {n}',goNav:'Go',fastest:'Fastest',fewest:'Fewest cameras',
 noTraffic:'Routes use road speeds, without live traffic.',arrived:'You have arrived',rerouting:'Recalculating route',inD:'In {d}',etaLine:'Arrive {t} · {d} · {k}',recenter:'Recenter',allBg:'All Bulgaria',pinned:'Selected point',mapNet:'The map needs internet',waitGps:'Waiting for GPS…',noGpsYet:'No GPS signal yet — try again outside',
 mapInfo:'{n} cameras · {z} zones · tap the map to plan a route',routeHere:'Route here',mapFail:"The map can't run on this device",mapTheme:'Map',themeAuto:'Auto',themeLight:'Light',themeDark:'Dark',sndTitle:'Sound',sndTest:'Test sound',testPhrase:'Test. Speed camera in 500 metres.',sndInfo:'Beeps: {a} · voices on phone: {v} · {l} voice: {ok}',yes:'yes',no:'NO',ok:'working',noVoice:'No voice for this language on your phone — see Settings → Sound',noVoiceHelp:'Your phone has no voice for this language, so alerts are only beeps. Fix: phone Settings → General management → Text-to-speech → Preferred engine: Speech Services by Google → install voice data for the language. Menu names differ a little between phones.',navStart:"Let's go. About {d}.",
-camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones',bgTitle:'Radarche is on',bigAck:'GOT IT',bvolL:'Beep volume',vvolL:'Voice volume',bigHint:'Tap anywhere — beeping stops, you go back to Waze',bigSet:'Full-screen warning over other apps',ovTitle:'Show warnings over Waze',ovText:'To jump in front of Waze with a big warning, Android needs the permission “Display over other apps”. Tap Allow, find Радарче and switch it on, then come back.',ovAllow:'Allow',ovLater:'Later',ovOk:'Over other apps: allowed',ovNo:'Over other apps: NOT allowed',zBigT:'Slow down — average-speed zone',zDoneT:'Zone finished · {road}',zDoneB:'Average {avg} km/h · limit {lim}.',zBigB:'Average {avg} · limit {lim} · keep under {max}',dataLine:'{n} cameras + {z} zones · updated {d} · {k} new — tap',justNow:'just now',minAgo:'{m} min ago',hAgo:'{h} h ago',newTitle:'New cameras',newNone:'No cameras added in the last 4 months.',newBadge:'NEW',addedOn:'added/updated {d}',fromYou:'{d} from you',onMap:'Map',newNote:'Cameras come from OpenStreetMap (updated by drivers), the official BG TOLL zone list and your own reports. The list refreshes every 6 hours.',newFound:'{n} new cameras added',newFound1:'1 new camera added',bgMsg:'Watching for cameras and zones while you use other apps',chAlert:'Camera alerts',chLive:'Distance to camera',nZoneB:'Average {avg} · you can do {max} · {left} left',nOver:'SLOW DOWN — over the limit',bgTitleS:'Background mode',bgNote:'Alerts keep working with Waze open or the screen off. On Samsung: phone Settings → Apps → Radarche → Battery → Unrestricted.',bgBtn:'Battery settings',ttsInstall:'Install a voice',nativeFail:'Could not start background tracking',testNotif:'Test notification'},
+camsN1:'1 camera',camsN:'{n} cameras',zonesN1:'1 zone',zonesN:'{n} zones',bgTitle:'Radarche is on',bigAck:'GOT IT',bvolL:'Beep volume',vvolL:'Voice volume',bigHint:'Tap anywhere — beeping stops, you go back to Waze',bigSet:'Full-screen warning over other apps',ovTitle:'Show warnings over Waze',ovText:'To jump in front of Waze with a big warning, Android needs the permission “Display over other apps”. Tap Allow, find Радарче and switch it on, then come back.',ovAllow:'Allow',ovLater:'Later',ovOk:'Over other apps: allowed',ovNo:'Over other apps: NOT allowed',zBigT:'Slow down — average-speed zone',zDoneT:'Zone finished · {road}',zDoneB:'Average {avg} km/h · limit {lim}.',zBigB:'Average {avg} · limit {lim} · keep under {max}',dataLine:'{n} cameras + {z} zones · updated {d} · {k} new — tap',justNow:'just now',minAgo:'{m} min ago',hAgo:'{h} h ago',newTitle:'New cameras',newNone:'No cameras added in the last 4 months.',newBadge:'NEW',addedOn:'added/updated {d}',fromYou:'{d} from you',onMap:'Map',newNote:'Cameras come from OpenStreetMap (updated by drivers), the official BG TOLL zone list and your own reports. The list refreshes every 6 hours.',newFound:'{n} new cameras added',newFound1:'1 new camera added',bgMsg:'Watching for cameras and zones while you use other apps',chAlert:'Camera alerts',chLive:'Distance to camera',nZoneB:'Average {avg} · you can do {max} · {left} left',nOver:'SLOW DOWN — over the limit',bgTitleS:'Background mode',bgNote:'Alerts keep working with Waze open or the screen off. On Samsung: phone Settings → Apps → Radarche → Battery → Unrestricted.',bgBtn:'Battery settings',ttsInstall:'Install a voice',nativeFail:'Could not start background tracking',testNotif:'Test notification',st_on:'Radarche is on',st_off:'Paused · tap to start',st_wait:'Finding GPS…',st_den:'No GPS access',paused:'Paused — tap the top button to start again',rep:'Report',opts:'Options',mapH:'Map',mapView:'View',theme:'Theme',overWarn:'Chime when I go over the road limit',newBtn:'{n} cameras + {z} zones · updated {d}',newBtn2:'{k} new cameras in the last 4 months',newBtn1:'1 new camera in the last 4 months'},
 bg:{start:'Старт',stop:'Стоп',report:'+ Камера',gps_wait:'GPS…',gps_ok:'GPS ±{a} м',gps_off:'GPS изкл.',gps_den:'Няма GPS',camsChip:'{n} камери',demoChip:'ДЕМО',
 tabRadar:'Радар',tabMap:'Карта',tabZones:'Зони',
 next:'Следваща камера',none_ahead:'Няма камери напред',idle:'Натисни Старт преди да тръгнеш',no_cams:'Още няма данни — Настройки → Обнови камерите',
@@ -66,7 +66,7 @@ started:'Радарчето е включено',limitX:'Ограничение 
 where:'Къде отиваш?',searching:'Търся…',noRes:'Няма резултати',searchFail:'Търсенето не успя — провери интернета',routing:'Търся най-добрите маршрути…',routeFail:'Не намерих маршрут — провери интернета',routesTo:'Маршрути до {n}',goNav:'Тръгни',fastest:'Най-бърз',fewest:'Най-малко камери',
 noTraffic:'Маршрутите са по скоростите на пътищата, без трафик на живо.',arrived:'Пристигнахте',rerouting:'Преизчислявам маршрута',inD:'След {d}',etaLine:'Пристигане {t} · {d} · {k}',recenter:'Центрирай',allBg:'Цяла България',pinned:'Избрана точка',mapNet:'Картата изисква интернет',waitGps:'Изчаквам GPS…',noGpsYet:'Още няма GPS сигнал — опитай навън',
 mapInfo:'{n} камери · {z} зони · докосни картата за маршрут',routeHere:'Маршрут дотук',mapFail:'Картата не може да се зареди на това устройство',mapTheme:'Карта',themeAuto:'Авто',themeLight:'Светла',themeDark:'Тъмна',sndTitle:'Звук',sndTest:'Тест на звука',testPhrase:'Тест. Камера за скорост след 500 метра.',sndInfo:'Бипкане: {a} · гласове в телефона: {v} · глас на {l}: {ok}',yes:'има',no:'НЯМА',ok:'работи',noVoice:'Няма български глас в телефона — виж Настройки → Звук',noVoiceHelp:'В телефона няма български глас за четене, затова чуваш само бипкане. Оправяне: Настройки на телефона → Общо управление → Изход текст-към-говор (Text-to-speech) → Предпочитан модул: Google (Услуги за говор от Google) → инсталирай гласови данни → Български. Имената на менютата може леко да се различават.',navStart:'Тръгваме. Пътят е около {d}.',
-camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони',bgTitle:'Радарчето е включено',bigAck:'РАЗБРАХ',bvolL:'Сила на пиукането',vvolL:'Сила на гласа',bigHint:'Докосни където и да е — пиукането спира и се връщаш в Waze',bigSet:'Голямо предупреждение на цял екран над други приложения',ovTitle:'Показване над Waze',ovText:'За да изскача над Waze с голямо предупреждение, Android иска разрешение „Показване върху други приложения“. Натисни Разреши, намери Радарче и го включи, после се върни тук.',ovAllow:'Разреши',ovLater:'По-късно',ovOk:'Над други приложения: разрешено',ovNo:'Над други приложения: НЕ е разрешено',zBigT:'Намали — зона за средна скорост',zDoneT:'Край на зоната · {road}',zDoneB:'Средна {avg} км/ч · лимит {lim}.',zBigB:'Средна {avg} · лимит {lim} · карай до {max}',dataLine:'{n} камери + {z} зони · обновено {d} · {k} нови — виж',justNow:'току-що',minAgo:'преди {m} мин',hAgo:'преди {h} ч',newTitle:'Нови камери',newNone:'Няма добавени камери през последните 4 месеца.',newBadge:'НОВА',addedOn:'добавена/обновена {d}',fromYou:'{d} от теб',onMap:'Карта',newNote:'Камерите идват от OpenStreetMap (обновява се от шофьори), официалния списък с тол зони на БГ ТОЛ и твоите доклади. Списъкът се обновява на всеки 6 часа.',newFound:'Добавени {n} нови камери',newFound1:'Добавена 1 нова камера',bgMsg:'Следи за камери и зони, докато ползваш други приложения',chAlert:'Предупреждения за камери',chLive:'Разстояние до камерата',nZoneB:'Средна {avg} · можеш до {max} · остават {left}',nOver:'НАМАЛИ — над ограничението',bgTitleS:'Работа на заден план',bgNote:'Предупрежденията работят и с отворен Waze или заключен екран. За Samsung: Настройки на телефона → Приложения → Радарче → Батерия → Без ограничения.',bgBtn:'Настройки на батерията',ttsInstall:'Инсталирай глас',nativeFail:'Не успях да пусна следенето на заден план',testNotif:'Тестово известие'}};
+camsN1:'1 камера',camsN:'{n} камери',zonesN1:'1 зона',zonesN:'{n} зони',bgTitle:'Радарчето е включено',bigAck:'РАЗБРАХ',bvolL:'Сила на пиукането',vvolL:'Сила на гласа',bigHint:'Докосни където и да е — пиукането спира и се връщаш в Waze',bigSet:'Голямо предупреждение на цял екран над други приложения',ovTitle:'Показване над Waze',ovText:'За да изскача над Waze с голямо предупреждение, Android иска разрешение „Показване върху други приложения“. Натисни Разреши, намери Радарче и го включи, после се върни тук.',ovAllow:'Разреши',ovLater:'По-късно',ovOk:'Над други приложения: разрешено',ovNo:'Над други приложения: НЕ е разрешено',zBigT:'Намали — зона за средна скорост',zDoneT:'Край на зоната · {road}',zDoneB:'Средна {avg} км/ч · лимит {lim}.',zBigB:'Средна {avg} · лимит {lim} · карай до {max}',dataLine:'{n} камери + {z} зони · обновено {d} · {k} нови — виж',justNow:'току-що',minAgo:'преди {m} мин',hAgo:'преди {h} ч',newTitle:'Нови камери',newNone:'Няма добавени камери през последните 4 месеца.',newBadge:'НОВА',addedOn:'добавена/обновена {d}',fromYou:'{d} от теб',onMap:'Карта',newNote:'Камерите идват от OpenStreetMap (обновява се от шофьори), официалния списък с тол зони на БГ ТОЛ и твоите доклади. Списъкът се обновява на всеки 6 часа.',newFound:'Добавени {n} нови камери',newFound1:'Добавена 1 нова камера',bgMsg:'Следи за камери и зони, докато ползваш други приложения',chAlert:'Предупреждения за камери',chLive:'Разстояние до камерата',nZoneB:'Средна {avg} · можеш до {max} · остават {left}',nOver:'НАМАЛИ — над ограничението',bgTitleS:'Работа на заден план',bgNote:'Предупрежденията работят и с отворен Waze или заключен екран. За Samsung: Настройки на телефона → Приложения → Радарче → Батерия → Без ограничения.',bgBtn:'Настройки на батерията',ttsInstall:'Инсталирай глас',nativeFail:'Не успях да пусна следенето на заден план',testNotif:'Тестово известие',st_on:'Радарче работи',st_off:'Пауза · докосни за старт',st_wait:'Търся GPS…',st_den:'Няма достъп до GPS',paused:'Пауза — докосни горния бутон, за да тръгне пак',rep:'Докладвай',opts:'Опции',mapH:'Карта',mapView:'Изглед',theme:'Тема',overWarn:'Сигнал, когато карам над ограничението на пътя',newBtn:'{n} камери + {z} зони · обновено {d}',newBtn2:'{k} нови камери за последните 4 месеца',newBtn1:'1 нова камера за последните 4 месеца'}};
 const t=(k,o)=>{let s=T[S.lang]&&T[S.lang][k];if(s==null)s=T.en[k];if(s==null)s=k;return o?s.replace(/\{(\w+)\}/g,(_,x)=>o[x]==null?'':o[x]):s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const m=String(v==null?'':v).match(/\d+/);return m?+m[0]:null};
@@ -312,7 +312,7 @@ function allCams(){
   return out;
 }
 const typeKey=c=>c.t==='avg'?(c.role==='from'?'avg_from':c.role==='to'?'avg_to':'avg'):c.t;
-const COL={speed:'#e3342f',avg:'#6f9dff',red:'#ff8a3d',mobile:'#ff5fa2',user:'#4fd1e0'};
+const COL={speed:'#e3342f',avg:'#f2b134',red:'#ff8a3d',mobile:'#ff5fa2',user:'#4fd1e0'};
 function afterData(){renderCount();renderData();evaluate();renderSet()}
 
 /* ---------- sound / voice ---------- */
@@ -372,9 +372,9 @@ function onPos(p){
   v=v||0;spd=last?spd*.35+v*.65:v;if(v<.5)spd=v;
   if(h!=null&&spd>1.5)hdg=h;
   last={lat:c.latitude,lon:c.longitude,t:now,acc:c.accuracy||0};fixAt=performance.now();
-  if(!demoT){const g=$('#gps');g.textContent=t('gps_ok',{a:Math.round(last.acc)});g.className='chip '+(last.acc<40?'ok':'')}
+  if(!demoT)setStatus('on','st_on');
   if(nav)navUpdate();
-  evaluate();zoneTick();renderAll();
+  evaluate();zoneTick();roadTick();renderAll();
   bigTick();nativeBeepTick();notifyTick();
   if(mapOn&&appVisible)mapUpdate();
 }
@@ -511,7 +511,7 @@ function showBig(a){
 function showBigZone(c){
   if(!S.bigAlert)return;bigFor='zone';const el=bigEl();el.classList.add('zonebig');
   $('#bSign').textContent=c.lim;$('#bSign').className='bsign';$('#bType').textContent=t('zBigT');
-  $('#bDist').textContent=Math.round(c.avg)+' km/h';$('#bEta').textContent=t('zBigB',{avg:Math.round(c.avg),lim:c.lim,max:Math.max(0,Math.floor(c.maxNow))});
+  $('#bDist').textContent=Math.round(c.avg)+' '+(S.lang==='bg'?'км/ч':'km/h');$('#bEta').textContent=t('zBigB',{avg:Math.round(c.avg),lim:c.lim,max:Math.max(0,Math.floor(c.maxNow))});
   el.hidden=false;
   if(NATIVE&&!appVisible&&OVP){try{OVP.bringToFront().then(()=>{broughtFront=true}).catch(()=>{})}catch(e){}}
 }
@@ -555,21 +555,21 @@ $('#ovAllow').onclick=()=>{$('#ovSheet').hidden=true;try{OVP&&OVP.requestPermiss
 $('#ovLater').onclick=()=>{$('#ovSheet').hidden=true};
 
 /* ---------- render ---------- */
-function renderCount(){$('#count').textContent=t('camsChip',{n:allCams().filter(c=>!c.zone).length})}
-function renderAll(){renderCard();renderZone();if(!raf)draw()}
+function renderCount(){refreshMapData()}
+function renderAll(){renderCard();renderZone()}
 function renderCard(){
-  const sp=Math.round(spd*3.6),over=!!(next&&next.c.max&&!next.c.zone&&sp>next.c.max+3&&(st.get(next.c.id)||{}).stage>0);
-  $('#spd').textContent=sp;
-  $('#speedBox').classList.toggle('over',over);
-  const lim=$('#lim'),set3=(a,b,c)=>{$('#ctype').textContent=a;const cd=$('#cdist');cd.textContent=b;cd.classList.toggle('txt',!/\d/.test(b)||b.length>9);$('#ceta').textContent=c};
-  if(!cams.list.length&&!pins.length&&!zones.length){set3(t('next'),'—',t('no_cams'));lim.className='sign none';lim.textContent='–'}
-  else if(!running&&!last){set3(t('next'),'—',t('idle'));lim.className='sign none';lim.textContent='–'}
-  else if(!next){set3(t('next'),t('none_ahead'),'');lim.className='sign none';lim.textContent='–'}
-  else{
-    const c=next.c;set3(t(typeKey(c))+(c.zone?' · '+((zones.find(z=>z.id===c.zone)||{}).road||''):''),fmtDist(next.d),spd>3?t('eta',{s:fmtSec(next.d/spd)}):'');
-    if(c.max){lim.className='sign';lim.textContent=c.max}else{lim.className='sign none';lim.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-label="camera"><path d="M9 5h4v1.5h4.5A1.5 1.5 0 0 1 19 8v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 16V8a1.5 1.5 0 0 1 1.5-1.5H9z"/><circle cx="12" cy="12" r="3" fill="#1d2b3a"/></svg>'}
-  }
-  $('#list').innerHTML=aheadList.slice(1,4).map(a=>'<li><span>'+esc(t(typeKey(a.c)))+(a.c.max?' · '+esc(a.c.max):'')+'</span><span>'+esc(fmtDist(a.d))+'</span></li>').join('');
+  const sp=Math.round(spd*3.6),ns=next&&st.get(next.c.id),camOver=!!(next&&next.c.max&&!next.c.zone&&sp>next.c.max+3&&ns&&ns.stage>0);
+  $('#spd').textContent=running&&last?sp:'–';
+  $('#speedBox').classList.toggle('over',camOver||RL.overN>=3);
+  const rs=$('#roadLim');if(running&&RL.lim){rs.hidden=false;rs.textContent=RL.lim}else rs.hidden=true;
+  const card=$('#card'),ad=Math.max(250,spd*S.sec);
+  const show=!!(running&&next&&!(zone&&next.c.zone===zone.z.id)&&((ns&&ns.stage>0)||next.d<Math.max(1500,ad*1.3)));
+  card.hidden=!show;if(!show)return;
+  const c=next.c,lim=$('#lim'),road=c.zone?((zones.find(z=>z.id===c.zone)||{}).road||''):'';
+  $('#ctype').textContent=t(typeKey(c))+(road?' · '+road:'');
+  const cd=$('#cdist');cd.textContent=fmtDist(next.d);cd.classList.remove('txt');
+  $('#ceta').textContent=spd>3?fmtSec(next.d/spd):'';
+  if(c.max){lim.className='sign';lim.textContent=c.max}else{lim.className='sign none';lim.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-label="camera"><path d="M9 5h4v1.5h4.5A1.5 1.5 0 0 1 19 8v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 16V8a1.5 1.5 0 0 1 1.5-1.5H9z"/><circle cx="12" cy="12" r="3" fill="#27324a"/></svg>'}
 }
 function renderZone(){
   const p=$('#zpanel');
@@ -585,45 +585,240 @@ function renderZone(){
   $('#zleft').textContent=t('z_left',{d:fmtDist(c.rem)});$('#ztime').textContent=t('z_time',{t:fmtSec(c.el)});
 }
 
-/* radar scope */
-const cv=$('#radar'),ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let raf=0;
-function draw(){
-  const w=cv.clientWidth,h=cv.clientHeight,dpr=window.devicePixelRatio||1;
-  if(!w||!h)return;
-  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-  const cx=w/2,cy=h/2,R=Math.min(w,h)/2-10,rng=S.range*1000,hd=hdg||0;
-  ctx.strokeStyle='#2a4256';ctx.lineWidth=1;
-  for(let i=1;i<=3;i++){ctx.beginPath();ctx.arc(cx,cy,R*i/3,0,7);ctx.stroke()}
-  ctx.beginPath();ctx.moveTo(cx-R,cy);ctx.lineTo(cx+R,cy);ctx.moveTo(cx,cy-R);ctx.lineTo(cx,cy+R);ctx.stroke();
-  const na=-hd*rad;ctx.fillStyle='#8ea3b3';ctx.font='600 13px "Roboto Condensed",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(S.lang==='bg'?'С':'N',cx+Math.sin(na)*(R-10),cy-Math.cos(na)*(R-10));
-  if(hdg!=null){const g=ctx.createLinearGradient(cx,cy,cx,cy-R);g.addColorStop(0,'#4fd1e033');g.addColorStop(1,'#4fd1e000');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,-Math.PI/2-.42,-Math.PI/2+.42);ctx.closePath();ctx.fill()}
-  if(running&&!reduce&&ctx.createConicGradient){const a=(performance.now()/2200)%1*Math.PI*2,g=ctx.createConicGradient(a-Math.PI/2,cx,cy);g.addColorStop(0,'#4fd1e055');g.addColorStop(.12,'#4fd1e000');g.addColorStop(1,'#4fd1e000');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill()}
-  if(last){
-    ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
-    for(const z of nearZones){
-      ctx.strokeStyle=zone&&zone.z===z?'#4fd1e0':'#6f9dffaa';ctx.beginPath();let on=false;
-      for(const p of z.line){const d=dist(last.lat,last.lon,p[0],p[1]);if(d>rng*1.15){on=false;continue}const a=(brg(last.lat,last.lon,p[0],p[1])-hd)*rad,r=d/rng*R,x=cx+Math.sin(a)*r,y=cy-Math.cos(a)*r;if(on)ctx.lineTo(x,y);else{ctx.moveTo(x,y);on=true}}
-      ctx.stroke();
-    }
-  }
-  const ids=new Set(aheadList.map(a=>a.c.id));
-  for(const n of nearby){
-    if(n.d>rng*1.02)continue;const a=(n.b-hd)*rad,r=n.d/rng*R,x=cx+Math.sin(a)*r,y=cy-Math.cos(a)*r,ah=ids.has(n.c.id);
-    ctx.globalAlpha=ah?1:.45;ctx.fillStyle=COL[n.c.t]||'#fff';ctx.beginPath();ctx.arc(x,y,ah?8:5,0,7);ctx.fill();
-    if(next&&n.c.id===next.c.id){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.stroke()}
-  }
-  ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(cx,cy-12);ctx.lineTo(cx+8,cy+9);ctx.lineTo(cx,cy+4);ctx.lineTo(cx-8,cy+9);ctx.closePath();ctx.fill();
+/* ---------- map (MapLibre + OpenFreeMap, our own dark look) ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STYLE='https://tiles.openfreemap.org/styles/liberty';
+const BG_BOUNDS=[[22.3,41.2],[28.7,44.25]];
+const mapOn=true;
+let touching=false,map=null,mapLoaded=false,usedRaster=false,styleT=0,follow=true,meMk=null,pop=null,nextId=null,zoneOnId=null,rafM=0;
+const PIN={speed:['#e3342f','cam'],red:['#ff8a3d','light'],avg:['#f2b134','watch'],mobile:['#ff5fa2','alert'],user:['#4fd1e0','star']};
+const dark=()=>S.mapTheme!=='light';
+function pinImage(col,gl){
+  const W=48,H=60,k=2,cv=document.createElement('canvas');cv.width=W*k;cv.height=H*k;const g=cv.getContext('2d');g.scale(k,k);
+  g.fillStyle='rgba(0,0,0,.38)';g.beginPath();g.ellipse(24,57,8,2.6,0,0,7);g.fill();
+  g.beginPath();g.moveTo(24,55);g.bezierCurveTo(18,45,5,36,5,22);g.arc(24,22,19,Math.PI,0);g.bezierCurveTo(43,36,30,45,24,55);g.closePath();
+  g.fillStyle=col;g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();
+  g.fillStyle='#fff';g.strokeStyle='#fff';g.lineCap='round';g.lineJoin='round';
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+  if(gl==='cam'){rr(12,15,24,15,3.5);g.fill();rr(17,11.5,8,5,1.5);g.fill();g.fillStyle=col;g.beginPath();g.arc(24,22.5,4.6,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(24,22.5,1.8,0,7);g.fill()}
+  else if(gl==='light'){rr(18,8,12,28,4);g.fill();g.fillStyle=col;for(const y of[14,22,30]){g.beginPath();g.arc(24,y,3.2,0,7);g.fill()}}
+  else if(gl==='watch'){g.lineWidth=3;g.beginPath();g.arc(24,24,9.5,0,7);g.stroke();g.fillRect(21.5,10,5,3.5);g.beginPath();g.moveTo(24,24);g.lineTo(24,17.5);g.moveTo(24,24);g.lineTo(28.5,26.5);g.stroke()}
+  else if(gl==='alert'){rr(21.5,10,5,15,2.5);g.fill();g.beginPath();g.arc(24,30.5,2.8,0,7);g.fill()}
+  else{g.beginPath();for(let i=0;i<10;i++){const r=i%2?4.6:10.5,a=-Math.PI/2+i*Math.PI/5;g.lineTo(24+Math.cos(a)*r,22.5+Math.sin(a)*r)}g.closePath();g.fill()}
+  return g.getImageData(0,0,W*k,H*k);
 }
-function loop(){draw();raf=requestAnimationFrame(loop)}
-new ResizeObserver(()=>draw()).observe(cv);
-function renderLegend(){$('#legend').innerHTML=['speed','avg','red','mobile','user'].map(k=>'<span><i style="background:'+COL[k]+'"></i>'+esc(t(k))+'</span>').join('')}
+const ME_SVG='<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="rgba(79,209,224,.16)"/><circle cx="28" cy="28" r="17" fill="#0f1522" stroke="#fff" stroke-width="3"/><path d="M28 15.5 37.5 37 28 32.2 18.5 37z" fill="#4fd1e0" stroke="#4fd1e0" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+function rasterStyle(){
+  return{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}},
+    layers:[{id:'bg',type:'background',paint:{'background-color':dark()?'#151b27':'#eef0f3'}},{id:'osm',type:'raster',source:'osm',paint:dark()?{'raster-brightness-min':.92,'raster-brightness-max':.08,'raster-hue-rotate':200,'raster-saturation':-.55,'raster-contrast':.05}:{}}]};
+}
+function initMap(){
+  const ML=window.maplibregl;
+  if(!ML){$('#map').classList.add('nomap');return}
+  try{map=new ML.Map({container:'map',style:STYLE,bounds:BG_BOUNDS,fitBoundsOptions:{padding:24},attributionControl:{compact:true},maxPitch:70,fadeDuration:0,pitchWithRotate:true})}
+  catch(e){console.warn('map',e);map=null;$('#map').classList.add('nomap');msg(t('mapFail'));return}
+  map.on('style.load',onStyle);
+  map.on('error',e=>console.warn('map error',e&&e.error&&e.error.message));
+  styleT=setTimeout(()=>{if(!mapLoaded){usedRaster=true;map.setStyle(rasterStyle())}},8000);
+  map.on('movestart',e=>{if(e.originalEvent)setFollow(false)});
+  /* the follow camera must never fight the driver's finger: pause it on touch, release it on a real drag */
+  const cc=map.getCanvasContainer();let pd=null;
+  cc.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY];touching=true},true);
+  cc.addEventListener('pointermove',e=>{if(pd&&follow&&Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>6)setFollow(false)},true);
+  const up=()=>{pd=null;touching=false;if(follow)kick()};cc.addEventListener('pointerup',up,true);cc.addEventListener('pointercancel',up,true);
+  cc.addEventListener('wheel',()=>setFollow(false),{capture:true,passive:true});
+  map.on('rotate',needle);
+  for(const L of['cam-pin','cam-dot']){
+    map.on('click',L,e=>{const f=e.features&&e.features[0];if(f)openPop(f.properties.id)});
+    map.on('mouseenter',L,()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave',L,()=>{map.getCanvas().style.cursor=''});
+  }
+  map.on('click','zone-hit',e=>{const f=e.features&&e.features[0];if(f&&!map.queryRenderedFeatures(e.point,{layers:['cam-pin','cam-dot']}).length)zonePop(f.properties.id,e.lngLat)});
+}
+function onStyle(){
+  mapLoaded=true;clearTimeout(styleT);
+  try{tint()}catch(e){console.warn('tint',e)}
+  try{addLayers()}catch(e){console.warn('layers',e)}
+  nextId=zoneOnId=null;refreshMapData();mapUpdate();needle();
+}
+function localize(){
+  for(const l of map.getStyle().layers||[]){
+    if(l.type!=='symbol')continue;const tf=l.layout&&l.layout['text-field'];
+    if(tf&&/name/.test(JSON.stringify(tf)))try{map.setLayoutProperty(l.id,'text-field',S.lang==='bg'?['coalesce',['get','name:bg'],['get','name']]:['coalesce',['get','name:en'],['get','name:latin'],['get','name']])}catch(e){}
+  }
+}
+function tint(){
+  if(usedRaster)return;
+  localize();
+  const P=(id,k,v)=>{try{map.setPaintProperty(id,k,v)}catch(e){}},Lo=(id,k,v)=>{try{map.setLayoutProperty(id,k,v)}catch(e){}};
+  for(const l of map.getStyle().layers||[]){
+    const id=l.id,sl=l['source-layer']||'',ty=l.type,s=(id+' '+sl).toLowerCase();
+    if(ty==='symbol'&&(/poi|housenumber|aerodrome|aeroway/.test(s))){Lo(id,'visibility','none');continue}
+    if(!dark())continue;
+    if(ty==='background'){P(id,'background-color','#151b27');continue}
+    if(ty==='fill'){
+      if(l.paint&&l.paint['fill-pattern'])P(id,'fill-pattern',null);
+      const c=sl==='water'?'#0c1320':sl==='building'?'#1e2637':/park|wood|forest|grass|wetland|landcover|scrub|farm/.test(s)?'#172029':sl==='aeroway'?'#1c2332':'#19202d';
+      P(id,'fill-color',c);P(id,'fill-outline-color',c);continue}
+    if(ty==='fill-extrusion'){P(id,'fill-extrusion-color','#232c3e');P(id,'fill-extrusion-opacity',.8);continue}
+    if(ty==='line'){
+      if(l.paint&&l.paint['line-pattern'])P(id,'line-pattern',null);
+      let c='#2a3346';
+      if(sl==='waterway'||/water|river|canal|stream/.test(s))c='#14233b';
+      else if(sl==='boundary'||/boundary|admin/.test(s))c='#59637d';
+      else if(/rail|transit|ferry/.test(s))c='#2c3548';
+      else if(sl==='transportation'||/road|bridge|tunnel|highway|street/.test(s)){
+        c=/casing|outline/.test(s)?'#0d1219':/motorway/.test(s)?'#7a8db5':/trunk|primary/.test(s)?'#5e6f96':/secondary|tertiary/.test(s)?'#47567a':/path|pedestrian|foot|cycle|track|steps|service/.test(s)?'#252e40':'#36425d';
+      }
+      P(id,'line-color',c);continue}
+    if(ty==='symbol'){
+      P(id,'text-color',sl==='water_name'?'#6d88b3':sl==='place'?'#e8edf5':'#b3bed0');
+      P(id,'text-halo-color','#10151f');P(id,'text-halo-width',1.5);continue}
+  }
+}
+function addLayers(){
+  for(const k in PIN)if(!map.hasImage('pin-'+k))map.addImage('pin-'+k,pinImage(PIN[k][0],PIN[k][1]),{pixelRatio:2});
+  if(!map.getSource('zones'))map.addSource('zones',{type:'geojson',data:zonesGJ()});
+  if(!map.getSource('cams'))map.addSource('cams',{type:'geojson',data:camsGJ()});
+  const firstSym=((map.getStyle().layers||[]).find(l=>l.type==='symbol')||{}).id;
+  const W=(a,b,c)=>['interpolate',['linear'],['zoom'],6,a,11,b,16,c];
+  map.addLayer({id:'zone-case',type:'line',source:'zones',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':dark()?'#1d1505':'#ffffff','line-width':W(3.5,7,14),'line-opacity':.95}},firstSym);
+  map.addLayer({id:'zone-line',type:'line',source:'zones',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#f2b134','line-width':W(1.6,3.6,8)}},firstSym);
+  map.addLayer({id:'zone-on',type:'line',source:'zones',filter:['==',['get','id'],''],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#3ddc97','line-width':W(2,4.5,9)}},firstSym);
+  map.addLayer({id:'zone-hit',type:'line',source:'zones',paint:{'line-color':'#000','line-opacity':0,'line-width':W(10,18,28)}},firstSym);
+  map.addLayer({id:'next-ring',type:'circle',source:'cams',filter:['==',['get','id'],''],paint:{'circle-radius':['interpolate',['linear'],['zoom'],8,12,16,30],'circle-color':'rgba(227,52,47,.22)','circle-stroke-color':'#ff6b66','circle-stroke-width':2.5,'circle-pitch-alignment':'map'}});
+  map.addLayer({id:'cam-dot',type:'circle',source:'cams',maxzoom:10.5,paint:{'circle-radius':['interpolate',['linear'],['zoom'],5,2.8,10.5,6],'circle-color':['match',['get','t'],'red','#ff8a3d','avg','#f2b134','mobile','#ff5fa2','user','#4fd1e0','#e3342f'],'circle-stroke-color':dark()?'#0f1522':'#ffffff','circle-stroke-width':1.4}});
+  map.addLayer({id:'cam-pin',type:'symbol',source:'cams',minzoom:10.5,layout:{'icon-image':['concat','pin-',['get','t']],'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true,'icon-size':['interpolate',['linear'],['zoom'],10.5,.72,15,1],'symbol-sort-key':['get','k']}});
+}
+function camsGJ(){
+  return{type:'FeatureCollection',features:allCams().filter(c=>!(c.zone&&c.role==='to')).map(c=>({type:'Feature',geometry:{type:'Point',coordinates:[c.lon,c.lat]},properties:{id:c.id,t:PIN[c.t]?c.t:'speed',k:-c.lat}}))};
+}
+function zonesGJ(){return{type:'FeatureCollection',features:S.tAvg?zones.map(z=>({type:'Feature',geometry:{type:'LineString',coordinates:z.line.map(p=>[p[1],p[0]])},properties:{id:z.id}})):[]}}
+function refreshMapData(){
+  if(!map||!mapLoaded)return;
+  try{const a=map.getSource('cams');if(a)a.setData(camsGJ());const b=map.getSource('zones');if(b)b.setData(zonesGJ())}catch(e){console.warn(e)}
+}
+function closePop(){if(pop){try{pop.remove()}catch(e){}pop=null}}
+function openPop(id){
+  const c=allCams().find(x=>x.id===id);if(!c||!map)return;closePop();
+  const z=c.zone&&zones.find(q=>q.id===c.zone),bits=[];
+  if(c.max)bits.push(t('limitX',{v:c.max}));
+  if(z)bits.push(z.road+' · '+z.desc);
+  if(c.d)bits.push(t('addedOn',{d:fmtDay(c.d)}));
+  if(last)bits.push(t('fromYou',{d:fmtDist(dist(last.lat,last.lon,c.lat,c.lon))}));
+  pop=new maplibregl.Popup({offset:[0,-40],maxWidth:'280px',closeButton:true}).setLngLat([c.lon,c.lat]).setHTML('<b>'+esc(t(typeKey(c)))+'</b>'+bits.map(b=>'<div class="pm">'+esc(b)+'</div>').join('')).addTo(map);
+}
+function zonePop(id,ll){
+  const z=zones.find(q=>q.id===id);if(!z||!map)return;closePop();
+  pop=new maplibregl.Popup({maxWidth:'290px'}).setLngLat(ll).setHTML('<b>'+esc(t('avg'))+' · '+esc(z.road)+'</b><div class="pm">'+esc(z.desc)+'</div><div class="pm">'+esc(t('limitX',{v:zl(z)}))+' · '+esc(fmtDist(z.len))+'</div><div class="pm">'+esc(t('zLimits',{car:z.lim.car||'—',truck:z.lim.truck||'—',bus:z.lim.bus||'—',moto:z.lim.moto||'—'}))+'</div>').addTo(map);
+}
+function showOnMap(id){
+  const c=allCams().find(x=>x.id===id);if(!c||!map)return;
+  setFollow(false);map.flyTo({center:[c.lon,c.lat],zoom:15.5,duration:reduce?0:1400,essential:true});
+  map.once('moveend',()=>openPop(id));
+}
+function needle(){
+  const n=$('#needle');if(n)n.style.transform='rotate('+(map?-map.getBearing():0)+'deg)';
+  $('#modeTxt').textContent=S.mapMode==='3d'?'3D':'2D';
+}
+function setFollow(on){
+  follow=on;$('#recenter').hidden=on||!last;
+  if(on)kick();
+}
+/* smooth camera: marker glides between GPS fixes, the map follows it every frame */
+const cam={p:null,p0:null,p1:null,t0:0,dur:1000,h:0,ht:0,z:null,pitch:0,pt:0,pb:0};
+function camTarget(){
+  const H=window.innerHeight||700,kmh=spd*3.6,three=S.mapMode==='3d';
+  const z=(kmh<20?16.6:kmh<50?16.2:kmh<80?15.6:kmh<110?15.1:14.6)-(three?0:.5);
+  return{z,pitch:three?58:0,h:three&&hdg!=null?hdg:0,pt:three?Math.round(H*.44):110,pb:three?90:200};
+}
+function moveMe(){
+  if(!map||!last)return;
+  if(!meMk){const el=document.createElement('div');el.className='me';el.innerHTML=ME_SVG;meMk=new maplibregl.Marker({element:el,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([last.lon,last.lat]).addTo(map);cam.p=[last.lon,last.lat];
+    if(follow){const c=map.getCenter();cam.p=[c.lng,c.lat]}}
+  const now=performance.now();
+  cam.p0=cam.p||[last.lon,last.lat];cam.p1=[last.lon,last.lat];cam.dur=cam.t0?Math.max(300,Math.min(1200,now-cam.t0)):1200;cam.t0=now;
+  if(hdg!=null)cam.ht=hdg;
+  $('#recenter').hidden=follow;
+  kick();
+}
+function kick(){if(!rafM&&map)rafM=requestAnimationFrame(frame)}
+function frame(){
+  rafM=0;if(!map||!cam.p1)return;
+  const now=performance.now(),k=reduce?1:Math.min(1,(now-cam.t0)/cam.dur),e=reduce?1:.12;
+  cam.p=[cam.p0[0]+(cam.p1[0]-cam.p0[0])*k,cam.p0[1]+(cam.p1[1]-cam.p0[1])*k];
+  let dh=((cam.ht-cam.h+540)%360)-180;cam.h=(cam.h+dh*(reduce?1:.15)+360)%360;
+  meMk.setLngLat(cam.p);meMk.setRotation(cam.h);
+  let busy=k<1||Math.abs(dh)>.5;
+  if(follow&&!touching){
+    const T=camTarget();if(cam.z==null){cam.z=map.getZoom();cam.pitch=map.getPitch();cam.pt=0;cam.pb=0;cam.b=map.getBearing()}
+    cam.z+=(T.z-cam.z)*e*.6;cam.pitch+=(T.pitch-cam.pitch)*e;cam.pt+=(T.pt-cam.pt)*e;cam.pb+=(T.pb-cam.pb)*e;
+    const db=((T.h-cam.b+540)%360)-180;cam.b=(cam.b+db*(reduce?1:.12)+360)%360;
+    map.jumpTo({center:cam.p,zoom:cam.z,pitch:cam.pitch,bearing:cam.b,padding:{top:cam.pt,bottom:cam.pb,left:0,right:0}});
+    busy=busy||Math.abs(T.z-cam.z)>.01||Math.abs(T.pitch-cam.pitch)>.3||Math.abs(db)>.3||Math.abs(T.pt-cam.pt)>1;
+  }
+  if(busy)rafM=requestAnimationFrame(frame);
+}
+function mapUpdate(){
+  if(!map)return;
+  if(last)moveMe();
+  if(!mapLoaded)return;
+  const ns=next&&st.get(next.c.id),nid=ns&&ns.stage>0&&!next.c.zone?next.c.id:'';
+  if(nid!==nextId){nextId=nid;try{map.setFilter('next-ring',['==',['get','id'],nid])}catch(e){}}
+  const zid=zone?zone.z.id:'';
+  if(zid!==zoneOnId){zoneOnId=zid;try{map.setFilter('zone-on',['==',['get','id'],zid])}catch(e){}}
+}
+function setMapTheme(){if(!map)return;mapLoaded=false;usedRaster=false;map.setStyle(STYLE);clearTimeout(styleT);styleT=setTimeout(()=>{if(!mapLoaded){usedRaster=true;map.setStyle(rasterStyle())}},8000)}
+$('#compass').onclick=()=>{
+  S.mapMode=S.mapMode==='3d'?'2d':'3d';save();needle();
+  if(last){cam.z=null;setFollow(true)}else if(map)map.easeTo({pitch:S.mapMode==='3d'?50:0,bearing:0,duration:reduce?0:600});
+  renderSet();
+};
+$('#recenter').onclick=()=>{cam.z=null;setFollow(true)};
+window.addEventListener('resize',()=>{if(follow)kick()});
 
-/* ---------- one simple screen: no map, no navigation ---------- */
-const mapOn=false;
-function refreshMapData(){}function mapUpdate(){}function navUpdate(){}function endNav(){nav=null}
+/* ---------- speed limit of the road you are on (OpenStreetMap maxspeed) ---------- */
+const RL={bb:null,ways:[],at:-1e9,busy:false,lim:null,limAt:0,overN:0,chimeAt:-1e9};
+async function roadFetch(){
+  RL.busy=true;RL.at=performance.now();
+  const la=last.lat,lo=last.lon,b=[la-.025,lo-.034,la+.025,lo+.034];
+  const q='[out:json][timeout:25];way('+b.map(x=>x.toFixed(4)).join(',')+')[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street)(_link)?$"][maxspeed];out tags geom;';
+  for(const ep of EPS){
+    try{
+      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),30000);
+      const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctl.signal}).finally(()=>clearTimeout(to));
+      if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
+      RL.ways=(j.elements||[]).filter(w=>w.type==='way'&&w.geometry&&w.geometry.length>1).map(w=>{const g=w.tags||{};return{g:w.geometry,lim:limOf(g.maxspeed),fw:limOf(g['maxspeed:forward']),bw:limOf(g['maxspeed:backward']),ow:g.oneway==='yes'||/^motorway/.test(g.highway||'')}}).filter(w=>w.lim||w.fw||w.bw);
+      RL.bb=b;break;
+    }catch(e){console.warn('road limit',e&&e.message)}
+  }
+  RL.busy=false;
+}
+function roadTick(){
+  if(!last)return;
+  const b=RL.bb,m=.007,now=performance.now();
+  if((!b||last.lat<b[0]+m||last.lat>b[2]-m||last.lon<b[1]+m*1.4||last.lon>b[3]-m*1.4)&&!RL.busy&&now-RL.at>20000&&navigator.onLine!==false)roadFetch();
+  const kx=Math.cos(last.lat*rad)*111320,ky=110540,px=last.lon*kx,py=last.lat*ky;let best=null,bd=Math.max(22,Math.min(40,(last.acc||10)*1.3));
+  for(const w of RL.ways)for(let i=0;i<w.g.length-1;i++){
+    const a=w.g[i],c=w.g[i+1];
+    if((Math.abs(a.lat-last.lat)>.004&&Math.abs(c.lat-last.lat)>.004)||(Math.abs(a.lon-last.lon)>.006&&Math.abs(c.lon-last.lon)>.006))continue;
+    const A=[a.lon*kx,a.lat*ky],B=[c.lon*kx,c.lat*ky],d=segDT(px,py,A,B)[0];if(d>=bd)continue;
+    let v=w.lim;
+    if(hdg!=null&&spd>3){const df=adiff(brgXY(A,B),hdg);if(df>35&&df<145)continue;const fwd=df<=35;if(w.ow&&!fwd)continue;if(fwd&&w.fw)v=w.fw;if(!fwd&&w.bw)v=w.bw}
+    if(!v)continue;bd=d;best=v;
+  }
+  if(best){RL.lim=best;RL.limAt=now}else if(now-RL.limAt>12000)RL.lim=null;
+  RL.overN=RL.lim&&spd*3.6>RL.lim+5?RL.overN+1:0;
+  const camHot=next&&(st.get(next.c.id)||{}).stage>0;
+  if(RL.overN>=3&&S.overWarn&&running&&!camHot&&!zone&&now>quietUntil&&now-RL.chimeAt>30000){RL.chimeAt=now;overChime()}
+}
+function overChime(){
+  if(!S.beep)return;
+  if(NATIVE){nbeep('chime')}else{tone(1320,.09,.22);setTimeout(()=>tone(1760,.12,.22),140)}
+  vib([90,60,90]);
+}
+
+/* ---------- no navigation yet ---------- */
+function navUpdate(){}function endNav(){nav=null}
 /* new / recently added cameras */
 const DAY=864e5;
 function camDate(c){return c.d||''}
@@ -648,24 +843,23 @@ function renderNewSheet(){
   $('#newTitle').textContent=t('newTitle');
   if(!list.length){box.innerHTML='<p class="note">'+esc(t('newNone'))+'</p>';return}
   box.innerHTML=list.slice(0,80).map(x=>{const c=x.c,dk=last?fmtDist(dist(last.lat,last.lon,c.lat,c.lon)):'';
-    return '<a class="nrow" href="https://maps.google.com/?q='+c.lat.toFixed(6)+','+c.lon.toFixed(6)+'" target="_blank" rel="noopener"><span class="nd" style="background:'+(COL[c.t]||'#fff')+'"></span><span class="nm"><b>'+esc(t(typeKey(c)))+(c.max?' · '+esc(c.max)+' km/h':'')+'</b><small>'+(x.fresh?esc(t('newBadge'))+' · ':'')+(x.d?esc(t('addedOn',{d:fmtDay(x.d)})):'')+(dk?' · '+esc(t('fromYou',{d:dk})):'')+'</small></span><span class="ngo">'+esc(t('onMap'))+'</span></a>'}).join('')+'<p class="note">'+esc(t('newNote'))+'</p>';
+    return '<button class="nrow" data-cam="'+esc(c.id)+'"><span class="nd" style="background:'+(COL[c.t]||'#fff')+'"></span><span class="nm"><b>'+esc(t(typeKey(c)))+(c.max?' · '+esc(c.max)+' '+(S.lang==='bg'?'км/ч':'km/h'):'')+'</b><small>'+(x.fresh?esc(t('newBadge'))+' · ':'')+(x.d?esc(t('addedOn',{d:fmtDay(x.d)})):'')+(dk?' · '+esc(t('fromYou',{d:dk})):'')+'</small></span><span class="ngo">'+esc(t('onMap'))+' ›</span></button>'}).join('')+'<p class="note">'+esc(t('newNote'))+'</p>';
 }
-$('#dataLine').onclick=()=>{renderNewSheet();$('#newSheet').hidden=false};
+$('#newList').addEventListener('click',e=>{const b=e.target.closest('[data-cam]');if(!b)return;closeSheets();showOnMap(b.dataset.cam)});
 
 /* ---------- start / stop ---------- */
 async function keepAwake(){try{if('wakeLock'in navigator&&document.visibilityState==='visible')wake=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)keepAwake()});
-function setRunning(on){
-  running=on;document.body.classList.toggle('running',on);const b=$('#go');b.textContent=on?t('stop'):t('start');b.classList.toggle('on',on);
-  if(on&&!reduce&&!raf)loop();if(!on&&raf){cancelAnimationFrame(raf);raf=0;draw()}
-}
-function start(){
-  unlock();
-  if(!('geolocation'in navigator)){msg(t('nogeo'));return}
-  setRunning(true);$('#gps').textContent=t('gps_wait');$('#gps').className='chip';
-  if(NATIVE){startNativeWatch();checkOverlay(false);keepAwake();beep(1,880);msg(t('started'));if(!cams.list.length||Date.now()-cams.ts>6*3600e3)update(!!cams.list.length);return}
-  watchId=navigator.geolocation.watchPosition(onPos,e=>{$('#gps').textContent=e.code===1?t('gps_den'):t('gps_wait');$('#gps').className='chip bad';if(e.code===1){msg(t('denied'));stop()}},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
-  keepAwake();beep(1,880);msg(t('started'));
+let stKey='st_off',stState='off';
+function setStatus(state,key){if(state===stState&&key===stKey)return;stState=state;stKey=key;$('#go').dataset.s=state;$('#gps').textContent=t(key)}
+function setRunning(on){running=on;document.body.classList.toggle('running',on);renderSet()}
+function start(auto){
+  if(!auto)unlock();
+  if(!('geolocation'in navigator)&&!NATIVE){msg(t('nogeo'));setStatus('bad','st_den');return}
+  setRunning(true);setStatus('wait','st_wait');
+  if(NATIVE){startNativeWatch();checkOverlay(false);keepAwake();if(!auto)beep(1,880);msg(t('started'));if(!cams.list.length||Date.now()-cams.ts>6*3600e3)update(!!cams.list.length);return}
+  watchId=navigator.geolocation.watchPosition(onPos,e=>{setStatus(e.code===1?'bad':'wait',e.code===1?'st_den':'st_wait');if(e.code===1){msg(t('denied'));stop()}},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  keepAwake();if(!auto)beep(1,880);msg(t('started'));
   if(!cams.list.length||Date.now()-cams.ts>6*3600e3)update(!!cams.list.length);
 }
 function stopTracking(){
@@ -673,19 +867,18 @@ function stopTracking(){
   if(demoT){clearInterval(demoT);demoT=null}
   stopNativeWatch();
   try{wake&&wake.release()}catch(e){}wake=null;
-  setRunning(false);hideBig(false);st.clear();zone=null;next=null;spd=0;aheadList=[];nearby=[];resetVoice();document.body.classList.remove('alert','pulse');
-  $('#gps').textContent=t('gps_off');$('#gps').className='chip';
+  setRunning(false);hideBig(false);st.clear();zone=null;next=null;spd=0;aheadList=[];nearby=[];RL.overN=0;resetVoice();document.body.classList.remove('alert','pulse');
+  if(stState!=='bad')setStatus('off','st_off');
 }
-function stop(){stopTracking();renderAll()}
-$('#go').onclick=()=>running?stop():start();
-$('#range').onclick=()=>{S.range=S.range===1?3:S.range===3?6:1;save();$('#range').textContent=S.range+' '+t('km');draw()};
+function stop(){stopTracking();renderAll();mapUpdate()}
+$('#go').onclick=()=>{if(running){stop();msg(t('paused'))}else start(false)};
 
 /* ---------- demo drives ---------- */
 function follow_(path,v){
   const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1][0],path[i-1][1],path[i][0],path[i][1]));
   const total=cum[cum.length-1];let d=0,i=0;
   last=null;spd=0;hdg=null;setRunning(true);unlock();beep(1,880);vib([120]);msg(t('demoSoon'));checkOverlay(false);if(S.voice&&!voiceOK())msg(t('noVoice'));if(NATIVE)startNativeWatch();
-  $('#gps').textContent=t('demoChip');$('#gps').className='chip demo';
+  setStatus('demo','demoChip');cam.z=null;setFollow(true);
   demoT=setInterval(()=>{
     while(i<cum.length-2&&cum[i+1]<d)i++;
     const L0=cum[i+1]-cum[i]||1,f=Math.min(1,Math.max(0,(d-cum[i])/L0)),a=path[i],b=path[i+1];
@@ -729,7 +922,12 @@ function renderSet(){
   const rng=(k,label)=>'<div class="row rng"><label for="r_'+k+'">'+esc(label)+' <b id="rv_'+k+'">'+S[k]+'%</b></label><input type="range" min="0" max="100" step="5" id="r_'+k+'" data-r="'+k+'" value="'+S[k]+'"></div>';
   const seg=(k,opts)=>'<div class="seg" data-seg="'+k+'">'+opts.map(o=>'<button data-v="'+o[0]+'" class="'+(String(S[k])===String(o[0])?'on':'')+'">'+esc(o[1])+'</button>').join('')+'</div>';
   const cd=cams.ts?new Date(cams.ts).toLocaleDateString(loc()):'';
-  $('#setPanel').innerHTML='<h2><span>'+esc(t('settings'))+'</span><button class="x" data-close aria-label="Close">×</button></h2>'+
+  const nn=newCams().length,ts=cams.ts||0;
+  $('#setPanel').innerHTML='<h2><span>'+esc(t('opts'))+'</span><button class="x" data-close aria-label="Close">×</button></h2>'+
+  '<button class="card2'+(running?' on':'')+'" id="b_run"><i class="dot"></i><span>'+esc(running?t('st_on'):t('st_off'))+'</span><em>'+esc(running?t('stop'):t('start'))+'</em></button>'+
+  '<button class="card2" id="b_new"><span>'+esc(t('newBtn',{n:allCams().filter(c=>!c.zone).length,z:zones.length,d:ts?fmtAgo(ts):t('never')}))+'<small>'+esc(t(nn===1?'newBtn1':'newBtn2',{k:nn}))+'</small></span><em>›</em></button>'+
+  '<h3>'+esc(t('mapH'))+'</h3><div class="row"><span>'+esc(t('mapView'))+'</span>'+seg('mapMode',[['2d','2D'],['3d','3D']])+'</div><div class="row"><span>'+esc(t('theme'))+'</span>'+seg('mapTheme',[['dark',t('themeDark')],['light',t('themeLight')]])+'</div>'+tg('overWarn',t('overWarn'))+
+  '<h3>'+esc(t('settings'))+'</h3>'+
   '<div class="row"><span>'+esc(t('lang'))+'</span>'+seg('lang',[['bg','БГ'],['en','EN']])+'</div>'+
   '<div class="row"><span>'+esc(t('veh'))+'</span>'+seg('veh',[['car',t('car')],['truck',t('truck')],['bus',t('bus')],['moto',t('moto')]])+'</div>'+
   '<div class="row"><span>'+esc(t('warn'))+'</span>'+seg('sec',[[60,'1 '+t('minu')],[120,'2 '+t('minu')],[180,'3 '+t('minu')]])+'</div>'+
@@ -750,11 +948,13 @@ function sndInfo(){if(NATIVE)return t('sndInfo',{a:NAP?t('ok'):'—',v:ttsLangs.
 $('#openSet').onclick=()=>{loadVoices();set.hidden=false;renderSet();if(NATIVE&&OVP)OVP.canDrawOverlays().then(r=>{ovGranted=!!(r&&r.granted);renderSet()}).catch(()=>{})};
 $('#setPanel').addEventListener('input',e=>{const r=e.target.dataset.r;if(!r)return;S[r]=+e.target.value;const v=$('#rv_'+r);if(v)v.textContent=S[r]+'%'});
 $('#setPanel').addEventListener('change',e=>{const r=e.target.dataset.r;if(r){S[r]=+e.target.value;save();unlock();if(r==='bvol'){applyBeepVol();beep(2,880)}else{resetVoice();say(t('testPhrase'))}return}
-  const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();if(k==='tAvg'||k==='tSpeed'||k==='tRed'||k==='tMobile'){afterData()}else evaluate()});
+  const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();if(k==='tAvg'||k==='tSpeed'||k==='tRed'||k==='tMobile'){afterData()}if(k==='overWarn')RL.chimeAt=-1e9;else evaluate()});
 $('#setPanel').addEventListener('click',async e=>{
   const sb=e.target.closest('[data-seg] button');
-  if(sb){const k=sb.parentNode.dataset.seg,v=sb.dataset.v;S[k]=k==='sec'?+v:v;save();if(k==='lang')applyLang();if(k==='veh'){buildZoneCams();afterData()}renderSet();evaluate();renderAll();return}
-  const id=e.target.id;
+  if(sb){const k=sb.parentNode.dataset.seg,v=sb.dataset.v;S[k]=k==='sec'?+v:v;save();if(k==='lang')applyLang();if(k==='veh'){buildZoneCams();afterData()}if(k==='mapMode'){needle();if(last){cam.z=null;setFollow(true)}}if(k==='mapTheme')setMapTheme();renderSet();evaluate();renderAll();return}
+  const id=(e.target.closest('button')||e.target).id;
+  if(id==='b_run'){closeSheets();if(running){stop();msg(t('paused'))}else start(false);return}
+  if(id==='b_new'){closeSheets();renderNewSheet();$('#newSheet').hidden=false;return}
   if(id==='b_ov'){try{OVP&&OVP.requestPermission()}catch(err){}return}
   if(id==='b_bat'){try{BGP&&BGP.openSettings()}catch(err){}return}
   if(id==='b_tts'){try{TTSP&&TTSP.openInstall()}catch(err){}return}
@@ -777,16 +977,20 @@ $('#setPanel').addEventListener('click',async e=>{
 
 let msgT=0;function msg(s){const m=$('#msg');m.textContent=s||'';clearTimeout(msgT);if(s)msgT=setTimeout(()=>{m.textContent=''},7000)}
 function applyLang(){
-  document.documentElement.lang=S.lang;$('#bAck').textContent=t('bigAck');$('#bHint').textContent=t('bigHint');$('#go').textContent=running?t('stop'):t('start');$('#report').textContent=t('report');
-  $('#range').textContent=S.range+' '+t('km');if(!running)$('#gps').textContent=t('gps_off');
-  renderLegend();renderCount();renderData();renderAll();
+  document.documentElement.lang=S.lang;$('#bAck').textContent=t('bigAck');$('#bHint').textContent=t('bigHint');
+  $('#navMapT').textContent=t('tabMap');$('#navRepT').textContent=t('rep');$('#navSetT').textContent=t('opts');$('#spdU').textContent=S.lang==='bg'?'км/ч':'km/h';
+  $('#gps').textContent=t(stKey);
+  if(map&&mapLoaded&&!usedRaster)localize();
+  renderCount();renderData();renderAll();
 }
 
 /* ---------- boot ---------- */
-applyLang();draw();
+applyLang();needle();
+initMap();
 loadZones();
 if(navigator.onLine){if(!cams.list.length)update(false);else if(Date.now()-cams.ts>6*3600e3)update(true)}
-setInterval(()=>{if(navigator.onLine&&!busy&&Date.now()-cams.ts>6*3600e3)update(true);if(navigator.onLine&&Date.now()-LS.get('abg_zchk',0)>DAY)checkZones(true);renderData()},10*60e3);
+setInterval(()=>{if(navigator.onLine&&!busy&&Date.now()-cams.ts>6*3600e3)update(true);if(navigator.onLine&&Date.now()-LS.get('abg_zchk',0)>DAY)checkZones(true);renderData();refreshMapData()},10*60e3);
+document.addEventListener('pointerdown',()=>unlock(),{once:true,capture:true});
 if(!NATIVE&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-nativeInit();
+nativeInit().then(()=>start(true),()=>start(true));
 })();

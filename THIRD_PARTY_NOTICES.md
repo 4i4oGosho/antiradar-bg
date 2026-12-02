@@ -30,7 +30,11 @@ SOFTWARE.
 ## Cameras
 © OpenStreetMap contributors, available under the Open Database License (ODbL), fetched live via the Overpass API.
 
-## Map, routing, search
+## Map and road speed limits
 Map: OpenFreeMap (tiles.openfreemap.org, no API key) © OpenMapTiles, data © OpenStreetMap contributors;
 backup map: OpenStreetMap standard tiles. Map library: MapLibre GL JS (BSD-3-Clause).
-Routing: OSRM demo server (Project OSRM). Place search: Photon by Komoot.
+Road speed limits: OpenStreetMap `maxspeed` tags via the Overpass API (ODbL).
+
+## Font
+Manrope by Mikhail Sharanda (files from the @fontsource/manrope package), SIL Open Font License 1.1 —
+https://openfontlicense.org
