@@ -737,7 +737,7 @@ const cam={p:null,p0:null,p1:null,t0:0,dur:1000,h:0,ht:0,z:null,pitch:0,pt:0,pb:
 function camTarget(){
   const H=window.innerHeight||700,kmh=spd*3.6,three=S.mapMode==='3d';
   const z=(kmh<20?16.6:kmh<50?16.2:kmh<80?15.6:kmh<110?15.1:14.6)-(three?0:.5);
-  return{z,pitch:three?58:0,h:three&&hdg!=null?hdg:0,pt:three?Math.round(H*(nav?.5:.44)):(nav?170:110),pb:(three?90:200)+(nav?40:0)};
+  const eh=effHdg();return{z,pitch:three?58:0,h:three&&eh!=null?eh:0,pt:three?Math.round(H*(nav?.5:.44)):(nav?170:110),pb:(three?90:200)+(nav?40:0)};
 }
 function moveMe(){
   if(!map||!last)return;
@@ -745,10 +745,25 @@ function moveMe(){
     if(follow){const c=map.getCenter();cam.p=[c.lng,c.lat]}}
   const now=performance.now();
   cam.p0=cam.p||[last.lon,last.lat];cam.p1=[last.lon,last.lat];cam.dur=cam.t0?Math.max(300,Math.min(1200,now-cam.t0)):1200;cam.t0=now;
-  if(hdg!=null)cam.ht=hdg;
+  {const eh=effHdg();if(eh!=null)cam.ht=eh}
   $('#recenter').hidden=follow;
   kick();
 }
+/* phone compass: while standing or crawling the arrow points where the phone points; once moving, GPS course takes over */
+let compassH=null,compassAt=-1e9;
+function effHdg(){return(spd*3.6<8||hdg==null)&&compassH!=null&&performance.now()-compassAt<3000?compassH:hdg}
+function onOrient(e){
+  let h=null;
+  if(e.webkitCompassHeading!=null&&isFinite(e.webkitCompassHeading))h=+e.webkitCompassHeading;
+  else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null&&isFinite(e.alpha))h=360-e.alpha;
+  if(h==null)return;
+  const so=(screen.orientation&&screen.orientation.angle)||+window.orientation||0;
+  h=((h+so)%360+360)%360;
+  const big=compassH==null||adiff(h,compassH)>=1.5;compassH=h;compassAt=performance.now();
+  if(big&&spd*3.6<8&&cam.p1){cam.ht=h;kick()}
+}
+if('ondeviceorientationabsolute'in window)window.addEventListener('deviceorientationabsolute',onOrient,true);
+else window.addEventListener('deviceorientation',onOrient,true);
 function kick(){if(!rafM&&map)rafM=requestAnimationFrame(frame)}
 function frame(){
   rafM=0;if(!map||!cam.p1)return;
