@@ -614,7 +614,7 @@ function rasterStyle(){
 }
 function initMap(){
   const ML=window.maplibregl;
-  if(!ML){$('#map').classList.add('nomap');return}
+  if(!ML){$('#map').classList.add('nomap');hideBoot();return}
   try{map=new ML.Map({container:'map',style:STYLE,bounds:BG_BOUNDS,fitBoundsOptions:{padding:24},attributionControl:{compact:true},maxPitch:70,fadeDuration:0,pitchWithRotate:true})}
   catch(e){console.warn('map',e);map=null;$('#map').classList.add('nomap');msg(t('mapFail'));return}
   map.on('style.load',onStyle);
@@ -641,7 +641,7 @@ function initMap(){
   map.on('click','zone-hit',e=>{const f=e.features&&e.features[0];if(f&&!map.queryRenderedFeatures(e.point,{layers:['cam-pin','cam-dot']}).length)zonePop(f.properties.id,e.lngLat)});
 }
 function onStyle(){
-  mapLoaded=true;clearTimeout(styleT);
+  mapLoaded=true;clearTimeout(styleT);hideBoot();
   try{tint()}catch(e){console.warn('tint',e)}
   try{addLayers()}catch(e){console.warn('layers',e)}
   try{applyTraffic()}catch(e){}
@@ -1417,6 +1417,10 @@ function applyLang(){
 }
 
 /* ---------- boot ---------- */
+const bootT0=performance.now();let bootDone=false;
+function hideBoot(){if(bootDone)return;bootDone=true;const b=$('#boot');if(!b)return;const w=Math.max(0,900-(performance.now()-bootT0));setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),500)},w)}
+setTimeout(hideBoot,4000);
+if(S.lang!=='bg'){const bt=$('#bootTag');if(bt)bt.textContent='Cameras · Routes · Traffic';const bn=$('.bname');if(bn)bn.textContent='Radarche'}
 applyLang();needle();
 initMap();
 loadZones();
