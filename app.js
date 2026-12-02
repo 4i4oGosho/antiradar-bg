@@ -737,7 +737,7 @@ const cam={p:null,p0:null,p1:null,t0:0,dur:1000,h:0,ht:0,z:null,pitch:0,pt:0,pb:
 function camTarget(){
   const H=window.innerHeight||700,kmh=spd*3.6,three=S.mapMode==='3d';
   const z=(kmh<20?16.6:kmh<50?16.2:kmh<80?15.6:kmh<110?15.1:14.6)-(three?0:.5);
-  const eh=effHdg();return{z,pitch:three?58:0,h:three&&eh!=null?eh:0,pt:three?Math.round(H*(nav?.5:.44)):(nav?170:110),pb:(three?90:200)+(nav?40:0)};
+  const eh=effHdg();return{z,pitch:three?58:0,h:eh!=null?eh:0,pt:three?Math.round(H*(nav?.5:.44)):Math.round(H*(nav?.36:.3)),pb:(three?90:140)+(nav?40:0)};
 }
 function moveMe(){
   if(!map||!last)return;
